@@ -76,17 +76,23 @@ App Store Connect › 앱 › 수익화 › 앱 내 구입에서 **비소모성*
 - 첫 인앱 결제는 **앱 버전 1.1의 "앱 내 구입 및 구독" 칸에 추가해서 함께 심사**에 올려야 한다.
 - 유료 앱 계약과 은행·세금 정보가 "활성"이어야 판매된다.
 
-## 광고 (1.1) — 출시 전에 실제 ID로 교체
+## 광고 (1.1)
 
-지금 코드에는 Google 테스트 광고 ID가 들어 있다. AdMob에서 기억 포커를 iOS 앱으로 등록하고
-광고 단위 3개(보상형·전면·배너)를 만든 뒤 아래를 바꾼다.
+AdMob에 등록한 실제 ID가 들어 있다.
 
-| 무엇 | 어디 |
-|---|---|
-| AdMob 앱 ID (`ca-app-pub-…~…`) | `MemoryPoker/Info.plist`의 `GADApplicationIdentifier` |
-| 보상형·전면·배너 광고 단위 ID | `MemoryPoker/Monetization/MonetizationConfig.swift` |
+| 무엇 | 값 | 어디 |
+|---|---|---|
+| AdMob 앱 ID | ca-app-pub-1063542820867439~4904266210 | `MemoryPoker/Info.plist`의 `GADApplicationIdentifier` |
+| 배너 | ca-app-pub-1063542820867439/1545981849 | `MemoryPoker/Monetization/MonetizationConfig.swift` |
+| 전면 | ca-app-pub-1063542820867439/2747382876 | 같은 파일 |
+| 보상형 | ca-app-pub-1063542820867439/7687563410 | 같은 파일 |
 
-AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Connect의 마케팅 URL) 루트에 파일이 있어야 한다.
+- **본인 광고를 누르지 말 것.** TestFlight 빌드에도 실제 광고가 나온다. AdMob 콘솔 › 설정 › 테스트 기기에
+  본인 아이폰을 등록하면 테스트 광고로 바뀐다.
+- **app-ads.txt**: AdMob은 App Store에 적힌 개발자 웹사이트의 **도메인 루트**에서 파일을 찾는다.
+  마케팅 URL이 `https://sangmin082.github.io/memory_poker/`이면 `https://sangmin082.github.io/app-ads.txt`가
+  있어야 하고, 이 파일은 `sangmin082.github.io` 저장소에 둬야 한다. 내용은 기억의 만찬과 같은 한 줄:
+  `google.com, pub-1063542820867439, DIRECT, f08c47fec0942fa0`
 
 ## 버전 1.0
 
