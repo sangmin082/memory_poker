@@ -36,7 +36,9 @@ MemoryPokerUITests/           시뮬레이터 플레이 테스트, 스토어 스
 - **캡처 방지**: 카드가 공개된 동안 스크린샷을 찍으면 암기 위반으로 그 판은 몰수패(연습·한 기기 2인은 무효).
   화면 녹화·미러링 중에는 카드가 가려진다.
 - **힌트**: 연습·컴퓨터 대전에서 판마다 한 번, 최고 조합에 들어가는 카드 한 장의 자리를 알려 준다.
-  무료 3개, 떨어지면 보상형 광고를 보고 쓴다. 힌트를 쓴 판은 전적에 넣지 않는다.
+  무료 3개, 떨어지면 보상형 광고를 보고 쓴다.
+- **다시 보기**: 같은 모드에서 보상형 광고를 보면 판마다 한 번, 카드 16장을 10초 동안 다시 공개한다.
+  그동안은 말을 놓을 수 없고 "그만 보기"로 일찍 덮을 수 있다. 힌트나 다시 보기를 쓴 판은 전적에 넣지 않는다.
 - **광고(AdMob)와 광고 제거**: 첫 화면 배너, 3판마다 "한 판 더"에서 전면(온라인 대전 제외).
   외우거나 고르는 도중에는 띄우지 않는다. 비소모성 인앱결제 `com.memorypoker.game.removeads`로 배너·전면을 없앤다.
   **광고 ID는 아직 Google 테스트 ID** — `docs/APP_STORE.md`의 "광고" 절 참고.
@@ -90,6 +92,6 @@ CI (GitHub Actions):
 - `.github/workflows/testflight.yml` — Actions 탭 Run workflow 또는 `v*` 태그 푸시 시 TestFlight 업로드
   (다른 앱들과 같은 방식: `scripts/asc.py`가 번들 ID 등록·빌드 번호 결정, fastlane match 서명)
 
-UI 테스트는 `-uiTestSeed <n>`(판 고정, 광고·추적 팝업 끔), `-memorizeTime <초>`, `-hintCount <n>` 실행 인자를 쓴다.
+UI 테스트는 `-uiTestSeed <n>`(판 고정, 광고·추적 팝업 끔), `-memorizeTime <초>`, `-hintCount <n>`, `-uiTestFreePeek YES`(광고 없이 다시 보기) 실행 인자를 쓴다.
 
 시크릿과 첫 배포 절차는 [docs/RELEASE.md](./docs/RELEASE.md), 스토어 제출 문구는 [docs/APP_STORE.md](./docs/APP_STORE.md) 참고.

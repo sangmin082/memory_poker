@@ -18,11 +18,12 @@ final class PlaythroughTests: XCTestCase {
 
     // MARK: - 도우미
 
-    private func launch(language: String, memorizeTime: Int, hints: Int = 3) {
+    private func launch(language: String, memorizeTime: Int, hints: Int = 3, freePeek: Bool = false) {
         let locale = language == "ko" ? "ko_KR" : "en_US"
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
                                "-uiTestSeed", "3", "-memorizeTime", "\(memorizeTime)",
                                "-hintCount", "\(hints)"]
+        if freePeek { app.launchArguments += ["-uiTestFreePeek", "YES"] }
         app.launch()
     }
 
@@ -223,7 +224,7 @@ final class PlaythroughTests: XCTestCase {
         tapCards([10])
         tapButton("선택 완료")
         waitForStatus("완벽! 최고의 조합입니다")
-        XCTAssertTrue(app.staticTexts["힌트를 쓴 판은 전적에 넣지 않습니다"].exists)
+        XCTAssertTrue(app.staticTexts["힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다"].exists)
 
         tapButton("한 판 더")
         waitForStatus("카드 16장을 외울 준비")
@@ -247,6 +248,43 @@ final class PlaythroughTests: XCTestCase {
         shot("19 힌트 소진")
     }
 
+    /// 다시 보기: 카드가 다시 공개되는 동안은 말을 놓을 수 없고, 끝나면 덮인다. 판마다 한 번.
+    /// (실제로는 보상형 광고를 본 뒤 시작한다. 테스트에서는 -uiTestFreePeek로 광고를 건너뛴다.)
+    func test6c_Peek() {
+        app.terminate()
+        launch(language: "ko", memorizeTime: 3, freePeek: true)
+
+        tapButton("컴퓨터 대전")
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        tapCards([9])
+
+        let peek = app.buttons["peek"]
+        XCTAssertTrue(peek.waitForExistence(timeout: 5))
+        XCTAssertTrue(peek.label.contains("10초 다시 보기"), peek.label)
+        peek.tap()
+        waitForStatus("카드를 다시 보는 중")
+        XCTAssertTrue(card(10).label.contains("클로버 A"), card(10).label)
+        XCTAssertTrue(card(9).label.contains("스페이드 Q"), card(9).label)
+        XCTAssertFalse(card(10).isEnabled, "다시 보는 동안에는 말을 놓을 수 없어야 합니다")
+        XCTAssertFalse(button(containing: "선택 완료").isEnabled)
+        XCTAssertTrue(app.staticTexts["timer"].exists)
+        shot("19b 다시 보기")
+
+        // "그만 보기"로 일찍 덮을 수 있고, 놓아 둔 말은 그대로다
+        tapButton("그만 보기")
+        waitForStatus("카드 2장을 고르세요")
+        XCTAssertEqual(card(9).label, "뒤집힌 카드, 말 놓음")
+        XCTAssertEqual(card(10).label, "뒤집힌 카드")
+        XCTAssertFalse(app.buttons["peek"].exists, "다시 보기는 판마다 한 번입니다")
+
+        tapCards([10])
+        tapButton("선택 완료")
+        XCTAssertTrue(button(containing: "한 판 더").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다"].exists)
+    }
+
     /// 사람끼리의 대전에는 힌트가 없다.
     func test7_NoHintInTwoPlayer() {
         tapButton("함께 하기")
@@ -254,6 +292,7 @@ final class PlaythroughTests: XCTestCase {
         tapButton("다 외웠어요")
         waitForStatus("플레이어 1이 고를 차례")
         XCTAssertFalse(app.buttons["hint"].exists)
+        XCTAssertFalse(app.buttons["peek"].exists)
     }
 
     func test8_StoreSheet() {

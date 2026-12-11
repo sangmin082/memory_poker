@@ -126,8 +126,8 @@ AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Con
 ■ 공개 시간 조절
 10초·20초·30초 중에 고르세요.
 
-■ 힌트
-막막할 때는 힌트를. 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다. 힌트를 쓴 판은 전적에 넣지 않습니다.
+■ 힌트와 다시 보기
+막막할 때는 힌트를. 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다. 광고를 보면 카드 16장을 10초 동안 다시 볼 수도 있습니다. 힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다.
 
 돈이나 칩, 베팅은 없습니다. 오직 기억력 대결입니다.
 
@@ -144,6 +144,7 @@ AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Con
 
 ```
 • 힌트: 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다.
+• 다시 보기: 광고를 보면 카드 16장을 10초 동안 다시 볼 수 있습니다.
 • 광고가 추가되었습니다. 카드를 외우거나 고르는 도중에는 나오지 않습니다.
 • 한 번 구매로 배너와 전면 광고를 없앨 수 있습니다.
 ```
@@ -152,6 +153,7 @@ AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Con
 
 ```
 • Hints: in Practice and vs Computer, a hint shows where one card of the best hand is.
+• Second look: watch an ad to see all 16 cards again for 10 seconds.
 • Ads have been added. They never appear while you are memorizing or picking.
 • A one-time purchase removes banner and full-screen ads.
 ```
@@ -161,7 +163,7 @@ AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Con
 ```
 Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
 
-Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one.
+Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
 
@@ -232,8 +234,8 @@ Every hand from straight flush to high card on one page, with example cards. No 
 ■ Reveal time
 Choose 10, 20 or 30 seconds.
 
-■ Hints
-Stuck? In Practice and vs Computer, a hint shows where one card of the best hand is. Rounds played with a hint don't count toward your record.
+■ Hints and a second look
+Stuck? In Practice and vs Computer, a hint shows where one card of the best hand is, and watching an ad lets you see all 16 cards again for 10 seconds. Rounds played with either don't count toward your record.
 
 No money, no chips, no betting — just memory.
 

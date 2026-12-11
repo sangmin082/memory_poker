@@ -6,6 +6,8 @@ struct GameScreen: View {
     @Environment(AdsManager.self) private var ads
     /// 남은 무료 힌트 (HintStore와 같은 값을 화면에 반영하려고 들고 있다)
     @State private var hintCount = HintStore.count
+    /// UI 테스트용: 광고 없이 다시 보기를 쓸 수 있게 한다
+    private let freePeek = UserDefaults.standard.bool(forKey: "uiTestFreePeek")
     /// 화면 녹화·미러링 중인가
     @Environment(\.isSceneCaptured) private var isSceneCaptured
 
@@ -35,12 +37,12 @@ struct GameScreen: View {
                     dimmed: dimmedCells,
                     starred: starredCells,
                     hinted: model.selectingSeat != nil ? Set([model.hintCell].compactMap { $0 }) : [],
-                    isInteractive: model.selectingSeat != nil,
+                    isInteractive: model.selectingSeat != nil && !model.isPeeking,
                     onTap: { model.toggle($0) }
                 )
                 .overlay {
                     // 녹화·미러링 중에는 외울 카드를 가린다 (시간은 그대로 흐른다)
-                    if isSceneCaptured, model.phase == .memorize {
+                    if isSceneCaptured, model.isTimerRunning {
                         captureCover
                     }
                 }
@@ -175,6 +177,8 @@ struct GameScreen: View {
         case .select(let seat), .handoff(let seat):
             if model.mode == .twoPlayer {
                 seat == .first ? Text("플레이어 1이 고를 차례") : Text("플레이어 2가 고를 차례")
+            } else if model.isPeeking {
+                Text("카드를 다시 보는 중")
             } else {
                 Text("카드 2장을 고르세요")
             }
@@ -228,6 +232,8 @@ struct GameScreen: View {
         case .select, .handoff:
             if model.mode == .twoPlayer {
                 Text("상대는 화면을 보지 마세요")
+            } else if model.isPeeking {
+                Text("시간이 끝나면 다시 덮입니다")
             } else {
                 Text("공유 카드 3장과 합쳐 가장 높은 조합을 만드세요")
             }
@@ -237,7 +243,7 @@ struct GameScreen: View {
             if let result = model.result, result.forfeitedBy != nil {
                 Text("카드가 공개된 동안에는 화면을 캡처할 수 없습니다")
             } else if let result = model.result, result.usedHint {
-                Text("힌트를 쓴 판은 전적에 넣지 않습니다")
+                Text("힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다")
             } else if let result = model.result, !result.bestWasFound {
                 Text("별 표시가 이 판에서 가장 높은 조합입니다")
             } else {
@@ -274,7 +280,7 @@ struct GameScreen: View {
                         .font(.caption)
                         .foregroundStyle(Theme.inkSoft)
                     Spacer()
-                    if model.phase == .memorize {
+                    if model.isTimerRunning {
                         Text(verbatim: "\(Int(model.remaining.rounded(.up)))")
                             .font(.system(size: 34, weight: .bold, design: .serif).monospacedDigit())
                             .foregroundStyle(model.remaining <= 5 ? Theme.accent : Theme.ink)
@@ -286,7 +292,7 @@ struct GameScreen: View {
 
             // 남은 시간 막대
             GeometryReader { proxy in
-                let fraction = model.phase == .memorize ? max(0, min(1, model.remaining / model.memorizeDuration)) : 0
+                let fraction = model.isTimerRunning ? max(0, min(1, model.remaining / model.timerDuration)) : 0
                 ZStack(alignment: .leading) {
                     Rectangle().fill(Theme.hairline)
                     Rectangle()
@@ -296,7 +302,7 @@ struct GameScreen: View {
                 }
             }
             .frame(height: 3)
-            .opacity(model.phase == .memorize ? 1 : 0)
+            .opacity(model.isTimerRunning ? 1 : 0)
             .accessibilityHidden(true)
         }
     }
@@ -325,15 +331,24 @@ struct GameScreen: View {
                 .buttonStyle(InkButtonStyle())
         case .select, .handoff:
             VStack(spacing: 12) {
-                HStack {
+                HStack(spacing: 8) {
                     Text("놓은 말 \(model.selection.count)/2")
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(Theme.inkSoft)
                     if model.allowsHints {
-                        Spacer()
-                        hintButton
+                        Spacer(minLength: 4)
+                        if model.isPeeking {
+                            Button("그만 보기") { model.endPeek() }
+                                .buttonStyle(HintButtonStyle())
+                                .accessibilityIdentifier("peek-stop")
+                        } else {
+                            peekButton
+                            hintButton
+                        }
                     }
                 }
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
                 Button("선택 완료") { model.confirm() }
                     .buttonStyle(InkButtonStyle(filled: true))
                     .disabled(!model.canConfirm)
@@ -364,6 +379,33 @@ struct GameScreen: View {
                         .padding(.top, 2)
                 }
             }
+        }
+    }
+
+    /// 다시 보기 버튼: 보상형 광고를 보면 카드 16장을 10초 동안 다시 공개한다. 판마다 한 번.
+    @ViewBuilder
+    private var peekButton: some View {
+        if !model.peekUsed {
+            let ready = freePeek || ads.rewardedReady
+            Button {
+                if freePeek {
+                    model.startPeek()
+                } else {
+                    ads.showRewarded { earned in
+                        if earned { model.startPeek() }
+                    }
+                }
+            } label: {
+                Label {
+                    Text("광고 보고 \(Int(MonetizationConfig.peekSeconds))초 다시 보기")
+                } icon: {
+                    Image(systemName: ready ? "eye.fill" : "hourglass")
+                }
+            }
+            .buttonStyle(HintButtonStyle())
+            .disabled(!ready)
+            .opacity(ready ? 1 : 0.45)
+            .accessibilityIdentifier("peek")
         }
     }
 

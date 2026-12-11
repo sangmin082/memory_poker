@@ -17,6 +17,9 @@ enum MonetizationConfig {
     /// 광고 제거 비소모성 인앱 결제 상품 ID (App Store Connect에 똑같이 등록)
     static let removeAdsProductID = "com.memorypoker.game.removeads"
 
+    /// "다시 보기"로 카드를 다시 공개하는 시간 (초)
+    static let peekSeconds: Double = 10
+
     /// 처음 설치했을 때 주는 무료 힌트 수
     static let freeHints = 3
 

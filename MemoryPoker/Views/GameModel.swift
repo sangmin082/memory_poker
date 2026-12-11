@@ -44,7 +44,7 @@ struct RoundResult: Equatable {
     let bestPick: Pick
     /// 암기 위반(카드 공개 중 스크린샷)으로 판이 끝났다면 위반한 자리
     var forfeitedBy: Seat?
-    /// 힌트를 쓴 판 (전적에 넣지 않는다)
+    /// 힌트나 다시 보기를 쓴 판 (전적에 넣지 않는다)
     var usedHint = false
 
     /// first 자리가 최고의 조합을 찾았는가
@@ -79,6 +79,10 @@ final class GameModel {
     private(set) var firstSelector: Seat = .first
     /// 힌트로 알려 준 칸 (이 판의 최고 조합에 들어가는 카드 한 장의 자리)
     private(set) var hintCell: Int?
+    /// "다시 보기"로 카드를 다시 공개하고 있는 중
+    private(set) var isPeeking = false
+    /// 이번 판에 다시 보기를 썼는가 (판마다 한 번)
+    private(set) var peekUsed = false
 
     // 온라인
     /// 내가 이번 판 준비를 눌렀는가
@@ -130,7 +134,12 @@ final class GameModel {
         return nil
     }
 
-    var isCardsFaceUp: Bool { phase == .memorize || phase == .reveal }
+    var isCardsFaceUp: Bool { phase == .memorize || phase == .reveal || isPeeking }
+
+    /// 남은 시간 타이머가 돌고 있는가 (암기 단계 또는 다시 보기)
+    var isTimerRunning: Bool { phase == .memorize || isPeeking }
+    /// 지금 도는 타이머의 전체 길이(초)
+    var timerDuration: Double { isPeeking ? MonetizationConfig.peekSeconds : memorizeDuration }
 
     var isCommunityVisible: Bool {
         switch phase {
@@ -145,7 +154,7 @@ final class GameModel {
         return nil
     }
 
-    var canConfirm: Bool { selectingSeat != nil && selection.count == 2 }
+    var canConfirm: Bool { selectingSeat != nil && selection.count == 2 && !isPeeking }
 
     /// 내가 놓고 확정한 말 (온라인에서 상대를 기다리는 동안 보여 준다)
     var confirmedPick: Pick? { picks[.first] }
@@ -159,7 +168,46 @@ final class GameModel {
     }
 
     /// 지금 힌트를 쓸 수 있는가 (고르는 단계, 판마다 한 번)
-    var canUseHint: Bool { allowsHints && selectingSeat != nil && hintCell == nil }
+    var canUseHint: Bool { allowsHints && selectingSeat != nil && hintCell == nil && !isPeeking }
+
+    /// 지금 다시 보기를 쓸 수 있는가 (고르는 단계, 판마다 한 번)
+    var canPeek: Bool { allowsHints && selectingSeat != nil && !peekUsed && !isPeeking }
+
+    /// 카드 16장을 정해진 시간 동안 다시 공개한다. 그동안은 말을 놓을 수 없다.
+    func startPeek() {
+        guard canPeek else { return }
+        peekUsed = true
+        isPeeking = true
+        remaining = MonetizationConfig.peekSeconds
+        Haptics.move()
+
+        let deadline = Date().addingTimeInterval(MonetizationConfig.peekSeconds)
+        timerTask?.cancel()
+        timerTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(100))
+                guard let self, !Task.isCancelled, self.isPeeking else { return }
+                let left = deadline.timeIntervalSinceNow
+                if left <= 0 {
+                    self.endPeek()
+                    return
+                }
+                if left <= 3, Int(left.rounded(.up)) != Int(self.remaining.rounded(.up)) {
+                    Haptics.tap()
+                }
+                self.remaining = left
+            }
+        }
+    }
+
+    /// 다시 보기를 끝내고 카드를 덮는다 (시간이 끝났거나 "그만 보기").
+    func endPeek() {
+        guard isPeeking else { return }
+        timerTask?.cancel()
+        isPeeking = false
+        remaining = 0
+        Haptics.move()
+    }
 
     /// 이 판의 최고 조합에 들어가는 카드 한 장의 자리를 알려 준다.
     /// 이미 말을 놓은 칸이 최고 조합의 일부라면 그 짝이 되는 칸을 알려 준다.
@@ -225,7 +273,7 @@ final class GameModel {
 
     /// 칸을 눌러 말을 놓거나 치운다. 세 번째 칸을 누르면 먼저 놓은 말을 옮긴다.
     func toggle(_ index: Int) {
-        guard selectingSeat != nil, deal.board.indices.contains(index) else { return }
+        guard selectingSeat != nil, !isPeeking, deal.board.indices.contains(index) else { return }
         if let position = selection.firstIndex(of: index) {
             selection.remove(at: position)
         } else {
@@ -236,7 +284,7 @@ final class GameModel {
     }
 
     func confirm() {
-        guard let seat = selectingSeat, selection.count == 2 else { return }
+        guard let seat = selectingSeat, selection.count == 2, !isPeeking else { return }
         let pick = Pick(selection[0], selection[1])
         picks[seat] = pick
         selection = []
@@ -286,6 +334,8 @@ final class GameModel {
         result = nil
         remaining = 0
         hintCell = nil
+        isPeeking = false
+        peekUsed = false
         isLocalReady = false
         if mode == .twoPlayer { firstSelector = firstSelector.other }
         phase = .ready
@@ -302,7 +352,7 @@ final class GameModel {
 
     /// 카드가 공개된 동안 스크린샷을 찍으면 그 판은 몰수패.
     func screenshotTaken() {
-        guard phase == .memorize else { return }
+        guard phase == .memorize || isPeeking else { return }
         if mode == .online {
             client?.send(OnlineMessage(kind: .forfeit, round: roundIndex))
         }
@@ -312,6 +362,7 @@ final class GameModel {
     private func forfeit(by seat: Seat) {
         timerTask?.cancel()
         remaining = 0
+        isPeeking = false
         selection = []
         picks = [:]
         let best = deal.best()
@@ -409,7 +460,7 @@ final class GameModel {
             outcome: outcome,
             bestValue: best.value,
             bestPick: foundBest ?? best.picks[0],
-            usedHint: hintCell != nil
+            usedHint: hintCell != nil || peekUsed
         )
         result = roundResult
         phase = .reveal
