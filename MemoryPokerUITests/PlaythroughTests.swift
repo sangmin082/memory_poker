@@ -18,10 +18,11 @@ final class PlaythroughTests: XCTestCase {
 
     // MARK: - 도우미
 
-    private func launch(language: String, memorizeTime: Int) {
+    private func launch(language: String, memorizeTime: Int, hints: Int = 3) {
         let locale = language == "ko" ? "ko_KR" : "en_US"
         app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
-                               "-uiTestSeed", "3", "-memorizeTime", "\(memorizeTime)"]
+                               "-uiTestSeed", "3", "-memorizeTime", "\(memorizeTime)",
+                               "-hintCount", "\(hints)"]
         app.launch()
     }
 
@@ -194,6 +195,74 @@ final class PlaythroughTests: XCTestCase {
         tapButton("다 외웠어요")
         waitForStatus("플레이어 2가 고를 차례")
         shot("14 둘째 판: 플레이어 2 먼저")
+    }
+
+    /// 힌트: 이미 놓은 칸(9번)의 짝인 10번을 알려 준다. 힌트를 쓴 판은 전적에 넣지 않는다.
+    func test6_Hint() {
+        app.terminate()
+        launch(language: "ko", memorizeTime: 3, hints: 1)
+
+        tapButton("연습")
+        waitForStatus("카드 16장을 외울 준비")
+        let recordBefore = app.staticTexts["record"].exists ? app.staticTexts["record"].label : ""
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+
+        let hint = app.buttons["hint"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 5))
+        XCTAssertTrue(hint.label.contains("힌트 1"), hint.label)
+
+        tapCards([9])
+        hint.tap()
+        XCTAssertTrue(app.staticTexts["별 표시가 힌트입니다"].waitForExistence(timeout: 5))
+        XCTAssertEqual(card(10).label, "뒤집힌 카드, 힌트")
+        XCTAssertEqual(card(9).label, "뒤집힌 카드, 말 놓음")
+        shot("18 힌트")
+
+        tapCards([10])
+        tapButton("선택 완료")
+        waitForStatus("완벽! 최고의 조합입니다")
+        XCTAssertTrue(app.staticTexts["힌트를 쓴 판은 전적에 넣지 않습니다"].exists)
+
+        tapButton("한 판 더")
+        waitForStatus("카드 16장을 외울 준비")
+        let recordAfter = app.staticTexts["record"].exists ? app.staticTexts["record"].label : ""
+        XCTAssertEqual(recordAfter, recordBefore, "힌트를 쓴 판이 전적에 들어갔습니다")
+    }
+
+    /// 힌트가 떨어지면 광고 버튼으로 바뀐다 (테스트에서는 광고가 꺼져 있어 누를 수 없다).
+    func test6b_HintsRunOut() {
+        app.terminate()
+        launch(language: "ko", memorizeTime: 3, hints: 0)
+
+        tapButton("컴퓨터 대전")
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        let hint = app.buttons["hint"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 5))
+        XCTAssertTrue(hint.label.contains("광고"), hint.label)
+        XCTAssertFalse(hint.isEnabled)
+        shot("19 힌트 소진")
+    }
+
+    /// 사람끼리의 대전에는 힌트가 없다.
+    func test7_NoHintInTwoPlayer() {
+        tapButton("함께 하기")
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("플레이어 1이 고를 차례")
+        XCTAssertFalse(app.buttons["hint"].exists)
+    }
+
+    func test8_StoreSheet() {
+        XCTAssertTrue(app.buttons["open-store"].waitForExistence(timeout: 5))
+        app.buttons["open-store"].tap()
+        XCTAssertTrue(button(containing: "구매 복원").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["store-buy"].exists)
+        shot("31 광고 제거")
+        tapButton("닫기")
     }
 
     func test5_English() {

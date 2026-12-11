@@ -44,6 +44,8 @@ struct RoundResult: Equatable {
     let bestPick: Pick
     /// 암기 위반(카드 공개 중 스크린샷)으로 판이 끝났다면 위반한 자리
     var forfeitedBy: Seat?
+    /// 힌트를 쓴 판 (전적에 넣지 않는다)
+    var usedHint = false
 
     /// first 자리가 최고의 조합을 찾았는가
     var isPerfect: Bool { values[.first] == bestValue }
@@ -75,6 +77,8 @@ final class GameModel {
     private(set) var sessionWins: [Seat: Int] = [.first: 0, .second: 0]
     /// 2인 대전에서 이번 판에 먼저 고르는 쪽 (판마다 바뀐다)
     private(set) var firstSelector: Seat = .first
+    /// 힌트로 알려 준 칸 (이 판의 최고 조합에 들어가는 카드 한 장의 자리)
+    private(set) var hintCell: Int?
 
     // 온라인
     /// 내가 이번 판 준비를 눌렀는가
@@ -145,6 +149,27 @@ final class GameModel {
 
     /// 내가 놓고 확정한 말 (온라인에서 상대를 기다리는 동안 보여 준다)
     var confirmedPick: Pick? { picks[.first] }
+
+    /// 힌트는 혼자 하는 모드(연습·컴퓨터 대전)에서만 쓴다. 사람끼리의 대전에서는 공정하지 않다.
+    var allowsHints: Bool {
+        switch mode {
+        case .practice, .vsBot: return true
+        case .twoPlayer, .online: return false
+        }
+    }
+
+    /// 지금 힌트를 쓸 수 있는가 (고르는 단계, 판마다 한 번)
+    var canUseHint: Bool { allowsHints && selectingSeat != nil && hintCell == nil }
+
+    /// 이 판의 최고 조합에 들어가는 카드 한 장의 자리를 알려 준다.
+    /// 이미 말을 놓은 칸이 최고 조합의 일부라면 그 짝이 되는 칸을 알려 준다.
+    func useHint() {
+        guard canUseHint else { return }
+        let best = deal.best().picks
+        let matching = best.first { pick in selection.contains { pick.contains($0) } } ?? best[0]
+        hintCell = matching.indices.first { !selection.contains($0) } ?? matching.low
+        Haptics.success()
+    }
 
     // MARK: - 진행
 
@@ -260,6 +285,7 @@ final class GameModel {
         selection = []
         result = nil
         remaining = 0
+        hintCell = nil
         isLocalReady = false
         if mode == .twoPlayer { firstSelector = firstSelector.other }
         phase = .ready
@@ -382,7 +408,8 @@ final class GameModel {
             values: values,
             outcome: outcome,
             bestValue: best.value,
-            bestPick: foundBest ?? best.picks[0]
+            bestPick: foundBest ?? best.picks[0],
+            usedHint: hintCell != nil
         )
         result = roundResult
         phase = .reveal
@@ -392,11 +419,15 @@ final class GameModel {
     private func record(_ result: RoundResult) {
         switch mode {
         case .practice:
-            Stats.addPractice(perfect: result.forfeitedBy == nil && result.isPerfect)
+            if !result.usedHint {
+                Stats.addPractice(perfect: result.forfeitedBy == nil && result.isPerfect)
+            }
             result.forfeitedBy == nil && result.isPerfect ? Haptics.success() : Haptics.failure()
         case .vsBot(let level):
             guard let outcome = result.outcome else { return }
-            Stats.add(outcome, level: level)
+            if !result.usedHint {
+                Stats.add(outcome, level: level)
+            }
             feedback(for: outcome)
         case .twoPlayer:
             switch result.outcome {

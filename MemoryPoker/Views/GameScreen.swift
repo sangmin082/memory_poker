@@ -3,6 +3,9 @@ import SwiftUI
 struct GameScreen: View {
     @State private var model: GameModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(AdsManager.self) private var ads
+    /// 남은 무료 힌트 (HintStore와 같은 값을 화면에 반영하려고 들고 있다)
+    @State private var hintCount = HintStore.count
     /// 화면 녹화·미러링 중인가
     @Environment(\.isSceneCaptured) private var isSceneCaptured
 
@@ -31,6 +34,7 @@ struct GameScreen: View {
                     tokens: tokens,
                     dimmed: dimmedCells,
                     starred: starredCells,
+                    hinted: model.selectingSeat != nil ? Set([model.hintCell].compactMap { $0 }) : [],
                     isInteractive: model.selectingSeat != nil,
                     onTap: { model.toggle($0) }
                 )
@@ -63,6 +67,10 @@ struct GameScreen: View {
         }
         .toolbarBackground(Theme.paper, for: .navigationBar)
         .onDisappear { model.stop() }
+        .onChange(of: model.phase) { _, phase in
+            if phase == .reveal { ads.roundDidEnd() }
+        }
+        .onAppear { hintCount = HintStore.count }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
             // 규칙: 카드가 공개된 동안 화면을 캡처하면 암기 위반으로 그 판은 몰수패
             model.screenshotTaken()
@@ -228,6 +236,8 @@ struct GameScreen: View {
         case .reveal:
             if let result = model.result, result.forfeitedBy != nil {
                 Text("카드가 공개된 동안에는 화면을 캡처할 수 없습니다")
+            } else if let result = model.result, result.usedHint {
+                Text("힌트를 쓴 판은 전적에 넣지 않습니다")
             } else if let result = model.result, !result.bestWasFound {
                 Text("별 표시가 이 판에서 가장 높은 조합입니다")
             } else {
@@ -315,9 +325,15 @@ struct GameScreen: View {
                 .buttonStyle(InkButtonStyle())
         case .select, .handoff:
             VStack(spacing: 12) {
-                Text("놓은 말 \(model.selection.count)/2")
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(Theme.inkSoft)
+                HStack {
+                    Text("놓은 말 \(model.selection.count)/2")
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(Theme.inkSoft)
+                    if model.allowsHints {
+                        Spacer()
+                        hintButton
+                    }
+                }
                 Button("선택 완료") { model.confirm() }
                     .buttonStyle(InkButtonStyle(filled: true))
                     .disabled(!model.canConfirm)
@@ -339,11 +355,55 @@ struct GameScreen: View {
                     if !result.bestWasFound {
                         bestRow(result)
                     }
-                    Button("한 판 더") { model.nextRound() }
+                    Button("한 판 더") {
+                        // 사람끼리 맞춰 가는 온라인 대전에서는 전면 광고를 띄우지 않는다
+                        if model.mode != .online { ads.maybeShowInterstitial() }
+                        model.nextRound()
+                    }
                         .buttonStyle(InkButtonStyle(filled: true))
                         .padding(.top, 2)
                 }
             }
+        }
+    }
+
+    /// 힌트 버튼: 남은 힌트가 있으면 바로 쓰고, 없으면 보상형 광고를 본 뒤 쓴다.
+    @ViewBuilder
+    private var hintButton: some View {
+        if model.hintCell != nil {
+            Text("별 표시가 힌트입니다")
+                .font(.footnote)
+                .foregroundStyle(Theme.gold)
+        } else if hintCount > 0 {
+            Button {
+                HintStore.count -= 1
+                hintCount = HintStore.count
+                model.useHint()
+            } label: {
+                Label {
+                    Text("힌트 \(hintCount)")
+                } icon: {
+                    Image(systemName: "lightbulb.fill")
+                }
+            }
+            .buttonStyle(HintButtonStyle())
+            .accessibilityIdentifier("hint")
+        } else {
+            Button {
+                ads.showRewarded { earned in
+                    if earned { model.useHint() }
+                }
+            } label: {
+                Label {
+                    ads.rewardedReady ? Text("광고 보고 힌트") : Text("광고 준비 중…")
+                } icon: {
+                    Image(systemName: ads.rewardedReady ? "play.rectangle.fill" : "hourglass")
+                }
+            }
+            .buttonStyle(HintButtonStyle())
+            .disabled(!ads.rewardedReady)
+            .opacity(ads.rewardedReady ? 1 : 0.45)
+            .accessibilityIdentifier("hint")
         }
     }
 

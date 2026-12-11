@@ -4,6 +4,8 @@ struct HomeView: View {
     @AppStorage("botLevel") private var botLevel: BotLevel = .normal
     @AppStorage("memorizeTime") private var memorizeTime: Int = GameSettings.defaultMemorizeSeconds
     @State private var showRules = false
+    @State private var showStore = false
+    @Environment(PurchaseManager.self) private var purchases
 
     private let timeOptions = [10, 20, 30]
 
@@ -22,20 +24,34 @@ struct HomeView: View {
 
                     Spacer()
 
-                    Button {
-                        showRules = true
-                    } label: {
-                        Text("규칙과 족보 보기")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.inkSoft)
-                            .underline()
+                    HStack {
+                        Button {
+                            showRules = true
+                        } label: {
+                            Text("규칙과 족보 보기")
+                                .font(.footnote)
+                                .foregroundStyle(Theme.inkSoft)
+                                .underline()
+                        }
+                        Spacer()
+                        Button {
+                            showStore = true
+                        } label: {
+                            (purchases.removeAdsPurchased ? Text("광고 제거됨") : Text("광고 제거"))
+                                .font(.footnote)
+                                .foregroundStyle(Theme.inkSoft)
+                                .underline()
+                        }
+                        .accessibilityIdentifier("open-store")
                     }
-                    .padding(.bottom, 20)
+                    .padding(.bottom, 16)
                 }
                 .padding(.horizontal, 28)
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showRules) { RulesView() }
+            .sheet(isPresented: $showStore) { StoreView() }
+            .safeAreaInset(edge: .bottom, spacing: 0) { BannerSlot() }
         }
         .tint(Theme.ink)
     }

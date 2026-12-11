@@ -138,6 +138,8 @@ struct BoardGridView: View {
     var dimmed: Set<Int> = []
     /// 최고의 조합이 되는 칸
     var starred: Set<Int> = []
+    /// 힌트로 알려 준 칸 (뒷면일 때 금색 테두리와 별)
+    var hinted: Set<Int> = []
     var isInteractive: Bool = false
     var onTap: (Int) -> Void = { _ in }
 
@@ -169,6 +171,7 @@ struct BoardGridView: View {
     private func cell(_ index: Int, width: CGFloat) -> some View {
         let seats = tokens[index] ?? []
         let isStarred = starred.contains(index)
+        let isHinted = hinted.contains(index)
 
         return Button {
             onTap(index)
@@ -200,6 +203,20 @@ struct BoardGridView: View {
                         .offset(x: width * 0.08, y: -width * 0.08)
                     }
                 }
+                .overlay {
+                    if !isFaceUp, isHinted {
+                        RoundedRectangle(cornerRadius: width * 0.1)
+                            .strokeBorder(Theme.gold, lineWidth: max(2, width * 0.06))
+                    }
+                }
+                .overlay(alignment: .topLeading) {
+                    if !isFaceUp, isHinted {
+                        Image(systemName: "star.fill")
+                            .font(.system(size: width * 0.2))
+                            .foregroundStyle(Theme.gold)
+                            .padding(width * 0.12)
+                    }
+                }
                 .overlay(alignment: .topLeading) {
                     if isFaceUp, isStarred {
                         Image(systemName: "star.fill")
@@ -215,17 +232,18 @@ struct BoardGridView: View {
         .buttonStyle(CardButtonStyle())
         .disabled(!isInteractive)
         .accessibilityIdentifier("card-\(index)")
-        .accessibilityLabel(Text(accessibilityText(index, seats: seats, isStarred: isStarred)))
+        .accessibilityLabel(Text(accessibilityText(index, seats: seats, isStarred: isStarred, isHinted: isHinted)))
         .accessibilityAddTraits(!isFaceUp && !seats.isEmpty ? .isSelected : [])
     }
 
-    private func accessibilityText(_ index: Int, seats: [Seat], isStarred: Bool) -> String {
+    private func accessibilityText(_ index: Int, seats: [Seat], isStarred: Bool, isHinted: Bool) -> String {
         var parts: [String] = []
         if isFaceUp {
             parts.append(cards[index].spokenName)
             if isStarred { parts.append(String(localized: "최고의 조합")) }
         } else {
             parts.append(String(localized: "뒤집힌 카드"))
+            if isHinted { parts.append(String(localized: "힌트")) }
         }
         if !seats.isEmpty { parts.append(String(localized: "말 놓음")) }
         return parts.joined(separator: ", ")

@@ -41,6 +41,21 @@ struct InkButtonStyle: ButtonStyle {
     }
 }
 
+/// 힌트 버튼: 금색 테두리의 작은 알약
+struct HintButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(.footnote, weight: .semibold))
+            .padding(.vertical, 5)
+            .padding(.horizontal, 10)
+            .foregroundStyle(Theme.ink)
+            .background(
+                Capsule().strokeBorder(Theme.gold, lineWidth: 1.5)
+            )
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
 /// 엔진 타입의 화면 표기 (엔진은 UI·현지화와 분리되어 있음)
 extension BotLevel {
     var label: LocalizedStringKey {

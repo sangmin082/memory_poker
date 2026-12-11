@@ -145,6 +145,22 @@
         }
       }
     },
+    "같은 Apple 계정의 다른 기기에서는 '구매 복원'으로 다시 적용할 수 있습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On another device with the same Apple Account, use \"Restore Purchase\" to apply it again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 Apple 계정의 다른 기기에서는 '구매 복원'으로 다시 적용할 수 있습니다."
+          }
+        }
+      }
+    },
     "같은 족보라면" : {
       "localizations" : {
         "en" : {
@@ -221,6 +237,166 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 카드 3장과 합쳐 가장 높은 조합을 만드세요"
+          }
+        }
+      }
+    },
+    "광고 보고 힌트" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch ad for a hint"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 보고 힌트"
+          }
+        }
+      }
+    },
+    "광고 제거" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Ads"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 제거"
+          }
+        }
+      }
+    },
+    "광고 제거 구매 · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Ads · %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 제거 구매 · %@"
+          }
+        }
+      }
+    },
+    "광고 제거가 적용되어 있습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ads are removed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 제거가 적용되어 있습니다"
+          }
+        }
+      }
+    },
+    "광고 제거됨" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ads removed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 제거됨"
+          }
+        }
+      }
+    },
+    "광고 준비 중…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading ad…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 준비 중…"
+          }
+        }
+      }
+    },
+    "구매 복원" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchase"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 복원"
+          }
+        }
+      }
+    },
+    "구매 승인을 기다리는 중입니다. 승인되면 자동으로 적용됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is awaiting approval. It will apply automatically once approved."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 승인을 기다리는 중입니다. 승인되면 자동으로 적용됩니다."
+          }
+        }
+      }
+    },
+    "구매 영수증을 확인하지 못했습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase receipt couldn't be verified."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매 영수증을 확인하지 못했습니다."
+          }
+        }
+      }
+    },
+    "구매하지 못했습니다. 다시 시도해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase didn't go through. Please try again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구매하지 못했습니다. 다시 시도해 주세요."
           }
         }
       }
@@ -705,6 +881,22 @@
         }
       }
     },
+    "별 표시가 힌트입니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The star is your hint"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별 표시가 힌트입니다"
+          }
+        }
+      }
+    },
     "별 표시는 이 판에서 가장 높은 조합" : {
       "localizations" : {
         "en" : {
@@ -733,6 +925,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보통"
+          }
+        }
+      }
+    },
+    "복원하지 못했습니다. 다시 시도해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore failed. Please try again."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원하지 못했습니다. 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "복원할 구매 내역이 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's no purchase to restore."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복원할 구매 내역이 없습니다."
           }
         }
       }
@@ -845,6 +1069,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대의 입장을 기다리는 중…"
+          }
+        }
+      }
+    },
+    "상품 정보를 불러오는 중…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading product…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상품 정보를 불러오는 중…"
           }
         }
       }
@@ -1233,6 +1473,22 @@
         }
       }
     },
+    "연습과 컴퓨터 대전에서는 판마다 한 번 힌트를 쓸 수 있습니다. 최고의 조합에 들어가는 카드 한 장의 자리를 알려 주며, 힌트를 쓴 판은 전적에 넣지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Practice and vs Computer you can use one hint per round. It shows where one card of the best hand is; rounds played with a hint don't count toward your record."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습과 컴퓨터 대전에서는 판마다 한 번 힌트를 쓸 수 있습니다. 최고의 조합에 들어가는 카드 한 장의 자리를 알려 주며, 힌트를 쓴 판은 전적에 넣지 않습니다."
+          }
+        }
+      }
+    },
     "온라인 대전" : {
       "localizations" : {
         "en" : {
@@ -1421,6 +1677,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "준비됐어요"
+          }
+        }
+      }
+    },
+    "지금은 상품 정보를 불러올 수 없습니다. 잠시 뒤 다시 시도해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The product can't be loaded right now. Please try again later."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 상품 정보를 불러올 수 없습니다. 잠시 뒤 다시 시도해 주세요."
           }
         }
       }
@@ -1985,6 +2257,22 @@
         }
       }
     },
+    "한 번 구매하면 첫 화면의 배너와 판 사이의 전면 광고가 사라집니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A one-time purchase removes the banner on the home screen and the full-screen ads between rounds."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 구매하면 첫 화면의 배너와 판 사이의 전면 광고가 사라집니다."
+          }
+        }
+      }
+    },
     "한 판 더" : {
       "localizations" : {
         "en" : {
@@ -2045,6 +2333,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "화면 녹화·미러링 중에는\n카드를 볼 수 없습니다"
+          }
+        }
+      }
+    },
+    "힌트" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hint"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "힌트"
+          }
+        }
+      }
+    },
+    "힌트 %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hint %lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "힌트 %lld"
+          }
+        }
+      }
+    },
+    "힌트가 떨어졌을 때 '광고 보고 힌트'는 그대로 쓸 수 있습니다. 보고 싶을 때만 보는 광고입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"Watch ad for a hint\" stays available when you run out of hints. That ad only plays when you choose it."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "힌트가 떨어졌을 때 '광고 보고 힌트'는 그대로 쓸 수 있습니다. 보고 싶을 때만 보는 광고입니다."
+          }
+        }
+      }
+    },
+    "힌트를 쓴 판은 전적에 넣지 않습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rounds played with a hint don't count toward your record"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "힌트를 쓴 판은 전적에 넣지 않습니다"
           }
         }
       }
