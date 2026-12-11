@@ -41,10 +41,52 @@ App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 �
 
 - **무료**, 판매 국가 전체
 
-## 앱 개인정보 보호
+## 앱 개인정보 보호 (1.1부터 바뀜)
 
-- "데이터를 수집하지 않음" 선택
-  (온라인 대전은 방 코드와 고른 칸만 중계 서버로 상대에게 전달하고, 사용자·기기를 식별하는 정보는 보내지 않는다)
+1.1부터 광고(AdMob)가 들어가므로 "데이터를 수집하지 않음"에서 아래로 **바꿔야 한다**.
+앱 자체는 수집하지 않고, 수집 주체는 Google 광고 SDK다. Google이 안내하는 표준 신고 항목:
+
+| 데이터 유형 | 용도 | 사용자와 연결 | 추적에 사용 |
+|---|---|---|---|
+| 식별자 › 기기 ID | 서드파티 광고, 분석 | 예 | 예 |
+| 사용 데이터 › 광고 데이터 | 서드파티 광고, 분석 | 예 | 예 |
+| 사용 데이터 › 제품 상호 작용 | 서드파티 광고, 분석 | 예 | 아니요 |
+| 진단 › 성능 데이터, 충돌 데이터 | 분석 | 아니요 | 아니요 |
+| 위치 › 대략적인 위치 | 서드파티 광고 | 예 | 아니요 |
+
+기억의 만찬에 신고한 것과 같은 내용으로 넣으면 된다.
+온라인 대전은 방 코드와 고른 칸만 중계 서버로 상대에게 전달하고, 사용자·기기를 식별하는 정보는 보내지 않는다.
+
+## 인앱 결제 (1.1)
+
+App Store Connect › 앱 › 수익화 › 앱 내 구입에서 **비소모성** 상품을 하나 만든다.
+
+| 항목 | 값 |
+|---|---|
+| 유형 | 비소모성 |
+| 참조 이름 | 광고 제거 |
+| 제품 ID | com.memorypoker.game.removeads |
+| 가격 | 원하는 가격 (예: ₩3,300) |
+| 표시 이름 (한국어) | 광고 제거 |
+| 설명 (한국어) | 배너와 전면 광고를 없앱니다. |
+| 표시 이름 (영어) | Remove Ads |
+| 설명 (영어) | Removes banner and full-screen ads. |
+
+- 심사용 스크린샷: UI 테스트 아티팩트의 "31 광고 제거" 화면을 쓰면 된다.
+- 첫 인앱 결제는 **앱 버전 1.1의 "앱 내 구입 및 구독" 칸에 추가해서 함께 심사**에 올려야 한다.
+- 유료 앱 계약과 은행·세금 정보가 "활성"이어야 판매된다.
+
+## 광고 (1.1) — 출시 전에 실제 ID로 교체
+
+지금 코드에는 Google 테스트 광고 ID가 들어 있다. AdMob에서 기억 포커를 iOS 앱으로 등록하고
+광고 단위 3개(보상형·전면·배너)를 만든 뒤 아래를 바꾼다.
+
+| 무엇 | 어디 |
+|---|---|
+| AdMob 앱 ID (`ca-app-pub-…~…`) | `MemoryPoker/Info.plist`의 `GADApplicationIdentifier` |
+| 보상형·전면·배너 광고 단위 ID | `MemoryPoker/Monetization/MonetizationConfig.swift` |
+
+AdMob의 app-ads.txt 확인을 받으려면 개발자 웹사이트(App Store Connect의 마케팅 URL) 루트에 파일이 있어야 한다.
 
 ## 버전 1.0
 
@@ -84,9 +126,12 @@ App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 �
 ■ 공개 시간 조절
 10초·20초·30초 중에 고르세요.
 
+■ 힌트
+막막할 때는 힌트를. 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다. 힌트를 쓴 판은 전적에 넣지 않습니다.
+
 돈이나 칩, 베팅은 없습니다. 오직 기억력 대결입니다.
 
-광고 없음 · 인앱 결제 없음 · 데이터 수집 없음 · 회원 가입 없음
+회원 가입 없음 · 외우는 도중에는 광고 없음 · 광고 제거 구매 가능
 ```
 
 ### 키워드 (100)
@@ -95,16 +140,28 @@ App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 �
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능
+### 이 버전의 새로운 기능 (1.1)
 
 ```
-첫 출시입니다.
+• 힌트: 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다.
+• 광고가 추가되었습니다. 카드를 외우거나 고르는 도중에는 나오지 않습니다.
+• 한 번 구매로 배너와 전면 광고를 없앨 수 있습니다.
+```
+
+영어:
+
+```
+• Hints: in Practice and vs Computer, a hint shows where one card of the best hand is.
+• Ads have been added. They never appear while you are memorizing or picking.
+• A one-time purchase removes banner and full-screen ads.
 ```
 
 ### 앱 심사 정보 › 메모
 
 ```
-Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips, no currency (real or virtual), no in-app purchases and no ads. No account or sign-in is required.
+Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
+
+Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one.
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
 
@@ -175,9 +232,12 @@ Every hand from straight flush to high card on one page, with example cards. No 
 ■ Reveal time
 Choose 10, 20 or 30 seconds.
 
+■ Hints
+Stuck? In Practice and vs Computer, a hint shows where one card of the best hand is. Rounds played with a hint don't count toward your record.
+
 No money, no chips, no betting — just memory.
 
-No ads · No in-app purchases · No data collected · No account
+No account · No ads while memorizing · Remove Ads available
 ```
 
 키워드:

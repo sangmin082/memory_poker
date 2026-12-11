@@ -3,7 +3,7 @@
 16장을 외우고, 2장을 골라, 공유 카드 3장과 가장 높은 조합을 만드는 게임. SwiftUI로 만든 네이티브 iOS 앱.
 
 - Bundle ID: `com.memorypoker.game`
-- 데이터 수집 없음 · 한국어/영어 · 온라인 대전 말고는 인터넷 없이 동작
+- 한국어/영어 · 온라인 대전과 광고 말고는 인터넷 없이 동작
 
 ## 게임 규칙
 
@@ -22,6 +22,7 @@ MemoryPoker/
   App/      MemoryPokerApp.swift
   Engine/   Card.swift(카드·덱·시드 난수) Hand.swift(족보 판정·비교) Deal.swift(판·선택·최고 조합)
   AI/       Bot.swift (불완전한 기억 + 완전한 수읽기 / 쉬움·보통·어려움)
+  Monetization/ MonetizationConfig.swift(광고 ID·상품 ID·빈도) AdsManager.swift PurchaseManager.swift
   Online/   OnlineConfig.swift(서버 주소·메시지) RoomClient.swift(WebSocket 방 만들기·입장·중계)
   Views/    HomeView / GameScreen / GameModel(진행·타이머·온라인 동기화) / OnlineLobbyView / CardView(카드·말·게임판) / RulesView / Theme / Stats / Haptics
 Tests/MemoryPokerCoreTests/   엔진·AI 단위 테스트 (Package.swift)
@@ -34,6 +35,11 @@ MemoryPokerUITests/           시뮬레이터 플레이 테스트, 스토어 스
 - **온라인 대전**: 방을 만들면 6자리 코드가 나오고, 상대가 코드를 넣으면 각자의 기기에서 겨룬다.
 - **캡처 방지**: 카드가 공개된 동안 스크린샷을 찍으면 암기 위반으로 그 판은 몰수패(연습·한 기기 2인은 무효).
   화면 녹화·미러링 중에는 카드가 가려진다.
+- **힌트**: 연습·컴퓨터 대전에서 판마다 한 번, 최고 조합에 들어가는 카드 한 장의 자리를 알려 준다.
+  무료 3개, 떨어지면 보상형 광고를 보고 쓴다. 힌트를 쓴 판은 전적에 넣지 않는다.
+- **광고(AdMob)와 광고 제거**: 첫 화면 배너, 3판마다 "한 판 더"에서 전면(온라인 대전 제외).
+  외우거나 고르는 도중에는 띄우지 않는다. 비소모성 인앱결제 `com.memorypoker.game.removeads`로 배너·전면을 없앤다.
+  **광고 ID는 아직 Google 테스트 ID** — `docs/APP_STORE.md`의 "광고" 절 참고.
 - **카드 공개 시간**: 10초 / 20초(기본) / 30초.
 - 공개 단계에서 이 판의 **최고 조합**에 별 표시.
 
@@ -84,6 +90,6 @@ CI (GitHub Actions):
 - `.github/workflows/testflight.yml` — Actions 탭 Run workflow 또는 `v*` 태그 푸시 시 TestFlight 업로드
   (다른 앱들과 같은 방식: `scripts/asc.py`가 번들 ID 등록·빌드 번호 결정, fastlane match 서명)
 
-UI 테스트는 `-uiTestSeed <n>`(판 고정)과 `-memorizeTime <초>` 실행 인자를 쓴다.
+UI 테스트는 `-uiTestSeed <n>`(판 고정, 광고·추적 팝업 끔), `-memorizeTime <초>`, `-hintCount <n>` 실행 인자를 쓴다.
 
 시크릿과 첫 배포 절차는 [docs/RELEASE.md](./docs/RELEASE.md), 스토어 제출 문구는 [docs/APP_STORE.md](./docs/APP_STORE.md) 참고.
