@@ -6,6 +6,7 @@
 |---|---|---|
 | `iOS` | main·claude/** 푸시와 PR | 엔진 테스트, 서명 없는 앱 빌드 (시크릿 필요 없음) |
 | `TestFlight` | Actions 탭에서 Run workflow, 또는 `v*` 태그 푸시 | 번들 ID 등록, 빌드 번호 결정, match 서명, 빌드, 업로드 |
+| `App Store Connect` | Actions 탭에서 Run workflow (inspect / apply) | 인앱 결제, 새 버전, 메타데이터(docs/APP_STORE.md), 빌드 연결 — 심사 제출은 안 함 |
 
 서명은 다른 앱들과 같은 **fastlane match** 저장소(`sangmin082/ios-certificates`)를 씁니다.
 - 기존 배포 인증서를 재사용합니다.

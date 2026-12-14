@@ -2,6 +2,11 @@
 
 App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 안.
 
+대부분은 손으로 넣지 않아도 된다. Actions › **App Store Connect** 워크플로(`scripts/asc_release.py`)를
+`apply`로 돌리면 이 문서의 설명·새로운 기능·심사 메모·영어 문구, 인앱 결제(이름·가격·판매 국가·심사 스크린샷),
+새 버전 생성, 빌드 연결, 연령 등급의 광고 항목을 맞춘다. `inspect`는 지금 상태만 보여 준다.
+API로 할 수 없는 **앱 개인정보 보호**, **버전에 인앱 결제 추가**, **심사 제출**만 사람이 한다.
+
 ## 앱 정보
 
 | 항목 | 값 |
@@ -199,10 +204,8 @@ Because it is a memory game, taking a screenshot while the 16 cards are face up 
 
 | 항목 | 값 |
 |---|---|
-| 이름 | Memory Poker |
+| 이름 | Memory Poker: 16 Cards ("Memory Poker"는 이미 다른 앱이 써서 등록되지 않았다) |
 | 부제 | Memory meets poker hands |
-
-이름이 이미 쓰이고 있으면 "Memory Poker: 16 Cards"처럼 바꾼다.
 
 프로모션 텍스트:
 
