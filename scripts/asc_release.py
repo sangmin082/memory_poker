@@ -607,25 +607,53 @@ def editable_app_info(app_id):
 def ensure_english_info(app_id, info_texts):
     info = editable_app_info(app_id)
     locs = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appInfos/{info['id']}/appInfoLocalizations")}
-    if any(locale.startswith("en") for locale in locs):
-        return "이미 있음"
     korean = next((l for locale, l in locs.items() if locale.startswith("ko")), None)
-    privacy = (korean or {}).get("attributes", {}).get("privacyPolicyUrl")
-    last_error = None
-    for name in [info_texts["name"]] + EN_NAME_FALLBACKS:
-        try:
-            call("POST", "/v1/appInfoLocalizations", body={"data": {
-                "type": "appInfoLocalizations",
-                "attributes": {"locale": "en-US", "name": name, "subtitle": info_texts["subtitle"],
-                               "privacyPolicyUrl": privacy},
-                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}},
-            }})
-            return f"en-US 이름 '{name}'"
-        except ApiError as e:
-            last_error = e
-            if "→ 409" not in str(e):
-                raise
-    raise last_error
+    english = next((l for locale, l in locs.items() if locale.startswith("en")), None)
+    names = [info_texts["name"]] + EN_NAME_FALLBACKS
+
+    if english is None:
+        privacy = (korean or {}).get("attributes", {}).get("privacyPolicyUrl")
+        last_error = None
+        for name in names:
+            try:
+                call("POST", "/v1/appInfoLocalizations", body={"data": {
+                    "type": "appInfoLocalizations",
+                    "attributes": {"locale": "en-US", "name": name, "subtitle": info_texts["subtitle"],
+                                   "privacyPolicyUrl": privacy},
+                    "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}},
+                }})
+                return f"en-US 만듦: '{name}' / '{info_texts['subtitle']}'"
+            except ApiError as e:
+                last_error = e
+                if "→ 409" not in str(e) or "subtitle" in str(e):
+                    raise
+        raise last_error
+
+    # 영어 버전 문구를 만들면 이름이 한국어로 복사되어 생기므로 영어로 고친다
+    ea = english["attributes"]
+    done = []
+    if ea.get("subtitle") != info_texts["subtitle"]:
+        call("PATCH", f"/v1/appInfoLocalizations/{english['id']}", body={"data": {
+            "type": "appInfoLocalizations", "id": english["id"], "attributes": {"subtitle": info_texts["subtitle"]},
+        }})
+        done.append(f"부제 '{info_texts['subtitle']}'")
+    if ea.get("name") not in names:
+        last_error = None
+        for name in names:
+            try:
+                call("PATCH", f"/v1/appInfoLocalizations/{english['id']}", body={"data": {
+                    "type": "appInfoLocalizations", "id": english["id"], "attributes": {"name": name},
+                }})
+                done.append(f"이름 '{name}'")
+                last_error = None
+                break
+            except ApiError as e:
+                last_error = e
+                if "→ 409" not in str(e):
+                    raise
+        if last_error:
+            raise last_error
+    return ", ".join(done) or f"그대로 ('{ea.get('name')}' / '{ea.get('subtitle')}')"
 
 
 def ensure_english_version(version_id, texts):

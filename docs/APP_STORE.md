@@ -200,7 +200,7 @@ Because it is a memory game, taking a screenshot while the 16 cards are face up 
 | 항목 | 값 |
 |---|---|
 | 이름 | Memory Poker |
-| 부제 | Memorize 16, make the best hand |
+| 부제 | Memory meets poker hands |
 
 이름이 이미 쓰이고 있으면 "Memory Poker: 16 Cards"처럼 바꾼다.
 
