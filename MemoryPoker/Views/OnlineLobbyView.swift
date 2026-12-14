@@ -90,7 +90,8 @@ struct OnlineLobbyView: View {
                         Image(systemName: "doc.on.doc")
                     }
                     .accessibilityLabel(Text("코드 복사"))
-                    ShareLink(item: String(localized: "기억 포커 대결 초대! 방 코드: \(code)")) {
+                    // 앱이 없는 친구도 바로 설치할 수 있게 App Store 링크를 함께 보낸다
+                    ShareLink(item: String(localized: "기억 포커 대결 초대! 방 코드: \(code)") + "\n" + AppLinks.appStore) {
                         Image(systemName: "square.and.arrow.up")
                     }
                     .accessibilityLabel(Text("코드 보내기"))

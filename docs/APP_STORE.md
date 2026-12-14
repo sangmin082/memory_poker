@@ -116,6 +116,9 @@ AdMob에 등록한 실제 ID가 들어 있다.
 
 공유 카드는 카드가 덮인 뒤에야 공개됩니다. 어떤 카드가 필요해질지 모르니 16장을 전부 외워야 하고, 페어를 보고 풀하우스 자리를 떠올릴 수 있어야 합니다.
 
+■ 오늘의 퍼즐
+매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 친구에게 보내고 연속 기록을 이어 가세요.
+
 ■ 연습
 혼자서 그 판의 '최고의 조합'을 찾아보세요. 공개할 때 가장 높은 조합에 별이 붙어 무엇을 놓쳤는지 바로 알 수 있습니다. 연속 기록에 도전하세요.
 
@@ -154,6 +157,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ### 이 버전의 새로운 기능 (1.1)
 
 ```
+• 오늘의 퍼즐: 매일 모두가 같은 16장으로 겨룹니다. 결과를 공유하고 연속 기록을 이어 가세요.
 • 힌트: 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다.
 • 다시 보기: 광고를 보면 카드 16장을 10초 동안 다시 볼 수 있습니다.
 • 광고가 추가되었습니다. 카드를 외우거나 고르는 도중에는 나오지 않습니다.
@@ -163,6 +167,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 영어:
 
 ```
+• Daily Puzzle: everyone gets the same 16 cards each day. Share your result and keep your streak going.
 • Hints: in Practice and vs Computer, a hint shows where one card of the best hand is.
 • Second look: watch an ad to see all 16 cards again for 10 seconds.
 • Ads have been added. They never appear while you are memorizing or picking.
@@ -174,7 +179,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ```
 Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
 
-Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
+Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
 
@@ -221,6 +226,9 @@ A card game where memory meets poker hands.
 Sixteen cards from a 52-card deck are shown for 20 seconds. Memorize what is where. The cards flip face down and three shared cards appear. Now, from memory alone, place markers on two cards. Your two cards plus the three shared cards make your hand — and the higher hand wins.
 
 The shared cards only appear after the board is hidden, so you never know which cards you'll need. Remember all sixteen, and remember where the full house is hiding.
+
+■ Daily Puzzle
+Everyone plays the same 16 cards each day. One try, no do-overs. Share your result with friends and keep your streak alive.
 
 ■ Practice
 Play solo and look for the best possible hand. At the reveal, stars mark the best hand on the board so you can see what you missed. Build a streak.

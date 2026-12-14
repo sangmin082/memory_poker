@@ -1,6 +1,70 @@
 {
   "sourceLanguage" : "ko",
   "strings" : {
+    "#%lld · 모두 같은 16장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%lld · same 16 cards for everyone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%lld · 모두 같은 16장"
+          }
+        }
+      }
+    },
+    "#%lld 완료 · 연속 %lld일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%lld done · %lld-day streak"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%lld 완료 · 연속 %lld일"
+          }
+        }
+      }
+    },
+    "%@ · 최고는 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · best was %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · 최고는 %2$@"
+          }
+        }
+      }
+    },
+    "%@ ★ 최고의 조합" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ★ best hand"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ★ 최고의 조합"
+          }
+        }
+      }
+    },
     "%lld초" : {
       "localizations" : {
         "en" : {
@@ -205,6 +269,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "같은 카드를 동시에 외우고, 각자의 기기에서 고릅니다"
+          }
+        }
+      }
+    },
+    "결과 공유" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share result"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과 공유"
           }
         }
       }
@@ -529,6 +609,22 @@
         }
       }
     },
+    "기억 포커 · 오늘의 퍼즐 #%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory Poker · Daily Puzzle #%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기억 포커 · 오늘의 퍼즐 #%lld"
+          }
+        }
+      }
+    },
     "기억 포커 대결 초대! 방 코드: %@" : {
       "localizations" : {
         "en" : {
@@ -557,6 +653,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기억력이 다른 세 상대"
+          }
+        }
+      }
+    },
+    "끝까지 하지 못함" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not finished"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끝까지 하지 못함"
           }
         }
       }
@@ -653,6 +765,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다른 게임의 방 코드입니다."
+          }
+        }
+      }
+    },
+    "다음 퍼즐까지 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next puzzle in %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 퍼즐까지 %@"
           }
         }
       }
@@ -781,6 +909,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "말 놓음"
+          }
+        }
+      }
+    },
+    "모두 같은 16장 · 20초 · 힌트 없음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same 16 cards for everyone · 20s · no hints"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 같은 16장 · 20초 · 힌트 없음"
           }
         }
       }
@@ -1521,6 +1665,38 @@
         }
       }
     },
+    "연속" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Streak"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속"
+          }
+        }
+      }
+    },
+    "연속 %lld일 · 결과를 친구에게 보내 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-day streak · send your result to a friend"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 %lld일 · 결과를 친구에게 보내 보세요"
+          }
+        }
+      }
+    },
     "연습" : {
       "localizations" : {
         "en" : {
@@ -1549,6 +1725,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연습과 컴퓨터 대전에서는 판마다 한 번 힌트를 쓸 수 있습니다. 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다."
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Puzzle"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐"
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐 #%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Puzzle #%lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐 #%lld"
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐은 하루 한 번, 모두가 같은 16장으로 겨룹니다. 카드를 공개하면 그날은 다시 할 수 없고, 힌트와 다시 보기는 쓸 수 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Daily Puzzle is once a day, with the same 16 cards for everyone. Once the cards are revealed you can't retry that day, and hints and second looks are off."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐은 하루 한 번, 모두가 같은 16장으로 겨룹니다. 카드를 공개하면 그날은 다시 할 수 없고, 힌트와 다시 보기는 쓸 수 없습니다."
           }
         }
       }
@@ -1761,6 +1985,22 @@
         }
       }
     },
+    "참여" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Played"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "참여"
+          }
+        }
+      }
+    },
     "최고의 조합" : {
       "localizations" : {
         "en" : {
@@ -1789,6 +2029,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최고의 조합 %lld/%lld판 · 연속 %lld판 (최고 %lld판)"
+          }
+        }
+      }
+    },
+    "최장 연속" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best streak"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최장 연속"
           }
         }
       }
@@ -2289,6 +2545,38 @@
         }
       }
     },
+    "하루 한 번 · 모두 같은 16장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once a day · same 16 cards for everyone"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 한 번 · 모두 같은 16장"
+          }
+        }
+      }
+    },
+    "하루 한 번 · 카드를 공개하면 다시 할 수 없습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once a day · no retries after the reveal"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 한 번 · 카드를 공개하면 다시 할 수 없습니다"
+          }
+        }
+      }
+    },
     "하이카드" : {
       "localizations" : {
         "en" : {
@@ -2477,6 +2765,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다"
+          }
+        }
+      }
+    },
+    "🔥 연속 %lld일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔥 %lld-day streak"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔥 연속 %lld일"
           }
         }
       }

@@ -304,6 +304,69 @@ final class PlaythroughTests: XCTestCase {
         tapButton("닫기")
     }
 
+    /// 오늘의 퍼즐: 힌트 없이 한 판, 결과 공유 버튼, 다시 들어오면 기록 화면.
+    /// 퍼즐 번호는 실행할 때마다 달라서 이전 실행의 기록과 섞이지 않는다.
+    func test9_Daily() {
+        let number = 100_000 + Int(Date().timeIntervalSince1970) % 800_000
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                               "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestDailyNumber", "\(number)"]
+        app.launch()
+
+        let daily = button(containing: "오늘의 퍼즐")
+        XCTAssertTrue(daily.waitForExistence(timeout: 5))
+        XCTAssertTrue(daily.label.contains("#\(number)"), daily.label)
+        daily.tap()
+        waitForStatus("카드 16장을 외울 준비")
+        XCTAssertTrue(app.staticTexts["오늘의 퍼즐 #\(number)"].exists)
+        shot("32 오늘의 퍼즐 시작")
+
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        XCTAssertFalse(app.buttons["hint"].exists, "오늘의 퍼즐에는 힌트가 없습니다")
+        XCTAssertFalse(app.buttons["peek"].exists)
+        tapCards([9, 10])
+        tapButton("선택 완료")
+        waitForStatus("완벽! 최고의 조합입니다")
+        XCTAssertTrue(app.buttons["daily-share"].exists)
+        XCTAssertFalse(button(containing: "한 판 더").exists, "오늘의 퍼즐은 한 판뿐입니다")
+        shot("33 오늘의 퍼즐 결과")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let done = button(containing: "완료")
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "첫 화면에 완료 표시가 없습니다")
+        XCTAssertTrue(done.label.contains("연속 1일"), done.label)
+
+        done.tap()
+        let result = app.staticTexts["daily-result"]
+        XCTAssertTrue(result.waitForExistence(timeout: 5), "기록 화면이 나오지 않았습니다")
+        XCTAssertTrue(result.label.contains("풀하우스"), result.label)
+        XCTAssertTrue(result.label.contains("최고의 조합"), result.label)
+        XCTAssertTrue(app.buttons["daily-share"].exists)
+        XCTAssertFalse(button(containing: "카드 공개").exists, "같은 날 다시 할 수 없어야 합니다")
+        shot("34 오늘의 퍼즐 기록")
+    }
+
+    /// 카드를 공개한 뒤 나가면 그날 퍼즐은 쓴 것으로 친다 (나갔다 들어와서 다시 외우는 것을 막는다).
+    func test9b_DailyAbandon() {
+        let number = 900_001 + Int(Date().timeIntervalSince1970) % 90_000
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                               "-uiTestSeed", "3", "-memorizeTime", "20", "-uiTestDailyNumber", "\(number)"]
+        app.launch()
+
+        tapButton("오늘의 퍼즐")
+        tapButton("카드 공개")
+        waitForStatus("카드를 외우세요")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        tapButton("오늘의 퍼즐")
+        let result = app.staticTexts["daily-result"]
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        XCTAssertEqual(result.label, "끝까지 하지 못함")
+    }
+
     func test5_English() {
         app.terminate()
         launch(language: "en", memorizeTime: 3)

@@ -1,9 +1,11 @@
 import SwiftUI
+import StoreKit
 
 struct GameScreen: View {
     @State private var model: GameModel
     @Environment(\.dismiss) private var dismiss
     @Environment(AdsManager.self) private var ads
+    @Environment(\.requestReview) private var requestReview
     /// 남은 무료 힌트 (HintStore와 같은 값을 화면에 반영하려고 들고 있다)
     @State private var hintCount = HintStore.count
     /// UI 테스트용: 광고 없이 다시 보기를 쓸 수 있게 한다
@@ -70,7 +72,15 @@ struct GameScreen: View {
         .toolbarBackground(Theme.paper, for: .navigationBar)
         .onDisappear { model.stop() }
         .onChange(of: model.phase) { _, phase in
-            if phase == .reveal { ads.roundDidEnd() }
+            guard phase == .reveal else { return }
+            ads.roundDidEnd()
+            // 기분 좋은 순간이 쌓이면 결과를 본 뒤 별점 창을 띄운다 (버전마다 한 번)
+            if model.isGoodMoment, ReviewPrompt.noteGoodMoment() {
+                Task {
+                    try? await Task.sleep(for: .seconds(1.5))
+                    requestReview()
+                }
+            }
         }
         .onAppear { hintCount = HintStore.count }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
@@ -114,6 +124,8 @@ struct GameScreen: View {
             Text("함께 하기")
         case .online:
             Text("온라인 대전")
+        case .daily(let number):
+            Text("오늘의 퍼즐 #\(number)")
         }
     }
 
@@ -224,6 +236,8 @@ struct GameScreen: View {
         case .ready:
             if model.mode == .online {
                 Text("둘 다 준비되면 같은 카드가 동시에 공개됩니다")
+            } else if model.dailyNumber != nil {
+                Text("하루 한 번 · 카드를 공개하면 다시 할 수 없습니다")
             } else {
                 Text("\(Int(model.memorizeDuration))초 동안 공개된 뒤 다시 덮입니다")
             }
@@ -240,7 +254,9 @@ struct GameScreen: View {
         case .waitingForOpponent:
             Text("둘 다 고르면 카드를 공개합니다")
         case .reveal:
-            if let result = model.result, result.forfeitedBy != nil {
+            if let number = model.dailyNumber {
+                Text("연속 \(DailyStore.summary(today: number).streak)일 · 결과를 친구에게 보내 보세요")
+            } else if let result = model.result, result.forfeitedBy != nil {
                 Text("카드가 공개된 동안에는 화면을 캡처할 수 없습니다")
             } else if let result = model.result, result.usedHint {
                 Text("힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다")
@@ -370,13 +386,22 @@ struct GameScreen: View {
                     if !result.bestWasFound {
                         bestRow(result)
                     }
-                    Button("한 판 더") {
-                        // 사람끼리 맞춰 가는 온라인 대전에서는 전면 광고를 띄우지 않는다
-                        if model.mode != .online { ads.maybeShowInterstitial() }
-                        model.nextRound()
+                    Group {
+                        if let number = model.dailyNumber {
+                            ShareLink(item: DailyShare.text(number: number)) {
+                                Label("결과 공유", systemImage: "square.and.arrow.up")
+                            }
+                            .accessibilityIdentifier("daily-share")
+                        } else {
+                            Button("한 판 더") {
+                                // 사람끼리 맞춰 가는 온라인 대전에서는 전면 광고를 띄우지 않는다
+                                if model.mode != .online { ads.maybeShowInterstitial() }
+                                model.nextRound()
+                            }
+                        }
                     }
-                        .buttonStyle(InkButtonStyle(filled: true))
-                        .padding(.top, 2)
+                    .buttonStyle(InkButtonStyle(filled: true))
+                    .padding(.top, 2)
                 }
             }
         }
@@ -470,6 +495,8 @@ struct GameScreen: View {
                 if first + second > 0 {
                     Text("플레이어 1  \(first) : \(second)  플레이어 2")
                 }
+            case .daily:
+                Text("모두 같은 16장 · 20초 · 힌트 없음")
             case .online:
                 let mine = model.sessionWins[.first] ?? 0
                 let theirs = model.sessionWins[.second] ?? 0
@@ -485,7 +512,7 @@ struct GameScreen: View {
 
     private func seatName(_ seat: Seat) -> LocalizedStringKey {
         switch model.mode {
-        case .practice:
+        case .practice, .daily:
             return "나"
         case .vsBot:
             return seat == .first ? "나" : "컴퓨터"

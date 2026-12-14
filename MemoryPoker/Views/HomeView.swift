@@ -6,6 +6,10 @@ struct HomeView: View {
     @State private var showRules = false
     @State private var showStore = false
     @Environment(PurchaseManager.self) private var purchases
+    /// 오늘의 퍼즐 번호와 기록 (첫 화면으로 돌아올 때마다 다시 읽는다)
+    @State private var dailyNumber = DailyStore.todayNumber
+    @State private var dailyDone = false
+    @State private var dailyStreak = 0
 
     private let timeOptions = [10, 20, 30]
 
@@ -14,9 +18,12 @@ struct HomeView: View {
             ZStack {
                 Theme.paper.ignoresSafeArea()
 
+                // 작은 화면(iPhone SE 등)에서는 넘치는 만큼 스크롤된다
+                GeometryReader { proxy in
+                ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     wordmark
-                        .padding(.top, 24)
+                        .padding(.top, 20)
 
                     Spacer()
 
@@ -47,7 +54,12 @@ struct HomeView: View {
                     .padding(.bottom, 16)
                 }
                 .padding(.horizontal, 28)
+                .frame(minHeight: proxy.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                }
             }
+            .onAppear(perform: refreshDaily)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showRules) { RulesView() }
             .sheet(isPresented: $showStore) { StoreView() }
@@ -99,6 +111,12 @@ struct HomeView: View {
                 .foregroundStyle(Theme.inkSoft)
                 .padding(.bottom, 18)
 
+            let dailyDetail: LocalizedStringKey = dailyDone
+                ? "#\(dailyNumber) 완료 · 연속 \(dailyStreak)일"
+                : "#\(dailyNumber) · 모두 같은 16장"
+            menuRow(title: "오늘의 퍼즐", detail: dailyDetail) {
+                DailyEntryView(number: dailyNumber)
+            }
             menuRow(title: "연습", detail: "혼자서 최고의 조합 찾기") {
                 GameScreen(mode: .practice)
             }
@@ -130,6 +148,12 @@ struct HomeView: View {
             }
             .padding(.top, 18)
         }
+    }
+
+    private func refreshDaily() {
+        dailyNumber = DailyStore.todayNumber
+        dailyDone = DailyStore.hasStarted(dailyNumber)
+        dailyStreak = DailyStore.summary(today: dailyNumber).streak
     }
 
     /// 밑줄로 선택을 표시하는 텍스트 토글
@@ -181,7 +205,7 @@ struct HomeView: View {
                         .font(.caption)
                         .foregroundStyle(Theme.inkSoft)
                 }
-                .padding(.vertical, 15)
+                .padding(.vertical, 13)
                 .contentShape(Rectangle())
             }
         }

@@ -9,6 +9,8 @@ enum GameMode: Hashable {
     case twoPlayer
     /// 방 코드로 만난 상대와 각자의 기기로
     case online
+    /// 오늘의 퍼즐: 날짜마다 정해진 한 판 (퍼즐 번호)
+    case daily(Int)
 }
 
 /// 자리. 연습·컴퓨터 대전·온라인에서는 이 기기의 사람이 first, 상대가 second.
@@ -120,6 +122,12 @@ final class GameModel {
         deal = Deal.random(using: &generator)
         rng = generator
 
+        // 오늘의 퍼즐은 모두 같은 조건: 그날의 카드, 20초 (UI 테스트는 시드와 설정 시간을 그대로 쓴다)
+        if case .daily(let number) = mode, seed == 0 {
+            deal = DailyPuzzle.deal(for: number)
+            memorizeDuration = Double(GameSettings.defaultMemorizeSeconds)
+        }
+
         if let client {
             client.onMessage = { [weak self] message in self?.receive(message) }
             client.onOpponentLeft = { [weak self] in self?.handleOpponentLeft() }
@@ -163,7 +171,7 @@ final class GameModel {
     var allowsHints: Bool {
         switch mode {
         case .practice, .vsBot: return true
-        case .twoPlayer, .online: return false
+        case .twoPlayer, .online, .daily: return false
         }
     }
 
@@ -235,8 +243,15 @@ final class GameModel {
         startOnlineRoundIfBothReady()
     }
 
+    /// 오늘의 퍼즐 번호
+    var dailyNumber: Int? {
+        if case .daily(let number) = mode { return number }
+        return nil
+    }
+
     private func startMemorize() {
         guard phase == .ready else { return }
+        if let number = dailyNumber { DailyStore.markStarted(number) }
         phase = .memorize
         remaining = memorizeDuration
         Haptics.move()
@@ -290,7 +305,7 @@ final class GameModel {
         selection = []
 
         switch mode {
-        case .practice:
+        case .practice, .daily:
             reveal()
         case .vsBot(let level):
             picks[.second] = Bot.choosePick(deal: deal, level: level, using: &rng)
@@ -369,8 +384,8 @@ final class GameModel {
 
         let outcome: Outcome?
         switch mode {
-        case .practice, .twoPlayer:
-            // 연습은 승패가 없고, 한 기기 2인 대전은 누가 찍었는지 알 수 없어 무효로 한다
+        case .practice, .twoPlayer, .daily:
+            // 연습·오늘의 퍼즐은 승패가 없고, 한 기기 2인 대전은 누가 찍었는지 알 수 없어 무효로 한다
             outcome = nil
         case .vsBot, .online:
             outcome = seat == .first ? .secondWins : .firstWins
@@ -495,6 +510,19 @@ final class GameModel {
             case .draw: break
             }
             feedback(for: outcome)
+        case .daily(let number):
+            DailyStore.finish(number, result: result)
+            result.forfeitedBy == nil && result.isPerfect ? Haptics.success() : Haptics.failure()
+        }
+    }
+
+    /// 별점 요청을 셀 만한 '기분 좋은 순간'인가
+    var isGoodMoment: Bool {
+        guard let result, result.forfeitedBy == nil, !result.usedHint else { return false }
+        switch mode {
+        case .practice, .daily: return result.isPerfect
+        case .vsBot: return result.outcome == .firstWins
+        case .twoPlayer, .online: return false
         }
     }
 

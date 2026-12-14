@@ -29,6 +29,10 @@ Tests/MemoryPokerCoreTests/   엔진·AI 단위 테스트 (Package.swift)
 MemoryPokerUITests/           시뮬레이터 플레이 테스트, 스토어 스크린샷
 ```
 
+- **오늘의 퍼즐**: 날짜마다 정해진 한 판(`DailyPuzzle`, 시드 고정이라 서버 없이 모두 같은 카드). 하루 한 번,
+  카드를 공개하면 다시 할 수 없고(도중에 나가도 쓴 것으로 침) 힌트·다시 보기는 없다.
+  결과는 카드를 밝히지 않는 문구로 공유하고, 연속 기록·최장 연속·최고 조합 횟수를 쌓는다.
+- **별점 요청**: 연습 완벽·컴퓨터 승리·오늘의 퍼즐 완벽이 3번 쌓이면 버전마다 한 번 iOS 별점 창을 띄운다.
 - **연습**: 혼자서 이 판의 최고 조합 찾기. 찾은 횟수와 연속 기록이 쌓인다.
 - **컴퓨터 대전**: 쉬움/보통/어려움, 난이도별 전적.
 - **함께 하기**: 한 기기로 2인 대전. 같이 외운 뒤 번갈아 고르고(기기를 넘길 때 앞사람의 말은 가려진다), 판마다 먼저 고르는 사람이 바뀐다.
@@ -92,6 +96,6 @@ CI (GitHub Actions):
 - `.github/workflows/testflight.yml` — Actions 탭 Run workflow 또는 `v*` 태그 푸시 시 TestFlight 업로드
   (다른 앱들과 같은 방식: `scripts/asc.py`가 번들 ID 등록·빌드 번호 결정, fastlane match 서명)
 
-UI 테스트는 `-uiTestSeed <n>`(판 고정, 광고·추적 팝업 끔), `-memorizeTime <초>`, `-hintCount <n>`, `-uiTestFreePeek YES`(광고 없이 다시 보기) 실행 인자를 쓴다.
+UI 테스트는 `-uiTestSeed <n>`(판 고정, 광고·추적 팝업 끔), `-memorizeTime <초>`, `-hintCount <n>`, `-uiTestFreePeek YES`(광고 없이 다시 보기), `-uiTestDailyNumber <n>`(오늘의 퍼즐 번호) 실행 인자를 쓴다.
 
 시크릿과 첫 배포 절차는 [docs/RELEASE.md](./docs/RELEASE.md), 스토어 제출 문구는 [docs/APP_STORE.md](./docs/APP_STORE.md) 참고.

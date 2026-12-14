@@ -81,6 +81,21 @@ extension HandCategory {
         case .straightFlush: return "스트레이트 플러시"
         }
     }
+
+    /// 공유 문구처럼 문자열이 필요한 곳에서 쓰는 이름
+    var name: String {
+        switch self {
+        case .highCard: return String(localized: "하이카드")
+        case .onePair: return String(localized: "원페어")
+        case .twoPair: return String(localized: "투페어")
+        case .threeOfAKind: return String(localized: "트리플")
+        case .straight: return String(localized: "스트레이트")
+        case .flush: return String(localized: "플러시")
+        case .fullHouse: return String(localized: "풀하우스")
+        case .fourOfAKind: return String(localized: "포카드")
+        case .straightFlush: return String(localized: "스트레이트 플러시")
+        }
+    }
 }
 
 extension Suit {
