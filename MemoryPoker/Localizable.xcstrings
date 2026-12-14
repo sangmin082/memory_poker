@@ -1,34 +1,34 @@
 {
   "sourceLanguage" : "ko",
   "strings" : {
-    "#%lld · 모두 같은 16장" : {
+    "#%@ · 모두 같은 16장" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "#%lld · same 16 cards for everyone"
+            "value" : "#%@ · same 16 cards for everyone"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "#%lld · 모두 같은 16장"
+            "value" : "#%@ · 모두 같은 16장"
           }
         }
       }
     },
-    "#%lld 완료 · 연속 %lld일" : {
+    "#%@ 완료 · 연속 %lld일" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "#%lld done · %lld-day streak"
+            "value" : "#%1$@ done · %2$lld-day streak"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "#%lld 완료 · 연속 %lld일"
+            "value" : "#%1$@ 완료 · 연속 %2$lld일"
           }
         }
       }
@@ -609,18 +609,18 @@
         }
       }
     },
-    "기억 포커 · 오늘의 퍼즐 #%lld" : {
+    "기억 포커 · 오늘의 퍼즐 #%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memory Poker · Daily Puzzle #%lld"
+            "value" : "Memory Poker · Daily Puzzle #%@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억 포커 · 오늘의 퍼즐 #%lld"
+            "value" : "기억 포커 · 오늘의 퍼즐 #%@"
           }
         }
       }
@@ -1745,18 +1745,18 @@
         }
       }
     },
-    "오늘의 퍼즐 #%lld" : {
+    "오늘의 퍼즐 #%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Daily Puzzle #%lld"
+            "value" : "Daily Puzzle #%@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘의 퍼즐 #%lld"
+            "value" : "오늘의 퍼즐 #%@"
           }
         }
       }

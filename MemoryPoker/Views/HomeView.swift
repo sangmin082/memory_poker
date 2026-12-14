@@ -112,8 +112,8 @@ struct HomeView: View {
                 .padding(.bottom, 18)
 
             let dailyDetail: LocalizedStringKey = dailyDone
-                ? "#\(dailyNumber) 완료 · 연속 \(dailyStreak)일"
-                : "#\(dailyNumber) · 모두 같은 16장"
+                ? "#\(String(dailyNumber)) 완료 · 연속 \(dailyStreak)일"
+                : "#\(String(dailyNumber)) · 모두 같은 16장"
             menuRow(title: "오늘의 퍼즐", detail: dailyDetail) {
                 DailyEntryView(number: dailyNumber)
             }

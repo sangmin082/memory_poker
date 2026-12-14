@@ -139,7 +139,8 @@ enum DailyShare {
         guard let entry = DailyStore.entry(for: number) else { return AppLinks.appStore }
         let streak = DailyStore.summary(today: number).streak
         return [
-            String(localized: "기억 포커 · 오늘의 퍼즐 #\(number)"),
+            // 번호는 쉼표 없이 (#1,000이 아니라 #1000)
+            String(localized: "기억 포커 · 오늘의 퍼즐 #\(String(number))"),
             resultLine(entry),
             ladder(entry),
             String(localized: "🔥 연속 \(streak)일"),
@@ -185,7 +186,7 @@ struct DailyResultView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("오늘의 퍼즐 #\(number)")
+                        Text("오늘의 퍼즐 #\(String(number))")
                             .font(.system(size: 30, weight: .black, design: .serif))
                             .foregroundStyle(Theme.ink)
                         Text("하루 한 번 · 모두 같은 16장")

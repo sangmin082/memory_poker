@@ -125,7 +125,7 @@ struct GameScreen: View {
         case .online:
             Text("온라인 대전")
         case .daily(let number):
-            Text("오늘의 퍼즐 #\(number)")
+            Text("오늘의 퍼즐 #\(String(number))")
         }
     }
 
