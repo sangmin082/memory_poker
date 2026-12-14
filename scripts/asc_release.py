@@ -465,6 +465,20 @@ def iap_state(iap_id):
     return res["data"]["attributes"].get("state")
 
 
+def submit_iap(app_id):
+    iap = find_iap(app_id)
+    if not iap:
+        raise ApiError("인앱 결제 상품이 없습니다")
+    state = iap["attributes"].get("state")
+    if state != "READY_TO_SUBMIT":
+        return f"제출할 상태가 아님 ({state})"
+    call("POST", "/v1/inAppPurchaseSubmissions", body={"data": {
+        "type": "inAppPurchaseSubmissions",
+        "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap["id"]}}},
+    }})
+    return "제출함"
+
+
 # MARK: - 앱 버전
 
 def ensure_version(app_id, version_string):
@@ -748,11 +762,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--mode", choices=["inspect", "apply"], default="inspect")
+    parser.add_argument("--mode", choices=["inspect", "apply", "submit-iap"], default="inspect")
     parser.add_argument("--iap-price-krw", type=int, default=3300)
     args = parser.parse_args()
 
     app = find_app(args.bundle_id)
+    if args.mode == "submit-iap":
+        # 앱 버전을 제출할 때 인앱 결제를 함께 고르지 못했을 때 쓴다
+        ok = step("인앱 결제 심사 제출", submit_iap, app["id"]) is not None
+        iap = find_iap(app["id"])
+        if iap:
+            step("인앱 결제 상태", iap_state, iap["id"])
+        if not ok:
+            sys.exit(1)
+        return
     if args.mode == "inspect":
         inspect(app, args.version)
         return
