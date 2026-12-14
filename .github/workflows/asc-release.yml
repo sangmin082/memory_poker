@@ -1,0 +1,58 @@
+name: App Store Connect
+
+# App Store Connect API로 다음 버전 출시 준비를 한다 (scripts/asc_release.py).
+# inspect는 상태만 보여 주고, apply는 인앱 결제·버전·메타데이터·빌드 연결을 만들거나 고친다.
+# 앱 개인정보 보호와 심사 제출은 하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "inspect(조회만) 또는 apply(만들고 고치기)"
+        required: true
+        default: inspect
+        type: choice
+        options: [inspect, apply]
+      version:
+        description: "앱 버전"
+        required: true
+        default: "1.1"
+      iap_price_krw:
+        description: "광고 제거 가격(원). 이미 정해져 있으면 바꾸지 않는다"
+        required: true
+        default: "3300"
+
+concurrency:
+  group: asc
+  cancel-in-progress: false
+
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write API key
+        run: |
+          key_path="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+
+      - name: Install
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode }}
+          VERSION: ${{ inputs.version }}
+          PRICE: ${{ inputs.iap_price_krw }}
+        run: |
+          bundle_id=$(sed -n 's/^app_identifier("\(.*\)")$/\1/p' fastlane/Appfile)
+          "$RUNNER_TEMP/venv/bin/python" -u scripts/asc_release.py \
+            --bundle-id "$bundle_id" --version "$VERSION" --mode "$MODE" --iap-price-krw "$PRICE"
