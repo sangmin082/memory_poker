@@ -158,12 +158,14 @@ AdMob에 등록한 실제 ID가 들어 있다.
 
 ```
 • '광고 제거'를 구매할 수 있습니다. 한 번 구매하면 배너와 전면 광고가 사라집니다.
+• 첫 화면과 규칙, 오늘의 퍼즐 기록 화면을 더 깔끔하게 다듬었습니다.
 ```
 
 영어:
 
 ```
 • "Remove Ads" is now available. A one-time purchase removes banner and full-screen ads.
+• Cleaner home, rules and Daily Puzzle record screens.
 ```
 
 1.1.1은 1.1에서 인앱 결제가 함께 심사되지 않아 다시 내는 버전이다. 제출할 때 버전 페이지의
