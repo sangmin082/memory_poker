@@ -74,15 +74,10 @@ struct StoreView: View {
     }
 
     private func line(_ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text("—")
-                .foregroundStyle(Theme.accent)
-                .font(.system(.body, weight: .bold))
-            Text(text)
-                .font(.system(.callout))
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
+        Text(text)
+            .font(.callout)
+            .foregroundStyle(Theme.ink.opacity(0.85))
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private static func message(for notice: PurchaseManager.Notice) -> LocalizedStringKey {

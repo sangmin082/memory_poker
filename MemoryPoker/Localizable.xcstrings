@@ -1553,6 +1553,22 @@
         }
       }
     },
+    "알아 둘 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good to know"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알아 둘 것"
+          }
+        }
+      }
+    },
     "암기 위반 — 몰수패" : {
       "localizations" : {
         "en" : {

@@ -35,6 +35,7 @@ struct OnlineLobbyView: View {
                 .padding(.horizontal, 28)
             }
             .scrollDismissesKeyboard(.interactively)
+            .noScrollEdgeEffect()
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.paper, for: .navigationBar)

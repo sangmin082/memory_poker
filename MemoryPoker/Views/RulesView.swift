@@ -46,10 +46,16 @@ struct RulesView: View {
                     .padding(.top, 28)
 
                     VStack(alignment: .leading, spacing: 12) {
-                        ruleLine("52장 중 무작위 16장이 정해진 시간 동안 공개됩니다. 자리까지 외우세요.")
-                        ruleLine("카드가 덮이면 공유 카드 3장이 공개됩니다.")
-                        ruleLine("외워 둔 16장 중 2장의 자리에 말을 놓습니다. 공유 카드 3장과 합친 5장이 내 조합입니다.")
-                        ruleLine("두 사람이 모두 고르면 카드를 공개하고, 더 높은 조합을 만든 쪽이 이깁니다. 같은 카드를 골라도 됩니다.")
+                        numbered(1, "52장 중 무작위 16장이 정해진 시간 동안 공개됩니다. 자리까지 외우세요.")
+                        numbered(2, "카드가 덮이면 공유 카드 3장이 공개됩니다.")
+                        numbered(3, "외워 둔 16장 중 2장의 자리에 말을 놓습니다. 공유 카드 3장과 합친 5장이 내 조합입니다.")
+                        numbered(4, "두 사람이 모두 고르면 카드를 공개하고, 더 높은 조합을 만든 쪽이 이깁니다. 같은 카드를 골라도 됩니다.")
+
+                        Text("알아 둘 것")
+                            .font(.system(.headline, design: .serif))
+                            .foregroundStyle(Theme.ink)
+                            .padding(.top, 10)
+
                         ruleLine("오늘의 퍼즐은 하루 한 번, 모두가 같은 16장으로 겨룹니다. 카드를 공개하면 그날은 다시 할 수 없고, 힌트와 다시 보기는 쓸 수 없습니다.")
                         ruleLine("연습과 컴퓨터 대전에서는 판마다 한 번 힌트를 쓸 수 있습니다. 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다.")
                         ruleLine("같은 모드에서 광고를 보면 판마다 한 번, 카드 16장을 10초 동안 다시 볼 수 있습니다. 힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다.")
@@ -84,6 +90,7 @@ struct RulesView: View {
                 .padding(.horizontal, 28)
             }
         }
+        .noScrollEdgeEffect()
         .presentationDetents([.large])
     }
 
@@ -116,15 +123,23 @@ struct RulesView: View {
         }
     }
 
-    private func ruleLine(_ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text("—")
-                .foregroundStyle(Theme.accent)
-                .font(.system(.body, weight: .bold))
+    private func numbered(_ number: Int, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(verbatim: "\(number)")
+                .font(.system(.callout, design: .serif, weight: .bold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 12, alignment: .leading)
             Text(text)
-                .font(.system(.callout))
+                .font(.callout)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    private func ruleLine(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.callout)
+            .foregroundStyle(Theme.ink.opacity(0.85))
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

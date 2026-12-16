@@ -201,9 +201,10 @@ struct DailyResultView: View {
                                 .font(.system(.title3, design: .serif, weight: .bold))
                                 .foregroundStyle(entry.perfect ? Theme.accent : Theme.ink)
                                 .accessibilityIdentifier("daily-result")
-                            Text(verbatim: DailyShare.ladder(entry))
-                                .font(.title3)
-                                .accessibilityHidden(true)
+                            if let best = entry.best {
+                                HandLadder(mine: entry.status == .played ? entry.category : nil, best: best)
+                                    .padding(.top, 4)
+                            }
                         }
                     }
 
@@ -235,6 +236,7 @@ struct DailyResultView: View {
                 }
                 .padding(.horizontal, 28)
             }
+            .noScrollEdgeEffect()
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.paper, for: .navigationBar)
@@ -252,6 +254,39 @@ struct DailyResultView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// 족보 사다리: 하이카드부터 이 판의 최고 조합까지 한 칸씩. 내가 오른 만큼 채운다(공유 문구의 🟩와 같은 뜻).
+struct HandLadder: View {
+    let mine: HandCategory?
+    let best: HandCategory
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 3) {
+                ForEach(0...best.rawValue, id: \.self) { level in
+                    Rectangle()
+                        .fill(fill(level))
+                        .frame(height: 8)
+                }
+            }
+            HStack {
+                Text(HandCategory.highCard.label)
+                Spacer()
+                if best != .highCard {
+                    Text(best.label)
+                }
+            }
+            .font(.caption2)
+            .foregroundStyle(Theme.inkSoft)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func fill(_ level: Int) -> Color {
+        guard let mine, level <= mine.rawValue else { return Theme.hairline }
+        return mine == best ? Theme.accent : Theme.ink
     }
 }
 

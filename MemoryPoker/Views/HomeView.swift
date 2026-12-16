@@ -18,45 +18,13 @@ struct HomeView: View {
             ZStack {
                 Theme.paper.ignoresSafeArea()
 
-                // 작은 화면(iPhone SE 등)에서는 넘치는 만큼 스크롤된다
-                GeometryReader { proxy in
-                ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    wordmark
-                        .padding(.top, 20)
-
-                    Spacer()
-
-                    menu
-
-                    Spacer()
-
-                    HStack {
-                        Button {
-                            showRules = true
-                        } label: {
-                            Text("규칙과 족보 보기")
-                                .font(.footnote)
-                                .foregroundStyle(Theme.inkSoft)
-                                .underline()
-                        }
-                        Spacer()
-                        Button {
-                            showStore = true
-                        } label: {
-                            (purchases.removeAdsPurchased ? Text("광고 제거됨") : Text("광고 제거"))
-                                .font(.footnote)
-                                .foregroundStyle(Theme.inkSoft)
-                                .underline()
-                        }
-                        .accessibilityIdentifier("open-store")
-                    }
-                    .padding(.bottom, 16)
-                }
-                .padding(.horizontal, 28)
-                .frame(minHeight: proxy.size.height)
-                }
-                .scrollBounceBehavior(.basedOnSize)
+                // 화면에 다 들어가면 스크롤 없이 그린다(스크롤 가장자리 그림자가 생기지 않게).
+                // 작은 화면(iPhone SE 등)에서만 스크롤한다.
+                ViewThatFits(in: .vertical) {
+                    content
+                    ScrollView { content }
+                        .scrollBounceBehavior(.basedOnSize)
+                        .noScrollEdgeEffect()
                 }
             }
             .onAppear(perform: refreshDaily)
@@ -66,6 +34,42 @@ struct HomeView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { BannerSlot() }
         }
         .tint(Theme.ink)
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            wordmark
+                .padding(.top, 20)
+
+            Spacer(minLength: 28)
+
+            menu
+
+            Spacer(minLength: 28)
+
+            HStack {
+                Button {
+                    showRules = true
+                } label: {
+                    Text("규칙과 족보 보기")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.inkSoft)
+                        .underline()
+                }
+                Spacer()
+                Button {
+                    showStore = true
+                } label: {
+                    (purchases.removeAdsPurchased ? Text("광고 제거됨") : Text("광고 제거"))
+                        .font(.footnote)
+                        .foregroundStyle(Theme.inkSoft)
+                        .underline()
+                }
+                .accessibilityIdentifier("open-store")
+            }
+            .padding(.bottom, 16)
+        }
+        .padding(.horizontal, 28)
     }
 
     // MARK: - 워드마크
@@ -97,7 +101,6 @@ struct HomeView: View {
 
             Text("외우고, 고르고, 가장 높은 패를")
                 .font(.system(.body, design: .serif))
-                .italic()
                 .foregroundStyle(Theme.inkSoft)
         }
     }
@@ -106,21 +109,17 @@ struct HomeView: View {
 
     private var menu: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("16장을 외운 뒤 2장을 골라 공유 카드 3장과 조합")
-                .font(.caption)
-                .foregroundStyle(Theme.inkSoft)
-                .padding(.bottom, 18)
-
             let dailyDetail: LocalizedStringKey = dailyDone
                 ? "#\(String(dailyNumber)) 완료 · 연속 \(dailyStreak)일"
                 : "#\(String(dailyNumber)) · 모두 같은 16장"
-            menuRow(title: "오늘의 퍼즐", detail: dailyDetail) {
+            // 설명은 바뀌는 정보가 있는 오늘의 퍼즐에만 둔다. 아직 안 했으면 붉게.
+            menuRow(title: "오늘의 퍼즐", detail: dailyDetail, detailColor: dailyDone ? Theme.inkSoft : Theme.accent) {
                 DailyEntryView(number: dailyNumber)
             }
-            menuRow(title: "연습", detail: "혼자서 최고의 조합 찾기") {
+            menuRow(title: "연습") {
                 GameScreen(mode: .practice)
             }
-            menuRow(title: "컴퓨터 대전", detail: "기억력이 다른 세 상대") {
+            menuRow(title: "컴퓨터 대전") {
                 GameScreen(mode: .vsBot(botLevel))
             }
 
@@ -130,10 +129,10 @@ struct HomeView: View {
             .padding(.top, 2)
             .padding(.bottom, 18)
 
-            menuRow(title: "함께 하기", detail: "한 기기로 둘이서") {
+            menuRow(title: "함께 하기") {
                 GameScreen(mode: .twoPlayer)
             }
-            menuRow(title: "온라인 대전", detail: "방 코드로 각자의 기기에서") {
+            menuRow(title: "온라인 대전") {
                 OnlineLobbyView()
             }
             Rectangle().fill(Theme.hairline).frame(height: 1)
@@ -188,7 +187,7 @@ struct HomeView: View {
     }
 
     private func menuRow<Destination: View>(
-        title: LocalizedStringKey, detail: LocalizedStringKey,
+        title: LocalizedStringKey, detail: LocalizedStringKey? = nil, detailColor: Color = Theme.inkSoft,
         @ViewBuilder destination: @escaping () -> Destination
     ) -> some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -201,9 +200,11 @@ struct HomeView: View {
                         .font(.system(size: 27, weight: .semibold, design: .serif))
                         .foregroundStyle(Theme.ink)
                     Spacer()
-                    Text(detail)
-                        .font(.caption)
-                        .foregroundStyle(Theme.inkSoft)
+                    if let detail {
+                        Text(detail)
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(detailColor)
+                    }
                 }
                 .padding(.vertical, 13)
                 .contentShape(Rectangle())

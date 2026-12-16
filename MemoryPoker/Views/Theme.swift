@@ -56,6 +56,18 @@ struct HintButtonStyle: ButtonStyle {
     }
 }
 
+extension View {
+    /// iOS 26의 스크롤 가장자리 흐림(내용 위에 그림자처럼 깔린다)을 끈다. 종이 질감 화면이라 평평하게 둔다.
+    @ViewBuilder
+    func noScrollEdgeEffect() -> some View {
+        if #available(iOS 26.0, *) {
+            self.scrollEdgeEffectHidden(true, for: .all)
+        } else {
+            self
+        }
+    }
+}
+
 /// 엔진 타입의 화면 표기 (엔진은 UI·현지화와 분리되어 있음)
 extension BotLevel {
     var label: LocalizedStringKey {

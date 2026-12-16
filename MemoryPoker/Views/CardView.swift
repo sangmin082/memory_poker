@@ -112,7 +112,7 @@ struct TokenView: View {
                     .padding(side * 0.24)
             }
             .frame(width: side, height: side)
-            .shadow(color: Theme.ink.opacity(0.3), radius: side * 0.08, y: side * 0.05)
+            .overlay(Circle().strokeBorder(Theme.ink.opacity(0.25), lineWidth: 0.5))
             .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .aspectRatio(1, contentMode: .fit)
