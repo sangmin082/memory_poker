@@ -154,25 +154,20 @@ AdMob에 등록한 실제 ID가 들어 있다.
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능 (1.1)
+### 이 버전의 새로운 기능 (1.1.1)
 
 ```
-• 오늘의 퍼즐: 매일 모두가 같은 16장으로 겨룹니다. 결과를 공유하고 연속 기록을 이어 가세요.
-• 힌트: 연습과 컴퓨터 대전에서 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다.
-• 다시 보기: 광고를 보면 카드 16장을 10초 동안 다시 볼 수 있습니다.
-• 광고가 추가되었습니다. 카드를 외우거나 고르는 도중에는 나오지 않습니다.
-• 한 번 구매로 배너와 전면 광고를 없앨 수 있습니다.
+• '광고 제거'를 구매할 수 있습니다. 한 번 구매하면 배너와 전면 광고가 사라집니다.
 ```
 
 영어:
 
 ```
-• Daily Puzzle: everyone gets the same 16 cards each day. Share your result and keep your streak going.
-• Hints: in Practice and vs Computer, a hint shows where one card of the best hand is.
-• Second look: watch an ad to see all 16 cards again for 10 seconds.
-• Ads have been added. They never appear while you are memorizing or picking.
-• A one-time purchase removes banner and full-screen ads.
+• "Remove Ads" is now available. A one-time purchase removes banner and full-screen ads.
 ```
+
+1.1.1은 1.1에서 인앱 결제가 함께 심사되지 않아 다시 내는 버전이다. 제출할 때 버전 페이지의
+**앱 내 구입 및 구독**에서 '광고 제거'를 꼭 고른다.
 
 ### 앱 심사 정보 › 메모
 
