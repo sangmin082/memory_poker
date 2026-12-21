@@ -180,6 +180,8 @@ final class PlaythroughTests: XCTestCase {
     /// 함께 하기: 기기를 넘길 때 앞사람의 말이 보이지 않아야 한다.
     func test4_TwoPlayer() {
         openTab("대전")
+        XCTAssertTrue(button(containing: "온라인 대전").waitForExistence(timeout: 5))
+        shot("01c 대전 탭")
         tapButton("함께 하기")
         tapButton("카드 공개")
         tapButton("다 외웠어요")
@@ -316,6 +318,7 @@ final class PlaythroughTests: XCTestCase {
     func test8_StoreSheet() {
         openTab("더보기")
         XCTAssertTrue(app.buttons["open-store"].waitForExistence(timeout: 5))
+        shot("01d 더보기 탭")
         app.buttons["open-store"].tap()
         XCTAssertTrue(button(containing: "구매 복원").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["store-buy"].exists)
