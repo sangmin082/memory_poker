@@ -78,8 +78,8 @@ MemoryPokerUITests/           시뮬레이터 플레이 테스트, 스토어 스
 
 ### 온라인 대전 메모
 
-- `server/`는 방 코드 중계에 **빠른 대전 대기열**(`{"type":"queue","app":"memory_poker"}`)을 더한 서버다.
-  `cd server && npm install && npm test`로 통합 테스트. 기존 방 코드 프로토콜은 그대로라 기억의 만찬 앱과도 호환된다.
+- **빠른 대전 대기열**(`{"type":"queue","app":"memory_poker"}`)은 같은 중계 서버(`feast_of_memory/server`)에 있다.
+  같은 app끼리만 짝짓고 먼저 기다린 쪽이 방장(`start`의 `host`). 기존 방 코드 프로토콜은 그대로라 기억의 만찬과 함께 쓴다.
 
 - 서버는 '기억의 만찬'의 중계 서버(`wss://feast-of-memory.onrender.com`, `feast_of_memory/server`)를 **같이 쓴다**.
   이 서버는 방 코드로 두 사람을 묶고 `move` 메시지를 내용을 보지 않고 상대에게 넘기기만 하므로 고칠 것이 없었다.
