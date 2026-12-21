@@ -1,41 +1,200 @@
 import SwiftUI
 
 /// 앱의 뿌리: 맨 아래 탭 네 개 (단계 지도, 게임, 대전, 더보기)
+/// 탭 막대는 iOS 기본 막대를 쓰지 않고 종이·먹·도장으로 직접 그린다.
 struct HomeView: View {
-    @State private var tab = Tab.stages
-
-    enum Tab: Hashable { case stages, play, versus, more }
+    @State private var tab = HomeTab.stages
+    @State private var bar = TabBarVisibility()
 
     var body: some View {
-        TabView(selection: $tab) {
-            NavigationStack { StageMapView().tabRoot() }
-                .tabBarStyle()
-                .tabItem { Label("단계", systemImage: "map") }
-                .tag(Tab.stages)
-            NavigationStack { PlayTab().tabRoot() }
-                .tabBarStyle()
-                .tabItem { Label("게임", systemImage: "suit.spade") }
-                .tag(Tab.play)
-            NavigationStack { VersusTab().tabRoot() }
-                .tabBarStyle()
-                .tabItem { Label("대전", systemImage: "person.2") }
-                .tag(Tab.versus)
-            NavigationStack { MoreTab().tabRoot() }
-                .tabBarStyle()
-                .tabItem { Label("더보기", systemImage: "ellipsis.circle") }
-                .tag(Tab.more)
+        // 고른 탭만 그린다: 다른 탭으로 갈 때마다 기록·하트가 새로 읽힌다
+        Group {
+            switch tab {
+            case .stages: NavigationStack { StageMapView().tabRoot() }
+            case .play: NavigationStack { PlayTab().tabRoot() }
+            case .versus: NavigationStack { VersusTab().tabRoot() }
+            case .more: NavigationStack { MoreTab().tabRoot() }
+            }
         }
+        .environment(bar)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if bar.isVisible {
+                InkTabBar(selection: $tab)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: bar.isVisible)
         .tint(Theme.accent)
     }
 }
 
-private extension View {
-    /// 탭 막대: 종이 바탕에 붉은 선택
-    func tabBarStyle() -> some View {
-        toolbarBackground(Theme.paper, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
+enum HomeTab: CaseIterable, Hashable {
+    case stages, play, versus, more
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .stages: "단계"
+        case .play: "게임"
+        case .versus: "대전"
+        case .more: "더보기"
+        }
     }
 
+    var id: String {
+        switch self {
+        case .stages: "tab-stages"
+        case .play: "tab-play"
+        case .versus: "tab-versus"
+        case .more: "tab-more"
+        }
+    }
+}
+
+/// 게임 화면처럼 탭 막대를 가려야 하는 화면이 몇 개 떠 있는지 센다
+@Observable
+final class TabBarVisibility {
+    var hiders = 0
+    var isVisible: Bool { hiders == 0 }
+}
+
+extension View {
+    /// 이 화면이 떠 있는 동안 아래 탭 막대를 숨긴다
+    func hidesTabBar() -> some View { modifier(HidesTabBar()) }
+}
+
+private struct HidesTabBar: ViewModifier {
+    @Environment(TabBarVisibility.self) private var bar: TabBarVisibility?
+    @State private var counted = false
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear {
+                guard !counted, let bar else { return }
+                counted = true
+                bar.hiders += 1
+            }
+            .onDisappear {
+                guard counted, let bar else { return }
+                counted = false
+                // 화면이 바뀌는 순간 막대가 잠깐 비치지 않도록, 다음 화면이 자리 잡은 뒤에 센다
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                    bar.hiders = max(0, bar.hiders - 1)
+                }
+            }
+    }
+}
+
+/// 아래 탭 막대: 장부처럼 위에 두 줄 선, 고른 탭은 먹으로 진하게 쓰고 붉은 붓자국을 긋는다
+struct InkTabBar: View {
+    @Binding var selection: HomeTab
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(Theme.ink).frame(height: 1.5)
+            Rectangle().fill(Color.clear).frame(height: 2)
+            Rectangle().fill(Theme.hairline).frame(height: 1)
+            HStack(spacing: 0) {
+                ForEach(HomeTab.allCases, id: \.self) { item in
+                    item.button(selected: item == selection) {
+                        guard item != selection else { return }
+                        selection = item
+                        Haptics.tap()
+                    }
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.top, 6)
+            .padding(.bottom, 2)
+        }
+        .background(Theme.paper.ignoresSafeArea(edges: .bottom))
+    }
+}
+
+private extension HomeTab {
+    func button(selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                TabGlyph(tab: self)
+                    .stroke(selected ? Theme.ink : Theme.inkSoft,
+                            style: StrokeStyle(lineWidth: selected ? 1.8 : 1.3, lineCap: .round, lineJoin: .round))
+                    .frame(width: 24, height: 22)
+                    .overlay(alignment: .topTrailing) {
+                        // 고른 탭에는 작은 붉은 도장
+                        if selected {
+                            RoundedRectangle(cornerRadius: 1.5)
+                                .fill(Theme.accent)
+                                .frame(width: 7, height: 7)
+                                .rotationEffect(.degrees(-8))
+                                .offset(x: 5, y: -2)
+                        }
+                    }
+                Text(title)
+                    .font(.system(size: 12, weight: selected ? .heavy : .medium, design: .serif))
+                    .foregroundStyle(selected ? Theme.ink : Theme.inkSoft)
+                // 붓자국 밑줄
+                Capsule()
+                    .fill(selected ? Theme.accent : Color.clear)
+                    .frame(width: 18, height: 2.5)
+            }
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
+        .accessibilityIdentifier(id)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// 탭 그림: 시스템 아이콘 대신 선으로 직접 그린다
+private struct TabGlyph: Shape {
+    let tab: HomeTab
+
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        let w = r.width, h = r.height
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + x * w, y: r.minY + y * h) }
+        switch tab {
+        case .stages:
+            // 두 봉우리와 꼭대기 깃발
+            p.move(to: pt(0.02, 0.95))
+            p.addLine(to: pt(0.38, 0.38))
+            p.addLine(to: pt(0.55, 0.62))
+            p.addLine(to: pt(0.70, 0.45))
+            p.addLine(to: pt(0.98, 0.95))
+            p.closeSubpath()
+            p.move(to: pt(0.38, 0.38))
+            p.addLine(to: pt(0.38, 0.04))
+            p.addLine(to: pt(0.62, 0.13))
+            p.addLine(to: pt(0.38, 0.22))
+        case .play:
+            // 카드 한 장과 가운데 다이아
+            p.addRoundedRect(in: CGRect(x: r.minX + w * 0.2, y: r.minY + h * 0.02, width: w * 0.6, height: h * 0.96),
+                             cornerSize: CGSize(width: 3, height: 3))
+            p.move(to: pt(0.5, 0.3))
+            p.addLine(to: pt(0.64, 0.5))
+            p.addLine(to: pt(0.5, 0.7))
+            p.addLine(to: pt(0.36, 0.5))
+            p.closeSubpath()
+        case .versus:
+            // 서로 마주 기운 두 장
+            let card = CGRect(x: -w * 0.24, y: -h * 0.42, width: w * 0.48, height: h * 0.84)
+            for (cx, angle) in [(0.34, -0.22), (0.66, 0.22)] {
+                let t = CGAffineTransform(translationX: r.minX + w * cx, y: r.minY + h * 0.5).rotated(by: angle)
+                p.addPath(Path(roundedRect: card, cornerRadius: 2.5), transform: t)
+            }
+        case .more:
+            // 장부의 세 줄
+            for (y, len) in [(0.25, 0.9), (0.5, 0.9), (0.75, 0.55)] {
+                p.move(to: pt(0.05, y))
+                p.addLine(to: pt(0.05 + len, y))
+            }
+        }
+        return p
+    }
+}
+
+private extension View {
     /// 탭 첫 화면: 내비게이션 막대 없이, 아래에 배너 (게임 화면에는 붙지 않는다)
     func tabRoot() -> some View {
         toolbar(.hidden, for: .navigationBar)

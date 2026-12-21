@@ -42,7 +42,7 @@ struct OnlineLobbyView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.paper, for: .navigationBar)
-        .toolbar(.hidden, for: .tabBar)
+        .hidesTabBar()
         .navigationDestination(isPresented: $showBotGame) {
             GameScreen(mode: .vsBot(.normal))
         }

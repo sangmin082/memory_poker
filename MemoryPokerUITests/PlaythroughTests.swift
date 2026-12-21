@@ -46,7 +46,7 @@ final class PlaythroughTests: XCTestCase {
 
     /// 아래 탭으로 이동
     private func openTab(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
-        let tab = app.tabBars.buttons[name]
+        let tab = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier BEGINSWITH 'tab-'", name)).firstMatch
         XCTAssertTrue(tab.waitForExistence(timeout: 5), "탭 없음: \(name)", file: file, line: line)
         tab.tap()
     }

@@ -79,7 +79,7 @@ struct GameScreen: View {
         }
         .toolbarBackground(Theme.paper, for: .navigationBar)
         // 게임 중에는 아래 탭 막대를 숨긴다
-        .toolbar(.hidden, for: .tabBar)
+        .hidesTabBar()
         .onDisappear { model.stop() }
         .onChange(of: model.phase) { _, phase in
             hearts = HeartStore.load()

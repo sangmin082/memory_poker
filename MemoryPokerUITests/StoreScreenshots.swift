@@ -36,7 +36,7 @@ final class StoreScreenshots: XCTestCase {
     }
 
     private func openTab(_ ko: String, _ en: String) {
-        let tab = app.tabBars.buttons[t(ko, en)]
+        let tab = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier BEGINSWITH 'tab-'", t(ko, en))).firstMatch
         XCTAssertTrue(tab.waitForExistence(timeout: 5), "탭 없음: \(ko)")
         tab.tap()
     }
