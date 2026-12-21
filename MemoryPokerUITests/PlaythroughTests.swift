@@ -462,7 +462,7 @@ final class PlaythroughTests: XCTestCase {
         shot("39 하트 없음")
 
         app.buttons["stage-1"].tap()
-        waitForStatus("카드 16장을 외울 준비")
+        waitForStatus("카드 3장을 외울 준비")
         XCTAssertFalse(button(containing: "카드 공개").exists, "하트가 없으면 시작할 수 없어야 합니다")
         tapButton("광고 보고 하트 1개 받기")
         XCTAssertTrue(button(containing: "카드 공개").waitForExistence(timeout: 5))
