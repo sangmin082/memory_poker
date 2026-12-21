@@ -199,7 +199,7 @@ struct GameScreen: View {
     private var statusText: some View {
         switch model.phase {
         case .ready:
-            Text("카드 16장을 외울 준비")
+            Text("카드 \(model.deal.board.count)장을 외울 준비")
         case .memorize:
             Text("카드를 외우세요")
         case .select(let seat), .handoff(let seat):

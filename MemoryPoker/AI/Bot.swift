@@ -33,7 +33,7 @@ public enum Bot {
         }
     }
 
-    /// 판의 16장을 난이도에 맞는 기억력으로 외운다.
+    /// 판의 카드를 난이도에 맞는 기억력으로 외운다.
     public static func memorize<G: RandomNumberGenerator>(
         _ deal: Deal, level: BotLevel, using rng: inout G
     ) -> [Memory] {
@@ -62,7 +62,7 @@ public enum Bot {
     public static func choosePick<G: RandomNumberGenerator>(
         deal: Deal, memory: [Memory], using rng: inout G
     ) -> Pick {
-        precondition(memory.count == Deal.boardSize)
+        precondition(memory.count == deal.board.count)
         let known = memory.indices.filter { memory[$0].believed != nil }
         let unknown = memory.indices.filter { memory[$0].believed == nil }.shuffled(using: &rng)
 

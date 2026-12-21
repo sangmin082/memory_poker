@@ -15,11 +15,21 @@ final class StageTests: XCTestCase {
 
     func testCatalogShape() {
         XCTAssertEqual(StageCatalog.all.count, 60)
-        XCTAssertEqual(StageCatalog.stage(1).memorizeSeconds, 20)
-        XCTAssertEqual(StageCatalog.stage(4).memorizeSeconds, 19)
+        // 카드 수는 3장에서 16장까지 늘기만 한다
+        let cards = StageCatalog.all.map(\.cardCount)
+        XCTAssertEqual(cards, cards.sorted())
+        XCTAssertEqual(StageCatalog.stage(1).cardCount, 3)
+        XCTAssertEqual(StageCatalog.stage(3).cardCount, 4)
+        XCTAssertEqual(StageCatalog.stage(5).cardCount, 6)
+        XCTAssertEqual(StageCatalog.stage(7).cardCount, 8)
+        XCTAssertEqual(StageCatalog.stage(11).cardCount, 12)
+        XCTAssertEqual(StageCatalog.stage(21).cardCount, 16)
+        XCTAssertEqual(StageCatalog.stage(60).cardCount, 16)
+        XCTAssertEqual(StageCatalog.stage(1).memorizeSeconds, 10)
+        XCTAssertEqual(StageCatalog.stage(21).memorizeSeconds, 20)
         XCTAssertEqual(StageCatalog.stage(60).memorizeSeconds, 6)
-        // 시간은 줄기만 한다
-        let seconds = StageCatalog.all.map(\.memorizeSeconds)
+        // 16장이 된 뒤로는 시간이 줄기만 한다
+        let seconds = StageCatalog.all.filter { $0.cardCount == 16 }.map(\.memorizeSeconds)
         XCTAssertEqual(seconds, seconds.sorted(by: >))
         XCTAssertEqual(StageCatalog.stage(1).goal, .nearBest(gap: 2))
         XCTAssertEqual(StageCatalog.stage(15).goal, .nearBest(gap: 1))
@@ -41,6 +51,29 @@ final class StageTests: XCTestCase {
         XCTAssertEqual(StageCatalog.stage(21).targetCategory(for: deal), .fullHouse)
         XCTAssertEqual(StageCatalog.stage(41).targetCategory(for: deal), .fullHouse)
         XCTAssertNil(StageCatalog.stage(10).targetCategory(for: deal))
+    }
+
+    func testSmallBoards() {
+        var rng = SplitMix64(seed: 9)
+        for size in [3, 4, 6, 8, 12] {
+            let deal = Deal.random(using: &rng, boardSize: size)
+            XCTAssertEqual(deal.board.count, size)
+            XCTAssertEqual(Set(deal.board + deal.community).count, size + 3)
+            XCTAssertEqual(deal.picks.count, size * (size - 1) / 2)
+            let best = deal.best()
+            XCTAssertTrue(best.picks.allSatisfy { $0.high < size })
+            // 컴퓨터도 작은 판에서 판 안의 칸만 고른다
+            let pick = Bot.choosePick(deal: deal, level: .hard, using: &rng)
+            XCTAssertTrue(pick.high < size)
+        }
+    }
+
+    func testSixteenCardDealsAreUnchanged() {
+        // 오늘의 퍼즐 등 16장 판은 판 크기를 넣기 전과 같은 카드가 나와야 한다
+        var a = SplitMix64(seed: 3)
+        var b = SplitMix64(seed: 3)
+        XCTAssertEqual(Deal.random(using: &a), Deal.random(using: &b, boardSize: 16))
+        XCTAssertEqual(DailyPuzzle.deal(for: 1).picks.count, 120)
     }
 
     func testTargetNeverGoesBelowHighCard() {

@@ -20,7 +20,7 @@ public enum Outcome: Hashable, Sendable {
     case firstWins, secondWins, draw
 }
 
-/// 한 판에 깔리는 카드: 외워야 하는 16장과 공유 카드 3장.
+/// 한 판에 깔리는 카드: 외워야 하는 카드(보통 16장, 단계 도전 초반은 더 적게)와 공유 카드 3장.
 public struct Deal: Hashable, Sendable {
     public static let boardSize = 16
     public static let communitySize = 3
@@ -29,15 +29,15 @@ public struct Deal: Hashable, Sendable {
     public let community: [Card]
 
     public init(board: [Card], community: [Card]) {
-        precondition(board.count == Deal.boardSize && community.count == Deal.communitySize)
-        precondition(Set(board + community).count == Deal.boardSize + Deal.communitySize, "같은 카드가 두 번 나올 수 없다")
+        precondition((2...Deal.boardSize).contains(board.count) && community.count == Deal.communitySize)
+        precondition(Set(board + community).count == board.count + Deal.communitySize, "같은 카드가 두 번 나올 수 없다")
         self.board = board
         self.community = community
     }
 
-    /// 52장을 섞어 앞의 16장을 판에, 다음 3장을 공유 카드로 쓴다.
+    /// 52장을 섞어 앞의 boardSize장(기본 16장)을 판에, 다음 3장을 공유 카드로 쓴다.
     /// 표준 라이브러리의 shuffle 대신 직접 섞어서, 같은 시드면 어느 플랫폼에서나 같은 판이 나오게 한다.
-    public static func random<G: RandomNumberGenerator>(using rng: inout G) -> Deal {
+    public static func random<G: RandomNumberGenerator>(using rng: inout G, boardSize: Int = Deal.boardSize) -> Deal {
         var deck = Card.deck
         for i in stride(from: deck.count - 1, to: 0, by: -1) {
             let j = Int(rng.next() % UInt64(i + 1))
@@ -61,6 +61,21 @@ public struct Deal: Hashable, Sendable {
         HandEvaluator.evaluate(cards(for: pick))
     }
 
+    /// 이 판에서 2칸을 고르는 모든 경우 (16장이면 120가지)
+    public var picks: [Pick] {
+        board.count == Deal.boardSize ? Deal.allPicks : Deal.picks(boardSize: board.count)
+    }
+
+    static func picks(boardSize: Int) -> [Pick] {
+        var picks: [Pick] = []
+        for a in 0..<boardSize {
+            for b in (a + 1)..<boardSize {
+                picks.append(Pick(a, b))
+            }
+        }
+        return picks
+    }
+
     /// 16칸에서 2칸을 고르는 120가지 전부
     public static let allPicks: [Pick] = {
         var picks: [Pick] = []
@@ -74,9 +89,10 @@ public struct Deal: Hashable, Sendable {
 
     /// 이 판에서 만들 수 있는 가장 강한 조합과, 그 조합이 되는 모든 선택.
     public func best() -> (value: HandValue, picks: [Pick]) {
-        var bestValue = value(for: Deal.allPicks[0])
+        let candidates = picks
+        var bestValue = value(for: candidates[0])
         var bestPicks: [Pick] = []
-        for pick in Deal.allPicks {
+        for pick in candidates {
             let candidate = value(for: pick)
             if candidate > bestValue {
                 bestValue = candidate

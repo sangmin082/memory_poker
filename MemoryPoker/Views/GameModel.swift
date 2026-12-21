@@ -129,9 +129,14 @@ final class GameModel {
             deal = DailyPuzzle.deal(for: number)
             memorizeDuration = Double(GameSettings.defaultMemorizeSeconds)
         }
-        // 단계 도전은 단계마다 정해진 시간 (UI 테스트는 설정 시간을 그대로 쓴다)
-        if case .stage(let number) = mode, seed == 0 {
-            memorizeDuration = Double(StageCatalog.stage(number).memorizeSeconds)
+        // 단계 도전은 단계마다 카드 수와 시간이 정해져 있다 (UI 테스트는 설정 시간을 그대로 쓴다)
+        if case .stage(let number) = mode {
+            let stage = StageCatalog.stage(number)
+            var stageGenerator = SplitMix64(seed: seed > 0 ? UInt64(seed) : UInt64.random(in: 0...UInt64.max))
+            deal = Deal.random(using: &stageGenerator, boardSize: stage.cardCount)
+            if seed == 0 {
+                memorizeDuration = Double(stage.memorizeSeconds)
+            }
         }
 
         if let client {
@@ -187,7 +192,7 @@ final class GameModel {
     /// 지금 다시 보기를 쓸 수 있는가 (고르는 단계, 판마다 한 번)
     var canPeek: Bool { allowsHints && selectingSeat != nil && !peekUsed && !isPeeking }
 
-    /// 카드 16장을 정해진 시간 동안 다시 공개한다. 그동안은 말을 놓을 수 없다.
+    /// 판의 카드를 정해진 시간 동안 다시 공개한다. 그동안은 말을 놓을 수 없다.
     func startPeek() {
         guard canPeek else { return }
         peekUsed = true

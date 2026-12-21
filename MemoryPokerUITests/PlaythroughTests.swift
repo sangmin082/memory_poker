@@ -367,25 +367,47 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertEqual(result.label, "끝까지 하지 못함")
     }
 
-    /// 단계 도전: 실패하면 하트를 잃고, 성공하면 다음 단계가 열린다.
-    /// 시드 3번 판의 최고는 A 풀하우스 → 1단계 목표는 '스트레이트 이상'.
+    /// 단계 도전: 1단계는 카드 3장으로 아주 쉽고, 16장 단계에서 실패하면 하트를 잃는다.
+    /// 시드 3: 3장 판은 2♥ 4♥ 8♣ / 공유 K♣ 10♣ 3♠ → 전부 하이카드, 1·2번(4♥ 8♣)이 최고.
+    ///         16장 판(21단계)은 공유 A♦ A♥ Q♥, 9·10번(Q♠ A♣)이 A 풀하우스.
     func test10_Stages() {
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
-                               "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestHearts", "5"]
+                               "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestHearts", "5",
+                               "-uiTestStageUnlocked", "21"]
         app.launch()
 
         tapButton("단계 도전")
         let first = app.buttons["stage-1"]
         XCTAssertTrue(first.waitForExistence(timeout: 5))
         XCTAssertTrue(first.isEnabled)
-        XCTAssertFalse(app.buttons["stage-2"].isEnabled, "2단계는 잠겨 있어야 합니다")
+        XCTAssertFalse(app.buttons["stage-22"].isEnabled, "22단계는 잠겨 있어야 합니다")
         shot("35 단계 지도")
 
+        // 1단계: 카드 3장
         first.tap()
-        waitForStatus("카드 16장을 외울 준비")
+        waitForStatus("카드 3장을 외울 준비")
         XCTAssertTrue(app.staticTexts["1단계"].exists)
-        XCTAssertTrue(app.staticTexts["목표: 스트레이트 이상 · 3초"].exists)
+        XCTAssertTrue(app.staticTexts["목표: 하이카드 이상 · 3초"].exists)
+        XCTAssertTrue(card(2).exists)
+        XCTAssertFalse(card(3).exists, "1단계는 카드가 3장이어야 합니다")
+        tapButton("카드 공개")
+        shot("35b 1단계 카드 3장")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        tapCards([1, 2])
+        tapButton("선택 완료")
+        waitForStatus("단계 성공")
+        XCTAssertTrue(app.staticTexts["★★★ · 다음 단계가 열렸습니다"].exists)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["stage-2"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["stage-2"].isEnabled)
+
+        // 21단계: 카드 16장, 목표는 최고 족보(풀하우스)
+        let stage21 = app.buttons["stage-21"]
+        stage21.tap()
+        waitForStatus("카드 16장을 외울 준비")
+        XCTAssertTrue(app.staticTexts["목표: 풀하우스 이상 · 3초"].exists)
 
         // 실패: 2♥ 4♥는 A 원페어
         tapButton("카드 공개")
@@ -410,13 +432,13 @@ final class PlaythroughTests: XCTestCase {
         shot("37 단계 성공")
 
         tapButton("다음 단계")
-        XCTAssertTrue(app.staticTexts["2단계"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["22단계"].waitForExistence(timeout: 5))
         waitForStatus("카드 16장을 외울 준비")
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        let second = app.buttons["stage-2"]
-        XCTAssertTrue(second.waitForExistence(timeout: 5))
-        XCTAssertTrue(second.isEnabled, "1단계를 깨면 2단계가 열려야 합니다")
+        let stage22 = app.buttons["stage-22"]
+        XCTAssertTrue(stage22.waitForExistence(timeout: 5))
+        XCTAssertTrue(stage22.isEnabled, "21단계를 깨면 22단계가 열려야 합니다")
         XCTAssertEqual(element("hearts").label, "하트 4개")
         shot("38 단계 지도 진행")
     }

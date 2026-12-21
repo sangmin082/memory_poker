@@ -120,7 +120,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 친구에게 보내고 연속 기록을 이어 가세요.
 
 ■ 단계 도전
-60단계. 단계가 오를수록 외우는 시간은 20초에서 6초까지 줄고, 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 별 세 개를 모아 보세요.
+60단계. 카드 3장으로 가볍게 시작해 16장까지 늘어나고, 그 뒤로는 외우는 시간이 20초에서 6초까지 줄며 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 별 세 개를 모아 보세요.
 
 ■ 연습
 혼자서 그 판의 '최고의 조합'을 찾아보세요. 공개할 때 가장 높은 조합에 별이 붙어 무엇을 놓쳤는지 바로 알 수 있습니다. 연속 기록에 도전하세요.
@@ -160,7 +160,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ### 이 버전의 새로운 기능 (1.2)
 
 ```
-• 단계 도전: 60단계. 단계가 오를수록 외우는 시간은 줄고 목표는 높아집니다. 10단계마다 보스와 겨루세요.
+• 단계 도전: 60단계. 카드 3장으로 쉽게 시작해 16장까지 늘어나고, 갈수록 시간은 줄고 목표는 높아집니다. 10단계마다 보스와 겨루세요.
 • 하트: 실패하면 하트 1개를 잃고, 20분마다 1개씩 찹니다.
 • 빠른 대전: 방 코드 없이, 지금 기다리는 사람과 바로 1:1로 겨룹니다.
 ```
@@ -168,7 +168,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 영어:
 
 ```
-• Stages: 60 levels. Each one gives you less time and a higher goal, with a boss every 10 levels.
+• Stages: 60 levels. Start easy with just 3 cards and work up to 16, with less time and higher goals as you go and a boss every 10 levels.
 • Hearts: failing a stage costs a heart; hearts refill one every 20 minutes.
 • Quick match: play whoever is waiting right now, one-on-one, no room code needed.
 ```
@@ -230,7 +230,7 @@ The shared cards only appear after the board is hidden, so you never know which 
 Everyone plays the same 16 cards each day. One try, no do-overs. Share your result with friends and keep your streak alive.
 
 ■ Stages
-60 levels. The memorizing time shrinks from 20 to 6 seconds and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Go for three stars.
+60 levels. Start with just 3 cards and work up to 16; then the memorizing time shrinks from 20 to 6 seconds and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Go for three stars.
 
 ■ Practice
 Play solo and look for the best possible hand. At the reveal, stars mark the best hand on the board so you can see what you missed. Build a streak.

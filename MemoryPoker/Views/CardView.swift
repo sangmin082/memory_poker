@@ -143,23 +143,37 @@ struct BoardGridView: View {
     var isInteractive: Bool = false
     var onTap: (Int) -> Void = { _ in }
 
-    private let columns = 4
     private let gap: CGFloat = 8
+    /// 카드가 적을 때 너무 커지지 않게
+    private let maxCardWidth: CGFloat = 104
+
+    /// 카드 수에 맞춘 열 수: 3장 한 줄, 4장 2×2, 6장 3×2, 그 밖에는 4열
+    private var columns: Int {
+        switch cards.count {
+        case ...3: return max(cards.count, 1)
+        case 4: return 2
+        case 6: return 3
+        default: return 4
+        }
+    }
 
     var body: some View {
         GeometryReader { proxy in
-            let rows = cards.count / columns
+            let rows = max(1, (cards.count + columns - 1) / columns)
             let widthLimit = (proxy.size.width - gap * CGFloat(columns - 1)) / CGFloat(columns)
             let heightLimit = (proxy.size.height - gap * CGFloat(rows - 1)) / CGFloat(rows) * 5 / 7
-            let cardWidth = max(10, min(widthLimit, heightLimit))
+            let cardWidth = max(10, min(widthLimit, heightLimit, maxCardWidth))
             let cardHeight = cardWidth * 7 / 5
 
             VStack(spacing: gap) {
                 ForEach(0..<rows, id: \.self) { row in
                     HStack(spacing: gap) {
                         ForEach(0..<columns, id: \.self) { column in
-                            cell(row * columns + column, width: cardWidth)
-                                .frame(width: cardWidth, height: cardHeight)
+                            let index = row * columns + column
+                            if index < cards.count {
+                                cell(index, width: cardWidth)
+                                    .frame(width: cardWidth, height: cardHeight)
+                            }
                         }
                     }
                 }

@@ -1,7 +1,8 @@
 import Foundation
 
 /// 단계 도전의 한 단계.
-/// 단계가 오를수록 외우는 시간이 줄고 목표가 높아진다. 10단계마다 컴퓨터를 이겨야 하는 보스 단계.
+/// 처음에는 카드 3장으로 아주 쉽게 시작해 16장까지 늘어나고, 16장이 된 뒤로는 외우는 시간이 줄어든다.
+/// 목표도 점점 높아진다. 10단계마다 컴퓨터를 이겨야 하는 보스 단계.
 public struct Stage: Hashable, Sendable {
     public enum Goal: Hashable, Sendable {
         /// 이 판의 최고 족보에서 gap 단계 아래까지 (0이면 최고 족보와 같은 족보)
@@ -13,6 +14,8 @@ public struct Stage: Hashable, Sendable {
     }
 
     public let number: Int
+    /// 외울 카드 수 (3 → 4 → 6 → 8 → 12 → 16)
+    public let cardCount: Int
     public let memorizeSeconds: Int
     public let goal: Goal
 
@@ -40,8 +43,24 @@ public enum StageCatalog {
 
     public static func stage(_ number: Int) -> Stage {
         let n = min(max(number, 1), count)
-        // 20초에서 시작해 3단계마다 1초씩 줄고, 6초 아래로는 내려가지 않는다
-        let seconds = max(6, 20 - (n - 1) / 3)
+        let cards: Int
+        switch n {
+        case ...2: cards = 3
+        case ...4: cards = 4
+        case ...6: cards = 6
+        case ...10: cards = 8
+        case ...20: cards = 12
+        default: cards = 16
+        }
+        // 카드가 적을 때는 넉넉하게. 16장이 된 21단계부터는 20초에서 60단계 6초까지 줄어든다.
+        let seconds: Int
+        switch cards {
+        case 3, 4: seconds = 10
+        case 6: seconds = 12
+        case 8: seconds = 15
+        case 12: seconds = 18
+        default: seconds = max(6, 20 - (n - 21) * 14 / 39)
+        }
         let goal: Stage.Goal
         if n % 10 == 0 {
             goal = .beatBot(n == 10 ? .easy : n == 20 ? .normal : .hard)
@@ -54,7 +73,7 @@ public enum StageCatalog {
         } else {
             goal = .exactBest
         }
-        return Stage(number: n, memorizeSeconds: seconds, goal: goal)
+        return Stage(number: n, cardCount: cards, memorizeSeconds: seconds, goal: goal)
     }
 
     public static var all: [Stage] { (1...count).map(stage) }
