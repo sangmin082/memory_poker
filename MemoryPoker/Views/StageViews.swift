@@ -274,64 +274,309 @@ private enum MapLayout {
     }
 }
 
-/// 길가 풍경: 먹선으로 옅게 그린 산, 소나무, 바위
-private struct MapScenery: Shape {
-    enum Kind {
-        case mountains, pines, rocks
+/// 길가 풍경: 관마다 다른 숲을 먹선과 옅은 물감으로 직접 그린다.
+/// 제1관 들판 → 제2관 숲 → 제3관 소나무 숲 → 제4관 단풍 → 제5관 바위 고개 → 제6관 눈 덮인 고개
+private struct MapScenery: View {
+    let number: Int
 
-        /// 세 단계에 하나꼴로, 단계 번호에 따라 정해진 풍경 (보스·관 첫 단계는 비운다)
-        init?(number: Int) {
-            let position = (number - 1) % StageCatalog.stagesPerTier + 1
-            guard position % 10 != 0, position != 1, number % 3 == 0 else { return nil }
-            switch (number / 3) % 3 {
-            case 0: self = .mountains
-            case 1: self = .pines
-            default: self = .rocks
+    var body: some View {
+        Canvas { context, size in
+            MapPainter.paintRow(number: number, context: &context, size: size)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// 같은 단계에는 늘 같은 풍경이 나오도록 단계 번호로 정해지는 난수
+private struct SceneryRandom {
+    private var state: UInt64
+
+    init(seed: Int) {
+        state = UInt64(truncatingIfNeeded: seed) &* 0x9E37_79B9_7F4A_7C15 &+ 0x2545_F491
+        _ = next()
+    }
+
+    mutating func next() -> CGFloat {
+        state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+        return CGFloat(Double(state >> 11) / Double(UInt64(1) << 53))
+    }
+
+    mutating func range(_ lower: CGFloat, _ upper: CGFloat) -> CGFloat { lower + (upper - lower) * next() }
+}
+
+private enum MapPainter {
+    enum Biome {
+        case meadow, grove, pines, autumn, crags, snow
+
+        init(tier: Int) {
+            switch tier {
+            case 0: self = .meadow
+            case 1: self = .grove
+            case 2: self = .pines
+            case 3: self = .autumn
+            case 4: self = .crags
+            default: self = .snow
             }
         }
     }
 
-    let kind: Kind
+    // 물감: 종이에 맞춰 채도를 낮춘 색
+    static let leaf = Color(red: 0.47, green: 0.58, blue: 0.40)
+    static let leafDeep = Color(red: 0.33, green: 0.47, blue: 0.36)
+    static let pine = Color(red: 0.22, green: 0.36, blue: 0.30)
+    static let trunk = Color(red: 0.38, green: 0.28, blue: 0.21)
+    static let stone = Color(red: 0.60, green: 0.59, blue: 0.55)
+    static let snow = Theme.cardFace
+    static let outline = Theme.ink.opacity(0.42)
 
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        let w = rect.width, h = rect.height
-        switch kind {
-        case .mountains:
-            // 겹친 두 봉우리와 눈선
-            path.move(to: CGPoint(x: 0, y: h))
-            path.addLine(to: CGPoint(x: w * 0.32, y: h * 0.18))
-            path.addLine(to: CGPoint(x: w * 0.52, y: h * 0.55))
-            path.addLine(to: CGPoint(x: w * 0.7, y: h * 0.3))
-            path.addLine(to: CGPoint(x: w, y: h))
-            path.move(to: CGPoint(x: w * 0.22, y: h * 0.42))
-            path.addLine(to: CGPoint(x: w * 0.32, y: h * 0.32))
-            path.addLine(to: CGPoint(x: w * 0.42, y: h * 0.42))
-        case .pines:
-            // 소나무 두 그루
-            for (cx, top, base) in [(w * 0.3, h * 0.05, h * 0.85), (w * 0.68, h * 0.3, h)] {
-                let half = w * 0.16
-                path.move(to: CGPoint(x: cx, y: top))
-                path.addLine(to: CGPoint(x: cx - half, y: top + (base - top) * 0.55))
-                path.addLine(to: CGPoint(x: cx + half, y: top + (base - top) * 0.55))
-                path.closeSubpath()
-                path.move(to: CGPoint(x: cx, y: top + (base - top) * 0.3))
-                path.addLine(to: CGPoint(x: cx - half * 1.25, y: base - (base - top) * 0.12))
-                path.addLine(to: CGPoint(x: cx + half * 1.25, y: base - (base - top) * 0.12))
-                path.closeSubpath()
-                path.move(to: CGPoint(x: cx, y: base - (base - top) * 0.12))
-                path.addLine(to: CGPoint(x: cx, y: base))
-            }
-        case .rocks:
-            // 바위 두 개와 풀 몇 가닥
-            path.addEllipse(in: CGRect(x: w * 0.1, y: h * 0.5, width: w * 0.42, height: h * 0.42))
-            path.addEllipse(in: CGRect(x: w * 0.48, y: h * 0.66, width: w * 0.28, height: h * 0.28))
-            for gx in [w * 0.82, w * 0.88, w * 0.94] {
-                path.move(to: CGPoint(x: gx, y: h))
-                path.addLine(to: CGPoint(x: gx - w * 0.03, y: h * 0.72))
+    /// 한 단계 줄의 풍경. 이 줄을 지나는 길(위·아래 단계로 가는 굽이)을 피해서 심는다.
+    static func paintRow(number: Int, context: inout GraphicsContext, size: CGSize) {
+        let tier = StageCatalog.tier(of: number)
+        let tierRange = StageCatalog.stages(inTier: tier)
+        let pathXs = [number - 1, number, number + 1]
+            .filter { tierRange.contains($0) }
+            .map { MapLayout.x($0) }
+        guard let low = pathXs.min(), let high = pathXs.max() else { return }
+
+        var rng = SceneryRandom(seed: number)
+        let biome = Biome(tier: tier)
+        let margin: CGFloat = 0.12
+        let spans = [(0.03, low - margin), (high + margin, 0.97)].filter { $0.1 - $0.0 >= 0.1 }
+
+        for span in spans {
+            let width = span.1 - span.0
+            let count = width > 0.3 ? 2 + Int(rng.next() * 2) : 1 + Int(rng.next() * 1.6)
+            for i in 0..<count {
+                let slot = width / CGFloat(count)
+                let x = (span.0 + slot * (CGFloat(i) + rng.range(0.3, 0.7))) * size.width
+                let y = size.height * rng.range(0.62, 0.95)
+                let scale = rng.range(0.75, 1.1)
+                paintItem(biome: biome, at: CGPoint(x: x, y: y), scale: scale, rng: &rng, context: &context)
             }
         }
-        return path
+    }
+
+    /// 출발점 양옆의 작은 숲
+    static func paintStart(context: inout GraphicsContext, size: CGSize) {
+        var rng = SceneryRandom(seed: 0)
+        for (x, y, s) in [(0.12, 0.8, 1.05), (0.22, 0.95, 0.85), (0.78, 0.85, 1.1), (0.9, 0.7, 0.8)] {
+            roundTree(at: CGPoint(x: x * size.width, y: y * size.height), scale: s, color: rng.next() > 0.5 ? leaf : leafDeep, context: &context)
+            grass(at: CGPoint(x: x * size.width + 12, y: y * size.height), scale: 0.8, context: &context)
+        }
+        flowers(at: CGPoint(x: 0.32 * size.width, y: 0.9 * size.height), scale: 1, context: &context)
+        flowers(at: CGPoint(x: 0.68 * size.width, y: 0.95 * size.height), scale: 0.9, context: &context)
+    }
+
+    /// 정상 양옆의 눈 덮인 전나무
+    static func paintSummit(context: inout GraphicsContext, size: CGSize) {
+        for (x, y, s) in [(0.14, 0.92, 1.1), (0.24, 0.98, 0.8), (0.8, 0.95, 1.15), (0.9, 0.85, 0.85)] {
+            fir(at: CGPoint(x: x * size.width, y: y * size.height), scale: s, snowy: true, context: &context)
+        }
+    }
+
+    private static func paintItem(biome: Biome, at base: CGPoint, scale: CGFloat,
+                                  rng: inout SceneryRandom, context: inout GraphicsContext) {
+        let roll = rng.next()
+        switch biome {
+        case .meadow:
+            if roll < 0.55 {
+                roundTree(at: base, scale: scale, color: rng.next() > 0.4 ? leaf : leafDeep, context: &context)
+                grass(at: CGPoint(x: base.x + 11 * scale, y: base.y), scale: scale, context: &context)
+            } else if roll < 0.8 {
+                flowers(at: base, scale: scale, context: &context)
+                grass(at: CGPoint(x: base.x - 8 * scale, y: base.y), scale: scale, context: &context)
+            } else {
+                bush(at: base, scale: scale, context: &context)
+            }
+        case .grove:
+            if roll < 0.5 {
+                roundTree(at: base, scale: scale * 1.1, color: rng.next() > 0.5 ? leaf : leafDeep, context: &context)
+            } else if roll < 0.85 {
+                koreanPine(at: base, scale: scale, flip: rng.next() > 0.5, snowy: false, context: &context)
+            } else {
+                bush(at: base, scale: scale, context: &context)
+            }
+        case .pines:
+            if roll < 0.55 {
+                koreanPine(at: base, scale: scale * 1.1, flip: rng.next() > 0.5, snowy: false, context: &context)
+            } else if roll < 0.85 {
+                fir(at: base, scale: scale, snowy: false, context: &context)
+            } else {
+                rock(at: base, scale: scale, snowy: false, context: &context)
+                grass(at: CGPoint(x: base.x + 10 * scale, y: base.y), scale: scale, context: &context)
+            }
+        case .autumn:
+            if roll < 0.6 {
+                let colors = [Theme.accent.opacity(0.85), Theme.gold, Color(red: 0.84, green: 0.48, blue: 0.22)]
+                roundTree(at: base, scale: scale, color: colors[Int(rng.next() * 3) % 3], context: &context)
+            } else if roll < 0.85 {
+                koreanPine(at: base, scale: scale, flip: rng.next() > 0.5, snowy: false, context: &context)
+            } else {
+                leaves(at: base, scale: scale, rng: &rng, context: &context)
+            }
+        case .crags:
+            if roll < 0.45 {
+                rock(at: base, scale: scale * 1.15, snowy: false, context: &context)
+            } else if roll < 0.85 {
+                fir(at: base, scale: scale * 0.9, snowy: false, context: &context)
+            } else {
+                grass(at: base, scale: scale, context: &context)
+            }
+        case .snow:
+            if roll < 0.6 {
+                fir(at: base, scale: scale, snowy: true, context: &context)
+            } else {
+                rock(at: base, scale: scale, snowy: true, context: &context)
+            }
+        }
+    }
+
+    // MARK: 그림 조각
+
+    /// 둥근 활엽수: 줄기 하나에 뭉게뭉게 세 덩이
+    static func roundTree(at base: CGPoint, scale s: CGFloat, color: Color, context: inout GraphicsContext) {
+        var stem = Path()
+        stem.move(to: base)
+        stem.addQuadCurve(to: CGPoint(x: base.x + 1 * s, y: base.y - 18 * s), control: CGPoint(x: base.x - 2 * s, y: base.y - 9 * s))
+        stem.move(to: CGPoint(x: base.x, y: base.y - 11 * s))
+        stem.addLine(to: CGPoint(x: base.x + 5 * s, y: base.y - 17 * s))
+        context.stroke(stem, with: .color(trunk), style: StrokeStyle(lineWidth: 2.2 * s, lineCap: .round))
+
+        let blobs: [(CGFloat, CGFloat, CGFloat)] = [(-7, -20, 7.5), (7, -21, 8), (0, -28, 9.5)]
+        var crown = Path()
+        for (dx, dy, r) in blobs {
+            crown.addEllipse(in: CGRect(x: base.x + (dx - r) * s, y: base.y + (dy - r) * s, width: 2 * r * s, height: 2 * r * s))
+        }
+        context.fill(crown, with: .color(color.opacity(0.78)))
+        context.stroke(crown, with: .color(outline), lineWidth: 0.9)
+        // 빛 받는 쪽
+        let shine = Path(ellipseIn: CGRect(x: base.x - 5 * s, y: base.y - 35 * s, width: 7 * s, height: 5 * s))
+        context.fill(shine, with: .color(.white.opacity(0.28)))
+    }
+
+    /// 소나무: 휘어 오른 줄기에 납작한 솔잎 층
+    static func koreanPine(at base: CGPoint, scale s: CGFloat, flip: Bool, snowy: Bool, context: inout GraphicsContext) {
+        let d: CGFloat = flip ? -1 : 1
+        var stem = Path()
+        stem.move(to: base)
+        stem.addQuadCurve(to: CGPoint(x: base.x + 7 * s * d, y: base.y - 32 * s), control: CGPoint(x: base.x - 8 * s * d, y: base.y - 15 * s))
+        stem.move(to: CGPoint(x: base.x - 2 * s * d, y: base.y - 19 * s))
+        stem.addLine(to: CGPoint(x: base.x - 10 * s * d, y: base.y - 24 * s))
+        context.stroke(stem, with: .color(trunk), style: StrokeStyle(lineWidth: 2.4 * s, lineCap: .round))
+
+        let pads: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(7, -34, 26, 8), (-11, -25, 16, 6.5), (12, -25, 15, 6)]
+        for (dx, dy, w, h) in pads {
+            let rect = CGRect(x: base.x + (dx * d - w / 2) * s, y: base.y + (dy - h / 2) * s, width: w * s, height: h * s)
+            let pad = Path(roundedRect: rect, cornerRadius: h * s / 2)
+            context.fill(pad, with: .color(pine.opacity(0.8)))
+            context.stroke(pad, with: .color(outline), lineWidth: 0.9)
+            if snowy {
+                let cap = Path(roundedRect: CGRect(x: rect.minX + 2 * s, y: rect.minY - 0.5 * s, width: rect.width - 4 * s, height: 2.4 * s), cornerRadius: 1.2 * s)
+                context.fill(cap, with: .color(snow))
+            }
+        }
+    }
+
+    /// 전나무: 세모 세 층
+    static func fir(at base: CGPoint, scale s: CGFloat, snowy: Bool, context: inout GraphicsContext) {
+        var stem = Path()
+        stem.move(to: base)
+        stem.addLine(to: CGPoint(x: base.x, y: base.y - 6 * s))
+        context.stroke(stem, with: .color(trunk), style: StrokeStyle(lineWidth: 2.4 * s, lineCap: .round))
+
+        let layers: [(bottom: CGFloat, half: CGFloat, height: CGFloat)] = [(-5, 11, 15), (-14, 8.5, 13), (-22, 6, 12)]
+        for layer in layers {
+            var tri = Path()
+            let bottomY = base.y + layer.bottom * s
+            let topY = bottomY - layer.height * s
+            tri.move(to: CGPoint(x: base.x, y: topY))
+            tri.addLine(to: CGPoint(x: base.x + layer.half * s, y: bottomY))
+            tri.addQuadCurve(to: CGPoint(x: base.x - layer.half * s, y: bottomY), control: CGPoint(x: base.x, y: bottomY - 2.5 * s))
+            tri.closeSubpath()
+            context.fill(tri, with: .color(pine.opacity(0.82)))
+            context.stroke(tri, with: .color(outline), lineWidth: 0.9)
+            if snowy {
+                var cap = Path()
+                cap.move(to: CGPoint(x: base.x, y: topY))
+                cap.addLine(to: CGPoint(x: base.x + layer.half * 0.42 * s, y: topY + layer.height * 0.42 * s))
+                cap.addQuadCurve(to: CGPoint(x: base.x - layer.half * 0.42 * s, y: topY + layer.height * 0.42 * s),
+                                 control: CGPoint(x: base.x, y: topY + layer.height * 0.55 * s))
+                cap.closeSubpath()
+                context.fill(cap, with: .color(snow))
+            }
+        }
+    }
+
+    /// 낮은 덤불
+    static func bush(at base: CGPoint, scale s: CGFloat, context: inout GraphicsContext) {
+        var shape = Path()
+        for (dx, r) in [(-7.0, 5.5), (0.0, 7.0), (7.0, 5.0)] as [(CGFloat, CGFloat)] {
+            shape.addEllipse(in: CGRect(x: base.x + (dx - r) * s, y: base.y - 2 * r * s + 1, width: 2 * r * s, height: 2 * r * s))
+        }
+        context.fill(shape, with: .color(leafDeep.opacity(0.7)))
+        context.stroke(shape, with: .color(outline), lineWidth: 0.8)
+    }
+
+    /// 바위: 모난 돌 하나와 작은 돌
+    static func rock(at base: CGPoint, scale s: CGFloat, snowy: Bool, context: inout GraphicsContext) {
+        func stoneShape(_ points: [(CGFloat, CGFloat)], origin: CGPoint) -> Path {
+            var p = Path()
+            p.move(to: CGPoint(x: origin.x + points[0].0 * s, y: origin.y + points[0].1 * s))
+            for pt in points.dropFirst() { p.addLine(to: CGPoint(x: origin.x + pt.0 * s, y: origin.y + pt.1 * s)) }
+            p.closeSubpath()
+            return p
+        }
+        let big = stoneShape([(-12, 0), (-9, -11), (-2, -17), (8, -13), (12, 0)], origin: base)
+        let small = stoneShape([(9, 0), (11, -6), (17, -7), (20, 0)], origin: base)
+        for piece in [big, small] {
+            context.fill(piece, with: .color(stone.opacity(0.6)))
+            context.stroke(piece, with: .color(outline), style: StrokeStyle(lineWidth: 0.9, lineJoin: .round))
+        }
+        // 갈라진 금
+        var crack = Path()
+        crack.move(to: CGPoint(x: base.x - 2 * s, y: base.y - 17 * s))
+        crack.addLine(to: CGPoint(x: base.x + 1 * s, y: base.y - 8 * s))
+        context.stroke(crack, with: .color(outline), lineWidth: 0.8)
+        if snowy {
+            let cap = stoneShape([(-9, -11), (-2, -17), (8, -13), (3, -12), (-3, -14)], origin: base)
+            context.fill(cap, with: .color(snow))
+        }
+    }
+
+    /// 풀 몇 가닥
+    static func grass(at base: CGPoint, scale s: CGFloat, context: inout GraphicsContext) {
+        var blades = Path()
+        for (dx, lean, h) in [(-3.0, -2.0, 6.0), (0.0, 0.5, 8.0), (3.0, 2.5, 5.5)] as [(CGFloat, CGFloat, CGFloat)] {
+            blades.move(to: CGPoint(x: base.x + dx * s, y: base.y))
+            blades.addQuadCurve(to: CGPoint(x: base.x + (dx + lean) * s, y: base.y - h * s),
+                                control: CGPoint(x: base.x + dx * s, y: base.y - h * 0.6 * s))
+        }
+        context.stroke(blades, with: .color(leafDeep.opacity(0.8)), style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+    }
+
+    /// 들꽃 몇 송이
+    static func flowers(at base: CGPoint, scale s: CGFloat, context: inout GraphicsContext) {
+        for (dx, h, color) in [(-5.0, 9.0, Theme.accent), (1.0, 12.0, Theme.gold), (6.0, 8.0, Theme.accent)] as [(CGFloat, CGFloat, Color)] {
+            var stem = Path()
+            stem.move(to: CGPoint(x: base.x + dx * s, y: base.y))
+            stem.addLine(to: CGPoint(x: base.x + dx * s, y: base.y - h * s))
+            context.stroke(stem, with: .color(leafDeep.opacity(0.8)), lineWidth: 1)
+            let r = 2.2 * s
+            context.fill(Path(ellipseIn: CGRect(x: base.x + dx * s - r, y: base.y - h * s - r, width: 2 * r, height: 2 * r)),
+                         with: .color(color.opacity(0.85)))
+        }
+    }
+
+    /// 떨어진 단풍잎
+    static func leaves(at base: CGPoint, scale s: CGFloat, rng: inout SceneryRandom, context: inout GraphicsContext) {
+        for _ in 0..<5 {
+            let x = base.x + rng.range(-14, 14) * s
+            let y = base.y - rng.range(0, 8) * s
+            let leaf = Path(ellipseIn: CGRect(x: x - 2.2 * s, y: y - 1.3 * s, width: 4.4 * s, height: 2.6 * s))
+            context.fill(leaf, with: .color((rng.next() > 0.5 ? Theme.accent : Theme.gold).opacity(0.8)))
+        }
+        grass(at: base, scale: s, context: &context)
     }
 }
 
@@ -359,15 +604,8 @@ private struct MapStageRow: View {
             let width = geo.size.width
             let center = CGPoint(x: MapLayout.x(number) * width, y: MapLayout.rowHeight / 2)
             ZStack(alignment: .topLeading) {
-                // 길 반대편의 풍경 (세 단계에 하나꼴, 길에서 먼 쪽)
-                if let kind = MapScenery.Kind(number: number) {
-                    let sceneryX = MapLayout.x(number) > 0.5 ? 0.13 : 0.87
-                    MapScenery(kind: kind)
-                        .stroke(Theme.ink.opacity(0.2), style: StrokeStyle(lineWidth: 1.1, lineCap: .round, lineJoin: .round))
-                        .frame(width: 46, height: 34)
-                        .position(x: sceneryX * width, y: MapLayout.rowHeight / 2 + 4)
-                        .accessibilityHidden(true)
-                }
+                // 길가 풍경 (길이 지나지 않는 쪽에 심는다)
+                MapScenery(number: number)
                 if number == 1 {
                     // 1단계 아래로 제1관을 지나 출발점까지
                     TrailSegment(from: center,
@@ -572,6 +810,9 @@ private struct MapSummit: View {
         GeometryReader { geo in
             let midX = geo.size.width / 2
             ZStack(alignment: .top) {
+                Canvas { context, size in MapPainter.paintSummit(context: &context, size: size) }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 Path { path in
                     path.move(to: CGPoint(x: midX, y: 52))
                     path.addLine(to: CGPoint(x: midX, y: geo.size.height + MapLayout.rowHeight / 2))
@@ -607,6 +848,11 @@ private struct MapStart: View {
         .frame(maxWidth: .infinity)
         .frame(height: MapLayout.startHeight, alignment: .top)
         .padding(.top, 2)
+        .background {
+            Canvas { context, size in MapPainter.paintStart(context: &context, size: size) }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
     }
 }
 
