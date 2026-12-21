@@ -443,6 +443,21 @@ final class PlaythroughTests: XCTestCase {
 
     /// 16장 단계(제6관, 201단계): 실패하면 하트를 잃고, 다시 해서 깨면 다음 단계가 열린다.
     /// 시드 3의 16장 판은 공유 A♦ A♥ Q♥, 9·10번(Q♠ A♣)이 A 풀하우스.
+    /// 지도 풍경: 관마다 다른 숲 (들판 · 숲 · 소나무 · 단풍 · 바위 고개 · 눈)
+    func test10d_MapScenery() {
+        for (number, name) in [(26, "들판"), (66, "숲"), (106, "소나무 숲"), (146, "단풍"), (186, "바위 고개"), (226, "눈")] {
+            app.terminate()
+            app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                                   "-uiTestSeed", "3", "-uiTestHearts", "5",
+                                   "-uiTestStageUnlocked", "\(number)"]
+            app.launch()
+            openTab("단계")
+            XCTAssertTrue(app.buttons["stage-\(number)"].waitForExistence(timeout: 5))
+            sleep(1)
+            shot("35d 지도 풍경 \(name)")
+        }
+    }
+
     func test10c_SixteenCardStage() {
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
