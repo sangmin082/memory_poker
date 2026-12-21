@@ -169,6 +169,7 @@ struct DailyEntryView: View {
         .onAppear {
             if alreadyStarted == nil { alreadyStarted = DailyStore.hasStarted(number) }
         }
+        .toolbar(.hidden, for: .tabBar)
     }
 }
 

@@ -35,6 +35,12 @@ final class StoreScreenshots: XCTestCase {
         element.tap()
     }
 
+    private func openTab(_ ko: String, _ en: String) {
+        let tab = app.tabBars.buttons[t(ko, en)]
+        XCTAssertTrue(tab.waitForExistence(timeout: 5), "탭 없음: \(ko)")
+        tab.tap()
+    }
+
     private func tapCards(_ indices: [Int]) {
         for index in indices {
             let card = app.buttons["card-\(index)"]
@@ -44,17 +50,20 @@ final class StoreScreenshots: XCTestCase {
     }
 
     func test1_Home() {
+        openTab("게임", "Play")
         XCTAssertTrue(app.staticTexts[t("기억 포커", "Memory Poker")].waitForExistence(timeout: 5))
         shot("1 홈")
     }
 
     func test2_Memorize() {
+        openTab("게임", "Play")
         tapButton(t("컴퓨터 대전", "vs Computer"))
         tapButton(t("카드 공개", "Reveal cards"))
         shot("2 16장 외우기")
     }
 
     func test3_Select() {
+        openTab("게임", "Play")
         tapButton(t("컴퓨터 대전", "vs Computer"))
         tapButton(t("카드 공개", "Reveal cards"))
         tapButton(t("다 외웠어요", "I've got it"))
@@ -63,6 +72,7 @@ final class StoreScreenshots: XCTestCase {
     }
 
     func test4_Reveal() {
+        openTab("대전", "Versus")
         tapButton(t("함께 하기", "Two Players"))
         tapButton(t("카드 공개", "Reveal cards"))
         tapButton(t("다 외웠어요", "I've got it"))
@@ -76,6 +86,7 @@ final class StoreScreenshots: XCTestCase {
     }
 
     func test5_Rules() {
+        openTab("더보기", "More")
         tapButton(t("규칙과 족보 보기", "Rules and hand rankings"))
         XCTAssertTrue(app.staticTexts[t("규칙과 족보", "Rules & Rankings")].waitForExistence(timeout: 5))
         shot("5 규칙과 족보")

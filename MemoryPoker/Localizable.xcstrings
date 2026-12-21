@@ -369,6 +369,22 @@
         }
       }
     },
+    "게임" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임"
+          }
+        }
+      }
+    },
     "결과 공유" : {
       "localizations" : {
         "en" : {
@@ -737,6 +753,22 @@
         }
       }
     },
+    "기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록"
+          }
+        }
+      }
+    },
     "기억 포커" : {
       "localizations" : {
         "en" : {
@@ -797,6 +829,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기억력이 다른 세 상대"
+          }
+        }
+      }
+    },
+    "깬 단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stages cleared"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "깬 단계"
           }
         }
       }
@@ -993,6 +1041,22 @@
         }
       }
     },
+    "단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stages"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단계"
+          }
+        }
+      }
+    },
     "단계 도전" : {
       "localizations" : {
         "en" : {
@@ -1073,6 +1137,22 @@
         }
       }
     },
+    "대전" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versus"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대전"
+          }
+        }
+      }
+    },
     "대전 중에 카드가 공개된 화면을 캡처하면 그 판은 몰수패입니다." : {
       "localizations" : {
         "en" : {
@@ -1085,6 +1165,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대전 중에 카드가 공개된 화면을 캡처하면 그 판은 몰수패입니다."
+          }
+        }
+      }
+    },
+    "더보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더보기"
           }
         }
       }
@@ -1393,6 +1489,38 @@
         }
       }
     },
+    "배너와 전면 광고 없애기 · 구매 복원" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove banner and full-screen ads · Restore purchase"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배너와 전면 광고 없애기 · 구매 복원"
+          }
+        }
+      }
+    },
+    "별" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stars"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "별"
+          }
+        }
+      }
+    },
     "별 %lld개" : {
       "localizations" : {
         "en" : {
@@ -1533,6 +1661,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빠른 대전"
+          }
+        }
+      }
+    },
+    "빠른 대전 또는 방 코드로, 각자의 기기에서" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick match or a room code, each on your own device"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 대전 또는 방 코드로, 각자의 기기에서"
           }
         }
       }
@@ -1953,6 +2097,22 @@
         }
       }
     },
+    "시작" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작"
+          }
+        }
+      }
+    },
     "실패하거나 도중에 나가면 하트를 1개 잃습니다. 하트는 20분마다 1개씩 찹니다." : {
       "localizations" : {
         "en" : {
@@ -1981,6 +2141,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아쉬워요, 더 높은 조합이 있었어요"
+          }
+        }
+      }
+    },
+    "아직 전적이 없습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No games yet"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 전적이 없습니다"
           }
         }
       }
@@ -2157,6 +2333,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연습"
+          }
+        }
+      }
+    },
+    "연습·컴퓨터 대전·함께 하기에 적용됩니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applies to Practice, vs Computer and Two Players"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연습·컴퓨터 대전·함께 하기에 적용됩니다"
           }
         }
       }
@@ -2561,6 +2753,22 @@
         }
       }
     },
+    "최고의 조합 %lld/%lld판 · 연속 %lld판" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best hand in %1$lld of %2$lld · streak %3$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고의 조합 %1$lld/%2$lld판 · 연속 %3$lld판"
+          }
+        }
+      }
+    },
     "최고의 조합 %lld/%lld판 · 연속 %lld판 (최고 %lld판)" : {
       "localizations" : {
         "en" : {
@@ -2817,6 +3025,38 @@
         }
       }
     },
+    "컴퓨터 대전 시작" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start vs Computer"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컴퓨터 대전 시작"
+          }
+        }
+      }
+    },
+    "컴퓨터에게 승" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wins vs computer"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컴퓨터에게 승"
+          }
+        }
+      }
+    },
     "컴퓨터와 하기" : {
       "localizations" : {
         "en" : {
@@ -2945,6 +3185,22 @@
         }
       }
     },
+    "패" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Losses"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "패"
+          }
+        }
+      }
+    },
     "패배…" : {
       "localizations" : {
         "en" : {
@@ -2957,6 +3213,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "패배…"
+          }
+        }
+      }
+    },
+    "퍼즐 연속" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puzzle streak"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퍼즐 연속"
           }
         }
       }
@@ -3153,6 +3425,22 @@
         }
       }
     },
+    "하는 법, 족보 순서, 같은 족보일 때" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to play, hand rankings, ties"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하는 법, 족보 순서, 같은 족보일 때"
+          }
+        }
+      }
+    },
     "하루 한 번 · 모두 같은 16장" : {
       "localizations" : {
         "en" : {
@@ -3293,6 +3581,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "한 기기로 둘이서"
+          }
+        }
+      }
+    },
+    "한 기기로 둘이서 번갈아" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two players taking turns on one device"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 기기로 둘이서 번갈아"
           }
         }
       }

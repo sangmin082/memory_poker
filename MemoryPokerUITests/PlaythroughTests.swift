@@ -44,6 +44,13 @@ final class PlaythroughTests: XCTestCase {
         element.tap()
     }
 
+    /// 아래 탭으로 이동
+    private func openTab(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        let tab = app.tabBars.buttons[name]
+        XCTAssertTrue(tab.waitForExistence(timeout: 5), "탭 없음: \(name)", file: file, line: line)
+        tab.tap()
+    }
+
     private var status: XCUIElement { app.staticTexts["status"] }
 
     private func card(_ index: Int) -> XCUIElement { app.buttons["card-\(index)"] }
@@ -72,19 +79,24 @@ final class PlaythroughTests: XCTestCase {
     // MARK: - 시나리오
 
     func test1_HomeAndRules() {
+        // 첫 탭은 단계 지도
+        XCTAssertTrue(app.buttons["stage-1"].waitForExistence(timeout: 5))
+        openTab("게임")
         XCTAssertTrue(app.staticTexts["기억 포커"].waitForExistence(timeout: 5))
         shot("01 홈")
 
+        openTab("더보기")
         tapButton("규칙과 족보 보기")
         XCTAssertTrue(app.staticTexts["규칙과 족보"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["스트레이트 플러시"].exists)
         shot("02 규칙과 족보")
         tapButton("닫기")
-        XCTAssertTrue(button(containing: "연습").waitForExistence(timeout: 5))
+        XCTAssertTrue(button(containing: "규칙과 족보 보기").waitForExistence(timeout: 5))
     }
 
     /// 연습: 타이머가 끝나면 카드가 덮이고, 최고의 조합을 고르면 '완벽'.
     func test2_Practice() {
+        openTab("게임")
         tapButton("연습")
         waitForStatus("카드 16장을 외울 준비")
         XCTAssertEqual(card(9).label, "뒤집힌 카드")
@@ -134,6 +146,7 @@ final class PlaythroughTests: XCTestCase {
 
     /// 컴퓨터 대전: 세 번째 칸을 누르면 먼저 놓은 말이 옮겨 가고, 최고의 조합을 고르면 지지 않는다.
     func test3_VsComputerHard() {
+        openTab("게임")
         tapButton("어려움")
         tapButton("컴퓨터 대전")
         tapButton("카드 공개")
@@ -166,6 +179,7 @@ final class PlaythroughTests: XCTestCase {
 
     /// 함께 하기: 기기를 넘길 때 앞사람의 말이 보이지 않아야 한다.
     func test4_TwoPlayer() {
+        openTab("대전")
         tapButton("함께 하기")
         tapButton("카드 공개")
         tapButton("다 외웠어요")
@@ -203,6 +217,7 @@ final class PlaythroughTests: XCTestCase {
         app.terminate()
         launch(language: "ko", memorizeTime: 3, hints: 1)
 
+        openTab("게임")
         tapButton("연습")
         waitForStatus("카드 16장을 외울 준비")
         let recordBefore = app.staticTexts["record"].exists ? app.staticTexts["record"].label : ""
@@ -237,6 +252,7 @@ final class PlaythroughTests: XCTestCase {
         app.terminate()
         launch(language: "ko", memorizeTime: 3, hints: 0)
 
+        openTab("게임")
         tapButton("컴퓨터 대전")
         tapButton("카드 공개")
         tapButton("다 외웠어요")
@@ -254,6 +270,7 @@ final class PlaythroughTests: XCTestCase {
         app.terminate()
         launch(language: "ko", memorizeTime: 3, freePeek: true)
 
+        openTab("게임")
         tapButton("컴퓨터 대전")
         tapButton("카드 공개")
         tapButton("다 외웠어요")
@@ -287,6 +304,7 @@ final class PlaythroughTests: XCTestCase {
 
     /// 사람끼리의 대전에는 힌트가 없다.
     func test7_NoHintInTwoPlayer() {
+        openTab("대전")
         tapButton("함께 하기")
         tapButton("카드 공개")
         tapButton("다 외웠어요")
@@ -296,6 +314,7 @@ final class PlaythroughTests: XCTestCase {
     }
 
     func test8_StoreSheet() {
+        openTab("더보기")
         XCTAssertTrue(app.buttons["open-store"].waitForExistence(timeout: 5))
         app.buttons["open-store"].tap()
         XCTAssertTrue(button(containing: "구매 복원").waitForExistence(timeout: 5))
@@ -313,6 +332,7 @@ final class PlaythroughTests: XCTestCase {
                                "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestDailyNumber", "\(number)"]
         app.launch()
 
+        openTab("게임")
         let daily = button(containing: "오늘의 퍼즐")
         XCTAssertTrue(daily.waitForExistence(timeout: 5))
         XCTAssertTrue(daily.label.contains("#\(number)"), daily.label)
@@ -356,6 +376,7 @@ final class PlaythroughTests: XCTestCase {
                                "-uiTestSeed", "3", "-memorizeTime", "20", "-uiTestDailyNumber", "\(number)"]
         app.launch()
 
+        openTab("게임")
         tapButton("오늘의 퍼즐")
         tapButton("카드 공개")
         waitForStatus("카드를 외우세요")
@@ -375,7 +396,7 @@ final class PlaythroughTests: XCTestCase {
                                "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestHearts", "5"]
         app.launch()
 
-        tapButton("단계 도전")
+        openTab("단계")
         let first = app.buttons["stage-1"]
         XCTAssertTrue(first.waitForExistence(timeout: 5))
         XCTAssertTrue(first.isEnabled)
@@ -418,7 +439,7 @@ final class PlaythroughTests: XCTestCase {
                                "-uiTestStageUnlocked", "201"]
         app.launch()
 
-        tapButton("단계 도전")
+        openTab("단계")
         let stage = app.buttons["stage-201"]
         XCTAssertTrue(stage.waitForExistence(timeout: 5), "지도가 지금 단계로 이동하지 않았습니다")
         XCTAssertTrue(app.staticTexts["제6관"].exists)
@@ -465,7 +486,7 @@ final class PlaythroughTests: XCTestCase {
                                "-uiTestFreeHeart", "YES"]
         app.launch()
 
-        tapButton("단계 도전")
+        openTab("단계")
         app.buttons["stage-1"].tap()
         tapButton("카드 공개")
         waitForStatus("카드를 외우세요")
@@ -485,14 +506,17 @@ final class PlaythroughTests: XCTestCase {
     func test5_English() {
         app.terminate()
         launch(language: "en", memorizeTime: 3)
+        openTab("Play")
         XCTAssertTrue(app.staticTexts["Memory Poker"].waitForExistence(timeout: 5))
         shot("15 English home")
 
+        openTab("More")
         tapButton("Rules and hand rankings")
         XCTAssertTrue(app.staticTexts["Full House"].waitForExistence(timeout: 5))
         shot("16 English rules")
         tapButton("Close")
 
+        openTab("Play")
         tapButton("vs Computer")
         tapButton("Reveal cards")
         waitForStatus("Memorize the cards")

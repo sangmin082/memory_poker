@@ -128,6 +128,13 @@ final class OnlineTests: XCTestCase {
         element.tap()
     }
 
+    /// 아래 탭으로 이동
+    private func openTab(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        let tab = app.tabBars.buttons[name]
+        XCTAssertTrue(tab.waitForExistence(timeout: 5), "탭 없음: \(name)", file: file, line: line)
+        tab.tap()
+    }
+
     private var status: XCUIElement { app.staticTexts["status"] }
 
     private func card(_ index: Int) -> XCUIElement { app.buttons["card-\(index)"] }
@@ -149,6 +156,7 @@ final class OnlineTests: XCTestCase {
 
     /// 앱이 방을 만들고(방장), 상대가 코드로 들어온다. 한 판을 이기고, 다음 판은 상대의 암기 위반으로 끝난다.
     func test1_HostPlaysTwoRounds() async throws {
+        openTab("대전")
         tapButton("온라인 대전")
         shot("20 온라인 로비")
         tapButton("새 방 만들기")
@@ -234,6 +242,7 @@ final class OnlineTests: XCTestCase {
         let room = try await peer.wait(type: "room", timeout: 90)
         let code = try XCTUnwrap(room["code"] as? String)
 
+        openTab("대전")
         tapButton("온라인 대전")
         let field = app.textFields["join-code"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -282,6 +291,7 @@ final class OnlineTests: XCTestCase {
             throw XCTSkip("이 서버는 빠른 대전을 지원하지 않습니다: \(reply)")
         }
 
+        openTab("대전")
         tapButton("온라인 대전")
         tapButton("상대 찾기")
         let start = try await peer.wait(type: "start")
@@ -306,6 +316,7 @@ final class OnlineTests: XCTestCase {
     }
 
     func test3_UnknownCodeShowsError() async throws {
+        openTab("대전")
         tapButton("온라인 대전")
         let field = app.textFields["join-code"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
