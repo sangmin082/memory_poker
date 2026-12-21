@@ -421,7 +421,9 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertFalse(card(3).exists, "1단계는 카드가 3장이어야 합니다")
         tapButton("카드 공개")
         shot("35b 1단계 카드 3장")
-        tapButton("다 외웠어요")
+        // 3초가 스크린샷 찍는 사이에 끝날 수 있다
+        let done = button(containing: "다 외웠어요")
+        if done.exists { done.tap() }
         waitForStatus("카드 2장을 고르세요")
         tapCards([1, 2])
         tapButton("선택 완료")
