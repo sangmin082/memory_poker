@@ -14,42 +14,53 @@ final class StageTests: XCTestCase {
     }
 
     func testCatalogShape() {
-        XCTAssertEqual(StageCatalog.all.count, 60)
-        // 카드 수는 3장에서 16장까지 늘기만 한다
+        XCTAssertEqual(StageCatalog.count, 240)
+        XCTAssertEqual(StageCatalog.all.count, 240)
+        // 카드 수는 늘기만 한다
         let cards = StageCatalog.all.map(\.cardCount)
         XCTAssertEqual(cards, cards.sorted())
+        // 관마다 40단계: 앞 20단계는 넉넉하게, 뒤 20단계는 빠르게
+        for (tier, spec) in StageCatalog.tiers.enumerated() {
+            let range = StageCatalog.stages(inTier: tier)
+            XCTAssertEqual(range.count, 40)
+            for number in range {
+                let stage = StageCatalog.stage(number)
+                XCTAssertEqual(stage.cardCount, spec.cards)
+                XCTAssertEqual(StageCatalog.tier(of: number), tier)
+                let isFast = number - range.lowerBound >= 20
+                XCTAssertEqual(stage.memorizeSeconds, isFast ? spec.fastSeconds : spec.seconds, "\(number)단계")
+            }
+        }
         XCTAssertEqual(StageCatalog.stage(1).cardCount, 3)
-        XCTAssertEqual(StageCatalog.stage(3).cardCount, 4)
-        XCTAssertEqual(StageCatalog.stage(5).cardCount, 6)
-        XCTAssertEqual(StageCatalog.stage(7).cardCount, 8)
-        XCTAssertEqual(StageCatalog.stage(11).cardCount, 12)
-        XCTAssertEqual(StageCatalog.stage(21).cardCount, 16)
-        XCTAssertEqual(StageCatalog.stage(60).cardCount, 16)
         XCTAssertEqual(StageCatalog.stage(1).memorizeSeconds, 10)
-        XCTAssertEqual(StageCatalog.stage(21).memorizeSeconds, 20)
-        XCTAssertEqual(StageCatalog.stage(60).memorizeSeconds, 6)
-        // 16장이 된 뒤로는 시간이 줄기만 한다
-        let seconds = StageCatalog.all.filter { $0.cardCount == 16 }.map(\.memorizeSeconds)
-        XCTAssertEqual(seconds, seconds.sorted(by: >))
+        XCTAssertEqual(StageCatalog.stage(21).cardCount, 3)
+        XCTAssertEqual(StageCatalog.stage(21).memorizeSeconds, 5)
+        XCTAssertEqual(StageCatalog.stage(41).cardCount, 4)
+        XCTAssertEqual(StageCatalog.stage(201).cardCount, 16)
+        XCTAssertEqual(StageCatalog.stage(201).memorizeSeconds, 20)
+        XCTAssertEqual(StageCatalog.stage(240).memorizeSeconds, 10)
+
         XCTAssertEqual(StageCatalog.stage(1).goal, .nearBest(gap: 2))
-        XCTAssertEqual(StageCatalog.stage(15).goal, .nearBest(gap: 1))
-        XCTAssertEqual(StageCatalog.stage(25).goal, .nearBest(gap: 0))
-        XCTAssertEqual(StageCatalog.stage(45).goal, .exactBest)
+        XCTAssertEqual(StageCatalog.stage(21).goal, .nearBest(gap: 1))
+        XCTAssertEqual(StageCatalog.stage(81).goal, .nearBest(gap: 1))
+        XCTAssertEqual(StageCatalog.stage(101).goal, .nearBest(gap: 0))
+        XCTAssertEqual(StageCatalog.stage(201).goal, .nearBest(gap: 0))
+        XCTAssertEqual(StageCatalog.stage(221).goal, .exactBest)
         XCTAssertEqual(StageCatalog.stage(10).goal, .beatBot(.easy))
-        XCTAssertEqual(StageCatalog.stage(20).goal, .beatBot(.normal))
-        XCTAssertEqual(StageCatalog.stage(60).goal, .beatBot(.hard))
-        XCTAssertEqual(StageCatalog.all.filter(\.isBoss).map(\.number), [10, 20, 30, 40, 50, 60])
+        XCTAssertEqual(StageCatalog.stage(90).goal, .beatBot(.normal))
+        XCTAssertEqual(StageCatalog.stage(170).goal, .beatBot(.hard))
+        XCTAssertEqual(StageCatalog.all.filter(\.isBoss).count, 24)
         // 범위 밖은 끝으로 묶는다
         XCTAssertEqual(StageCatalog.stage(0).number, 1)
-        XCTAssertEqual(StageCatalog.stage(99).number, 60)
+        XCTAssertEqual(StageCatalog.stage(999).number, 240)
     }
 
     func testTargetCategory() {
         let deal = sampleDeal()  // 최고: 풀하우스
         XCTAssertEqual(StageCatalog.stage(1).targetCategory(for: deal), .straight)      // 2단계 아래
-        XCTAssertEqual(StageCatalog.stage(11).targetCategory(for: deal), .flush)        // 1단계 아래
-        XCTAssertEqual(StageCatalog.stage(21).targetCategory(for: deal), .fullHouse)
-        XCTAssertEqual(StageCatalog.stage(41).targetCategory(for: deal), .fullHouse)
+        XCTAssertEqual(StageCatalog.stage(21).targetCategory(for: deal), .flush)        // 1단계 아래
+        XCTAssertEqual(StageCatalog.stage(101).targetCategory(for: deal), .fullHouse)
+        XCTAssertEqual(StageCatalog.stage(221).targetCategory(for: deal), .fullHouse)
         XCTAssertNil(StageCatalog.stage(10).targetCategory(for: deal))
     }
 
@@ -100,12 +111,12 @@ final class StageTests: XCTestCase {
 
     func testExactBestNeedsTheExactHand() {
         let deal = sampleDeal()
-        let late = StageCatalog.stage(41)
+        let late = StageCatalog.stage(221)
         XCTAssertTrue(StageOutcome.evaluate(stage: late, deal: deal, pick: Pick(3, 12)).cleared)
         // 같은 풀하우스여도 7 풀하우스는 최고의 조합이 아니다
         XCTAssertFalse(StageOutcome.evaluate(stage: late, deal: deal, pick: Pick(9, 12)).cleared)
-        // 최고 족보 단계(21~39)는 7 풀하우스로도 깬다
-        XCTAssertEqual(StageOutcome.evaluate(stage: StageCatalog.stage(21), deal: deal, pick: Pick(9, 12)),
+        // 최고 족보 단계는 7 풀하우스로도 깬다
+        XCTAssertEqual(StageOutcome.evaluate(stage: StageCatalog.stage(201), deal: deal, pick: Pick(9, 12)),
                        StageOutcome(cleared: true, stars: 2))
     }
 

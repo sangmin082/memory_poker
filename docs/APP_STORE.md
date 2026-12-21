@@ -120,7 +120,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 친구에게 보내고 연속 기록을 이어 가세요.
 
 ■ 단계 도전
-60단계. 카드 3장으로 가볍게 시작해 16장까지 늘어나고, 그 뒤로는 외우는 시간이 20초에서 6초까지 줄며 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 별 세 개를 모아 보세요.
+240단계. 카드 3장으로 가볍게 시작해 16장까지, 여섯 개의 관을 아래에서 위로 오릅니다. 관마다 뒤 20단계는 시간이 절반으로 줄고, 갈수록 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 깬 단계마다 붉은 도장이 찍힙니다.
 
 ■ 연습
 혼자서 그 판의 '최고의 조합'을 찾아보세요. 공개할 때 가장 높은 조합에 별이 붙어 무엇을 놓쳤는지 바로 알 수 있습니다. 연속 기록에 도전하세요.
@@ -160,7 +160,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ### 이 버전의 새로운 기능 (1.2)
 
 ```
-• 단계 도전: 60단계. 카드 3장으로 쉽게 시작해 16장까지 늘어나고, 갈수록 시간은 줄고 목표는 높아집니다. 10단계마다 보스와 겨루세요.
+• 단계 도전: 240단계. 카드 3장부터 16장까지 여섯 개의 관을 아래에서 위로 오르며 도장을 깨세요. 10단계마다 보스가 기다립니다.
 • 하트: 실패하면 하트 1개를 잃고, 20분마다 1개씩 찹니다.
 • 빠른 대전: 방 코드 없이, 지금 기다리는 사람과 바로 1:1로 겨룹니다.
 ```
@@ -168,7 +168,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 영어:
 
 ```
-• Stages: 60 levels. Start easy with just 3 cards and work up to 16, with less time and higher goals as you go and a boss every 10 levels.
+• Stages: 240 levels. Climb six gates from 3 cards up to 16, stamping each level you clear, with a boss every 10 levels.
 • Hearts: failing a stage costs a heart; hearts refill one every 20 minutes.
 • Quick match: play whoever is waiting right now, one-on-one, no room code needed.
 ```
@@ -178,7 +178,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ```
 Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
 
-Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "단계 도전" (Stages) on the home screen is a 60-level single-player mode with hearts: failing or leaving a level costs a heart, hearts refill over time, and a rewarded ad can grant one. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
+Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "단계 도전" (Stages) on the home screen is a 240-level single-player mode with hearts: failing or leaving a level costs a heart, hearts refill over time, and a rewarded ad can grant one. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
 
@@ -230,7 +230,7 @@ The shared cards only appear after the board is hidden, so you never know which 
 Everyone plays the same 16 cards each day. One try, no do-overs. Share your result with friends and keep your streak alive.
 
 ■ Stages
-60 levels. Start with just 3 cards and work up to 16; then the memorizing time shrinks from 20 to 6 seconds and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Go for three stars.
+240 levels. Start with just 3 cards and climb six gates up to 16. In each gate the last 20 levels cut the time in half, and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Every level you clear gets a red stamp.
 
 ■ Practice
 Play solo and look for the best possible hand. At the reveal, stars mark the best hand on the board so you can see what you missed. Build a streak.

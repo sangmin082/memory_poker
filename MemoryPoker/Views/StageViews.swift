@@ -122,7 +122,8 @@ struct HeartBar: View {
     }
 }
 
-/// 단계 지도: 60단계를 10개씩 묶어 보여 준다
+/// 단계 지도: 맨 아래 '출발'에서 위의 '정상'까지 구불구불한 길을 따라 오른다.
+/// 카드 수가 바뀌는 곳마다 관문(제1관…제6관)이 있고, 깬 단계에는 붉은 도장이 찍힌다.
 struct StageMapView: View {
     @Environment(AdsManager.self) private var ads
     @State private var hearts = HeartStore.load()
@@ -131,41 +132,37 @@ struct StageMapView: View {
     @State private var lostHeartForLeaving = false
     private let freeHeart = UserDefaults.standard.bool(forKey: "uiTestFreeHeart")
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 5)
-
     var body: some View {
-        ZStack {
-            Theme.paper.ignoresSafeArea()
-
+        ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    header
-                        .padding(.top, 12)
-
-                    ForEach(0..<(StageCatalog.count / 10), id: \.self) { chapter in
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text(verbatim: "\(chapter * 10 + 1)–\(chapter * 10 + 10)")
-                                .font(.caption.monospacedDigit())
-                                .foregroundStyle(Theme.inkSoft)
-                            LazyVGrid(columns: columns, spacing: 8) {
-                                ForEach((chapter * 10 + 1)...(chapter * 10 + 10), id: \.self) { number in
-                                    cell(number)
-                                }
-                            }
+                VStack(spacing: 0) {
+                    MapSummit()
+                    ForEach((0..<StageCatalog.tiers.count).reversed(), id: \.self) { tier in
+                        ForEach(StageCatalog.stages(inTier: tier).reversed(), id: \.self) { number in
+                            MapStageRow(number: number, unlocked: unlocked)
+                                .id(number)
                         }
+                        MapTierGate(tier: tier, unlocked: unlocked)
                     }
+                    MapStart()
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 28)
+                .padding(.horizontal, 20)
             }
+            .defaultScrollAnchor(.bottom)
             .noScrollEdgeEffect()
+            .background(Theme.paper.ignoresSafeArea())
+            .safeAreaInset(edge: .top, spacing: 0) { header }
+            .onAppear {
+                if StageProgress.resolveAbandoned() { lostHeartForLeaving = true }
+                refresh()
+                // 지금 도전할 단계로 바로 간다
+                DispatchQueue.main.async {
+                    proxy.scrollTo(unlocked, anchor: .center)
+                }
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.paper, for: .navigationBar)
-        .onAppear {
-            if StageProgress.resolveAbandoned() { lostHeartForLeaving = true }
-            refresh()
-        }
     }
 
     private func refresh() {
@@ -174,11 +171,12 @@ struct StageMapView: View {
         totalStars = StageProgress.totalStars
     }
 
+    /// 위에 고정되는 머리: 제목, 하트, 다음 하트까지 남은 시간
     private var header: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text("단계 도전")
-                    .font(.system(size: 30, weight: .black, design: .serif))
+                    .font(.system(size: 26, weight: .black, design: .serif))
                     .foregroundStyle(Theme.ink)
                 Spacer()
                 Text(verbatim: "★ \(totalStars)/\(StageCatalog.count * 3)")
@@ -225,11 +223,6 @@ struct StageMapView: View {
                 }
             }
 
-            Text("실패하거나 도중에 나가면 하트를 1개 잃습니다. 하트는 20분마다 1개씩 찹니다.")
-                .font(.caption)
-                .foregroundStyle(Theme.inkSoft)
-                .fixedSize(horizontal: false, vertical: true)
-
             if lostHeartForLeaving {
                 Text("도중에 나가서 하트 1개를 잃었습니다.")
                     .font(.caption)
@@ -237,53 +230,302 @@ struct StageMapView: View {
                     .accessibilityIdentifier("lost-heart")
             }
         }
+        .padding(.horizontal, 24)
+        .padding(.top, 6)
+        .padding(.bottom, 10)
+        .background(
+            Theme.paper
+                .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
+                .ignoresSafeArea(edges: .top)
+        )
+    }
+}
+
+// MARK: - 지도 그리기
+
+private enum MapLayout {
+    static let rowHeight: CGFloat = 78
+    static let gateHeight: CGFloat = 118
+    static let summitHeight: CGFloat = 96
+    static let startHeight: CGFloat = 80
+
+    /// 길 위의 가로 위치 (0…1). 관의 첫 단계와 보스는 가운데, 나머지는 굽이친다.
+    static func x(_ number: Int) -> CGFloat {
+        let position = (number - 1) % StageCatalog.stagesPerTier + 1
+        if position == 1 || position % 10 == 0 { return 0.5 }
+        return 0.5 + 0.32 * CGFloat(sin(Double(position) * 0.78))
     }
 
-    @ViewBuilder
-    private func cell(_ number: Int) -> some View {
+    /// 이 단계에서 바로 아래 단계까지의 세로 거리 (관문을 지나면 그만큼 더)
+    static func dropToPrevious(_ number: Int) -> CGFloat {
+        let position = (number - 1) % StageCatalog.stagesPerTier + 1
+        return rowHeight + (position == 1 ? gateHeight : 0)
+    }
+}
+
+/// 두 점을 잇는 완만한 곡선
+private struct TrailSegment: Shape {
+    let from: CGPoint
+    let to: CGPoint
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: from)
+        let midY = (from.y + to.y) / 2
+        path.addCurve(to: to, control1: CGPoint(x: from.x, y: midY), control2: CGPoint(x: to.x, y: midY))
+        return path
+    }
+}
+
+/// 단계 하나: 아래 단계로 내려가는 길과 단계 표시
+private struct MapStageRow: View {
+    let number: Int
+    let unlocked: Int
+
+    var body: some View {
+        GeometryReader { geo in
+            let width = geo.size.width
+            let center = CGPoint(x: MapLayout.x(number) * width, y: MapLayout.rowHeight / 2)
+            ZStack(alignment: .topLeading) {
+                if number == 1 {
+                    // 1단계 아래로 제1관을 지나 출발점까지
+                    TrailSegment(from: center,
+                                 to: CGPoint(x: center.x, y: center.y + MapLayout.rowHeight / 2 + MapLayout.gateHeight + 6))
+                        .stroke(Theme.ink.opacity(0.55), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                } else {
+                    let below = CGPoint(x: MapLayout.x(number - 1) * width,
+                                        y: center.y + MapLayout.dropToPrevious(number))
+                    // 지나온 길은 진하게, 앞으로 갈 길은 점선으로
+                    let walked = number <= unlocked
+                    TrailSegment(from: center, to: below)
+                        .stroke(walked ? Theme.ink.opacity(0.55) : Theme.ink.opacity(0.18),
+                                style: StrokeStyle(lineWidth: walked ? 2 : 1.5, lineCap: .round,
+                                                   dash: walked ? [] : [2, 6]))
+                }
+                StageNodeLink(number: number, unlocked: unlocked)
+                    .position(center)
+            }
+        }
+        .frame(height: MapLayout.rowHeight)
+    }
+}
+
+/// 단계 표시. 깬 단계는 붉은 도장, 지금 할 단계는 먹으로 칠한 원, 잠긴 단계는 흐린 점선 원.
+private struct StageNodeLink: View {
+    let number: Int
+    let unlocked: Int
+
+    var body: some View {
         let stage = StageCatalog.stage(number)
-        let isLocked = number > unlocked
         let stars = StageProgress.stars(number)
+        let isLocked = number > unlocked
         let isCurrent = number == unlocked && stars == 0
+        let size: CGFloat = stage.isBoss ? 58 : 44
 
         NavigationLink {
             StagePlayView(number: number)
         } label: {
-            VStack(spacing: 3) {
-                if isLocked {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Theme.inkSoft.opacity(0.6))
-                        .frame(height: 22)
+            ZStack {
+                if stars > 0 {
+                    seal(size: size, boss: stage.isBoss)
+                } else if isCurrent {
+                    Circle()
+                        .fill(Theme.ink)
+                        .frame(width: size, height: size)
+                        .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1.5).padding(-6))
+                    label(color: Theme.paper, boss: stage.isBoss)
+                } else if isLocked {
+                    shape(boss: stage.isBoss)
+                        .stroke(Theme.ink.opacity(0.25), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
+                        .background(shape(boss: stage.isBoss).fill(Theme.paper))
+                        .frame(width: size, height: size)
+                    label(color: Theme.inkSoft.opacity(0.55), boss: stage.isBoss)
                 } else {
-                    Text(verbatim: "\(number)")
-                        .font(.system(size: 19, weight: .bold, design: .serif).monospacedDigit())
-                        .foregroundStyle(Theme.ink)
-                        .frame(height: 22)
-                }
-                if stage.isBoss {
-                    Text("보스")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(isLocked ? Theme.inkSoft.opacity(0.6) : Theme.accent)
-                } else {
-                    Text(verbatim: stars > 0 ? StarText.of(stars) : " ")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Theme.gold)
+                    shape(boss: stage.isBoss)
+                        .fill(Theme.cardFace)
+                        .overlay(shape(boss: stage.isBoss).stroke(Theme.ink, lineWidth: 1.5))
+                        .frame(width: size, height: size)
+                    label(color: Theme.ink, boss: stage.isBoss)
                 }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
-            .background(
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(isLocked ? Color.clear : Theme.cardFace)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 4)
-                    .strokeBorder(isCurrent ? Theme.ink : Theme.hairline, lineWidth: isCurrent ? 1.5 : 1)
-            )
+            .frame(width: size + 16, height: size + 16)
+            .overlay(alignment: .bottom) {
+                caption(stars: stars, isCurrent: isCurrent, boss: stage.isBoss, isLocked: isLocked)
+                    .offset(y: 14)
+            }
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .disabled(isLocked)
         .accessibilityIdentifier("stage-\(number)")
+        .accessibilityLabel(Text(accessibilityText(stage: stage, stars: stars, isLocked: isLocked)))
+    }
+
+    /// 보스는 네모난 관문, 나머지는 동그란 이정표
+    private func shape(boss: Bool) -> AnyShape {
+        boss ? AnyShape(RoundedRectangle(cornerRadius: 6)) : AnyShape(Circle())
+    }
+
+    private func label(color: Color, boss: Bool) -> some View {
+        Text(verbatim: "\(number)")
+            .font(.system(size: boss ? 18 : 15, weight: .bold, design: .serif).monospacedDigit())
+            .foregroundStyle(color)
+            .minimumScaleFactor(0.6)
+            .lineLimit(1)
+            .frame(width: boss ? 50 : 38)
+    }
+
+    /// 붉은 인장: 살짝 기울어진 네모 도장에 단계 번호
+    private func seal(size: CGFloat, boss: Bool) -> some View {
+        let side = size - 4
+        return ZStack {
+            RoundedRectangle(cornerRadius: 5)
+                .fill(Theme.accent)
+            RoundedRectangle(cornerRadius: 3)
+                .strokeBorder(Theme.paper.opacity(0.85), lineWidth: 1)
+                .padding(3)
+            Text(verbatim: "\(number)")
+                .font(.system(size: boss ? 18 : 15, weight: .black, design: .serif).monospacedDigit())
+                .foregroundStyle(Theme.paper)
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
+                .padding(.horizontal, 4)
+        }
+        .frame(width: side, height: side)
+        .rotationEffect(.degrees(number % 2 == 0 ? -6 : 5))
+    }
+
+    @ViewBuilder
+    private func caption(stars: Int, isCurrent: Bool, boss: Bool, isLocked: Bool) -> some View {
+        if stars > 0 {
+            Text(verbatim: StarText.of(stars))
+                .font(.system(size: 10))
+                .foregroundStyle(Theme.gold)
+        } else if boss {
+            Text("보스")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(isLocked ? Theme.inkSoft.opacity(0.6) : Theme.accent)
+        } else if isCurrent {
+            Text("도전")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+        }
+    }
+
+    private func accessibilityText(stage: Stage, stars: Int, isLocked: Bool) -> String {
+        var parts = [String(localized: "\(String(number))단계")]
+        if stage.isBoss { parts.append(String(localized: "보스")) }
+        if isLocked { parts.append(String(localized: "잠김")) }
+        if stars > 0 { parts.append(String(localized: "별 \(stars)개")) }
+        return parts.joined(separator: ", ")
+    }
+}
+
+/// 관문: 카드 수가 바뀌는 곳. 가운데로 길이 지나가고 양쪽에 이름이 붙는다.
+private struct MapTierGate: View {
+    let tier: Int
+    let unlocked: Int
+
+    var body: some View {
+        let spec = StageCatalog.tiers[tier]
+        let range = StageCatalog.stages(inTier: tier)
+        let stars = range.reduce(0) { $0 + StageProgress.stars($1) }
+        let isOpen = range.lowerBound <= unlocked
+
+        // 관문을 지나는 길은 이 관의 첫 단계가 그린다 (아래 관의 보스까지 곧게)
+        ZStack {
+                // 양쪽 가로대 (가운데는 길이 지나가도록 비운다)
+                HStack(spacing: 0) {
+                    gateRail
+                    Spacer().frame(width: 64)
+                    gateRail
+                }
+                .padding(.horizontal, 0)
+
+                VStack {
+                    HStack(alignment: .top) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("제\(tier + 1)관")
+                                .font(.system(size: 13, weight: .heavy, design: .serif))
+                                .foregroundStyle(isOpen ? Theme.accent : Theme.inkSoft.opacity(0.6))
+                            Text("카드 \(spec.cards)장")
+                                .font(.system(size: 20, weight: .black, design: .serif))
+                                .foregroundStyle(isOpen ? Theme.ink : Theme.inkSoft.opacity(0.6))
+                        }
+                        Spacer()
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text(verbatim: "\(range.lowerBound)–\(range.upperBound)")
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(Theme.inkSoft)
+                            Text(verbatim: "★ \(stars)/\(range.count * 3)")
+                                .font(.caption.monospacedDigit())
+                                .foregroundStyle(Theme.inkSoft)
+                        }
+                    }
+                    Spacer()
+                    HStack {
+                        Text("\(spec.seconds)초 → \(range.lowerBound + 20)단계부터 \(spec.fastSeconds)초")
+                            .font(.caption2)
+                            .foregroundStyle(Theme.inkSoft)
+                        Spacer()
+                    }
+                }
+                .padding(.vertical, 14)
+        }
+        .frame(height: MapLayout.gateHeight)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// 한쪽 문설주: 가로 두 줄
+    private var gateRail: some View {
+        VStack(spacing: 4) {
+            Rectangle().fill(Theme.ink.opacity(0.7)).frame(height: 2)
+            Rectangle().fill(Theme.ink.opacity(0.35)).frame(height: 1)
+        }
+    }
+}
+
+/// 맨 위 정상
+private struct MapSummit: View {
+    var body: some View {
+        GeometryReader { geo in
+            let midX = geo.size.width / 2
+            ZStack(alignment: .top) {
+                Path { path in
+                    path.move(to: CGPoint(x: midX, y: 52))
+                    path.addLine(to: CGPoint(x: midX, y: geo.size.height + MapLayout.rowHeight / 2))
+                }
+                .stroke(Theme.ink.opacity(0.18), style: StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [2, 6]))
+
+                VStack(spacing: 6) {
+                    Image(systemName: "flag.fill")
+                        .font(.system(size: 20))
+                        .foregroundStyle(Theme.accent)
+                    Text("정상")
+                        .font(.system(size: 15, weight: .black, design: .serif))
+                        .foregroundStyle(Theme.ink)
+                }
+                .padding(.top, 8)
+                .padding(.horizontal, 10)
+                .background(Theme.paper)
+            }
+        }
+        .frame(height: MapLayout.summitHeight)
+    }
+}
+
+/// 맨 아래 출발점
+private struct MapStart: View {
+    var body: some View {
+        VStack(spacing: 4) {
+            Circle().fill(Theme.ink).frame(width: 8, height: 8)
+            Text("출발")
+                .font(.system(size: 13, weight: .bold, design: .serif))
+                .foregroundStyle(Theme.inkSoft)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: MapLayout.startHeight, alignment: .top)
+        .padding(.top, 2)
     }
 }
 
