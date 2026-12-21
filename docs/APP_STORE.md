@@ -119,6 +119,9 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ■ 오늘의 퍼즐
 매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 친구에게 보내고 연속 기록을 이어 가세요.
 
+■ 단계 도전
+60단계. 단계가 오를수록 외우는 시간은 20초에서 6초까지 줄고, 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 별 세 개를 모아 보세요.
+
 ■ 연습
 혼자서 그 판의 '최고의 조합'을 찾아보세요. 공개할 때 가장 높은 조합에 별이 붙어 무엇을 놓쳤는지 바로 알 수 있습니다. 연속 기록에 도전하세요.
 
@@ -129,7 +132,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 한 기기로 둘이서. 같이 외우고 번갈아 고릅니다. 기기를 넘길 때 앞사람이 놓은 말은 가려집니다.
 
 ■ 온라인 대전
-방을 만들면 6자리 코드가 나옵니다. 친구가 코드를 넣으면 각자의 기기에서 같은 카드를 동시에 외우고 겨룹니다. 회원 가입은 필요 없습니다.
+'빠른 대전'으로 지금 기다리는 사람과 바로 겨루거나, 방을 만들어 6자리 코드를 친구에게 보내세요. 각자의 기기에서 같은 카드를 동시에 외우고 겨룹니다. 회원 가입은 필요 없습니다.
 
 ■ 암기 위반
 기억력 대결이니까요. 카드가 공개된 동안 화면을 캡처하면 그 판은 몰수패, 화면 녹화 중에는 카드가 가려집니다.
@@ -154,35 +157,34 @@ AdMob에 등록한 실제 ID가 들어 있다.
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능 (1.1.1)
+### 이 버전의 새로운 기능 (1.2)
 
 ```
-• '광고 제거'를 구매할 수 있습니다. 한 번 구매하면 배너와 전면 광고가 사라집니다.
-• 첫 화면과 규칙, 오늘의 퍼즐 기록 화면을 더 깔끔하게 다듬었습니다.
+• 단계 도전: 60단계. 단계가 오를수록 외우는 시간은 줄고 목표는 높아집니다. 10단계마다 보스와 겨루세요.
+• 하트: 실패하면 하트 1개를 잃고, 20분마다 1개씩 찹니다.
+• 빠른 대전: 방 코드 없이, 지금 기다리는 사람과 바로 1:1로 겨룹니다.
 ```
 
 영어:
 
 ```
-• "Remove Ads" is now available. A one-time purchase removes banner and full-screen ads.
-• Cleaner home, rules and Daily Puzzle record screens.
+• Stages: 60 levels. Each one gives you less time and a higher goal, with a boss every 10 levels.
+• Hearts: failing a stage costs a heart; hearts refill one every 20 minutes.
+• Quick match: play whoever is waiting right now, one-on-one, no room code needed.
 ```
-
-1.1.1은 1.1에서 인앱 결제가 함께 심사되지 않아 다시 내는 버전이다. 제출할 때 버전 페이지의
-**앱 내 구입 및 구독**에서 '광고 제거'를 꼭 고른다.
 
 ### 앱 심사 정보 › 메모
 
 ```
 Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
 
-Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
+Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "단계 도전" (Stages) on the home screen is a 60-level single-player mode with hearts: failing or leaving a level costs a heart, hearts refill over time, and a rewarded ad can grant one. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
 
 To try it: tap "연습" (Practice) for a solo round, "컴퓨터 대전" (vs Computer) for a game against the AI, or "함께 하기" (Two Players) for pass-and-play. These three modes work offline.
 
-"온라인 대전" (Online) is a two-device match: one device taps "새 방 만들기" (New room) to get a 6-character room code, the other enters it and taps "입장" (Join). It needs two devices, so it cannot be tried alone; the only data exchanged is the room code and the picked cells, relayed by our server without being stored.
+"온라인 대전" (Online) is a two-device match: "상대 찾기" (Find an opponent) pairs two devices that are waiting at the same time, or one device taps "새 방 만들기" (New room) to get a 6-character room code and the other enters it and taps "입장" (Join). It needs two devices, so it cannot be tried alone (while searching, "컴퓨터와 하기" offers a game against the computer instead); the only data exchanged is the room code and the picked cells, relayed by our server without being stored.
 
 Because it is a memory game, taking a screenshot while the 16 cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is also localized in English (switch the device language to English).
 ```
@@ -227,6 +229,9 @@ The shared cards only appear after the board is hidden, so you never know which 
 ■ Daily Puzzle
 Everyone plays the same 16 cards each day. One try, no do-overs. Share your result with friends and keep your streak alive.
 
+■ Stages
+60 levels. The memorizing time shrinks from 20 to 6 seconds and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Go for three stars.
+
 ■ Practice
 Play solo and look for the best possible hand. At the reveal, stars mark the best hand on the board so you can see what you missed. Build a streak.
 
@@ -237,7 +242,7 @@ Easy, Normal and Hard. The computer forgets and mixes up cards like a person doe
 Pass and play on one device. Memorize together, then pick in turn — the first player's markers are hidden when you hand over the device.
 
 ■ Online
-Create a room to get a 6-character code. When your friend enters it, you both memorize the same cards at the same time and pick on your own devices. No account needed.
+Use Quick match to play whoever is waiting right now, or create a room and send the 6-character code to a friend. You both memorize the same cards at the same time and pick on your own devices. No account needed.
 
 ■ Memory violations
 It's a memory contest: a screenshot while the cards are face up forfeits the round, and cards are hidden during screen recording.
