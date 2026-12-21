@@ -81,6 +81,8 @@ final class PlaythroughTests: XCTestCase {
     func test1_HomeAndRules() {
         // 첫 탭은 단계 지도
         XCTAssertTrue(app.buttons["stage-1"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["stage-1"].isHittable, "지도가 지금 단계(1단계)에서 시작해야 합니다")
+        shot("00 첫 화면 단계 지도")
         openTab("게임")
         XCTAssertTrue(app.staticTexts["기억 포커"].waitForExistence(timeout: 5))
         shot("01 홈")
