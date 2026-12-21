@@ -11,6 +11,8 @@ enum GameMode: Hashable {
     case online
     /// 오늘의 퍼즐: 날짜마다 정해진 한 판 (퍼즐 번호)
     case daily(Int)
+    /// 단계 도전 (단계 번호)
+    case stage(Int)
 }
 
 /// 자리. 연습·컴퓨터 대전·온라인에서는 이 기기의 사람이 first, 상대가 second.
@@ -127,6 +129,10 @@ final class GameModel {
             deal = DailyPuzzle.deal(for: number)
             memorizeDuration = Double(GameSettings.defaultMemorizeSeconds)
         }
+        // 단계 도전은 단계마다 정해진 시간 (UI 테스트는 설정 시간을 그대로 쓴다)
+        if case .stage(let number) = mode, seed == 0 {
+            memorizeDuration = Double(StageCatalog.stage(number).memorizeSeconds)
+        }
 
         if let client {
             client.onMessage = { [weak self] message in self?.receive(message) }
@@ -170,7 +176,7 @@ final class GameModel {
     /// 힌트는 혼자 하는 모드(연습·컴퓨터 대전)에서만 쓴다. 사람끼리의 대전에서는 공정하지 않다.
     var allowsHints: Bool {
         switch mode {
-        case .practice, .vsBot: return true
+        case .practice, .vsBot, .stage: return true
         case .twoPlayer, .online, .daily: return false
         }
     }
@@ -232,6 +238,8 @@ final class GameModel {
     /// 시작 버튼. 온라인에서는 '준비'를 알리고, 둘 다 준비되면 방장이 판을 정해 함께 시작한다.
     func start() {
         guard phase == .ready else { return }
+        // 단계 도전은 하트가 있어야 시작한다
+        if stageNumber != nil, HeartStore.load().count == 0 { return }
         guard mode == .online else {
             startMemorize()
             return
@@ -249,9 +257,19 @@ final class GameModel {
         return nil
     }
 
+    /// 단계 도전 번호
+    var stageNumber: Int? {
+        if case .stage(let number) = mode { return number }
+        return nil
+    }
+
+    /// 단계 도전 결과 (공개 뒤에만)
+    private(set) var stageOutcome: StageOutcome?
+
     private func startMemorize() {
         guard phase == .ready else { return }
         if let number = dailyNumber { DailyStore.markStarted(number) }
+        if let number = stageNumber { StageProgress.beginAttempt(number) }
         phase = .memorize
         remaining = memorizeDuration
         Haptics.move()
@@ -306,6 +324,12 @@ final class GameModel {
 
         switch mode {
         case .practice, .daily:
+            reveal()
+        case .stage(let number):
+            // 보스 단계는 컴퓨터도 고른다
+            if case .beatBot(let level) = StageCatalog.stage(number).goal {
+                picks[.second] = Bot.choosePick(deal: deal, level: level, using: &rng)
+            }
             reveal()
         case .vsBot(let level):
             picks[.second] = Bot.choosePick(deal: deal, level: level, using: &rng)
@@ -384,7 +408,7 @@ final class GameModel {
 
         let outcome: Outcome?
         switch mode {
-        case .practice, .twoPlayer, .daily:
+        case .practice, .twoPlayer, .daily, .stage:
             // 연습·오늘의 퍼즐은 승패가 없고, 한 기기 2인 대전은 누가 찍었는지 알 수 없어 무효로 한다
             outcome = nil
         case .vsBot, .online:
@@ -513,6 +537,17 @@ final class GameModel {
         case .daily(let number):
             DailyStore.finish(number, result: result)
             result.forfeitedBy == nil && result.isPerfect ? Haptics.success() : Haptics.failure()
+        case .stage(let number):
+            let outcome: StageOutcome
+            if result.forfeitedBy == nil, let pick = result.picks[.first] {
+                outcome = StageOutcome.evaluate(stage: StageCatalog.stage(number), deal: deal, pick: pick,
+                                                botPick: result.picks[.second], usedHelp: result.usedHint)
+            } else {
+                outcome = StageOutcome(cleared: false, stars: 0)
+            }
+            stageOutcome = outcome
+            StageProgress.finishAttempt(number, outcome: outcome)
+            outcome.cleared ? Haptics.success() : Haptics.failure()
         }
     }
 
@@ -522,6 +557,7 @@ final class GameModel {
         switch mode {
         case .practice, .daily: return result.isPerfect
         case .vsBot: return result.outcome == .firstWins
+        case .stage: return stageOutcome?.stars == 3
         case .twoPlayer, .online: return false
         }
     }

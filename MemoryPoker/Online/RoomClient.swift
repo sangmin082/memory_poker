@@ -12,6 +12,8 @@ final class RoomClient {
         case connecting
         /// 방 생성 완료 — 상대 입장 대기 중
         case waitingForOpponent(code: String)
+        /// 빠른 대전 — 기다리는 사람을 찾는 중
+        case searching
         /// 상대와 연결됨. 방을 만든 쪽이 방장(판을 정하는 쪽).
         case matched(isHost: Bool)
         case opponentLeft
@@ -25,6 +27,8 @@ final class RoomClient {
         case roomFull
         /// 같은 서버를 쓰는 다른 게임의 방
         case wrongGame
+        /// 서버가 빠른 대전을 지원하지 않음
+        case matchUnavailable
         case other
     }
 
@@ -51,6 +55,8 @@ final class RoomClient {
         let type: String
         let code: String?
         let message: String?
+        /// 빠른 대전: 판을 정하는 쪽인가 (먼저 기다린 사람)
+        let host: Bool?
     }
 
     private struct MoveEnvelope: Decodable {
@@ -60,6 +66,7 @@ final class RoomClient {
     private struct Outgoing: Encodable {
         let type: String
         var code: String?
+        var app: String?
         var move: OnlineMessage?
     }
 
@@ -67,6 +74,11 @@ final class RoomClient {
 
     func createRoom() {
         connect(isHost: true, first: Outgoing(type: "create"))
+    }
+
+    /// 빠른 대전: 같은 앱으로 기다리는 사람과 서버가 바로 짝지어 준다
+    func findMatch() {
+        connect(isHost: false, first: Outgoing(type: "queue", app: OnlineConfig.appID))
     }
 
     func joinRoom(code: String) {
@@ -158,7 +170,7 @@ final class RoomClient {
         case .matched:
             state = .opponentLeft
             onOpponentLeft?()
-        case .waitingForOpponent:
+        case .waitingForOpponent, .searching:
             state = .failed(.disconnected)
         case .connecting:
             state = .failed(.cannotConnect)
@@ -193,8 +205,10 @@ final class RoomClient {
         switch envelope.type {
         case "room":
             if let code = envelope.code { state = .waitingForOpponent(code: code) }
+        case "queued":
+            if case .connecting = state { state = .searching }
         case "start":
-            state = .matched(isHost: isHost)
+            state = .matched(isHost: envelope.host ?? isHost)
         case "move":
             guard case .matched = state else { return }
             if let move = try? JSONDecoder().decode(MoveEnvelope.self, from: data).move {
@@ -226,6 +240,7 @@ final class RoomClient {
     private static func failure(forServerMessage message: String) -> Failure {
         if message.contains("존재하지 않는") { return .roomNotFound }
         if message.contains("가득") { return .roomFull }
+        if message.contains("알 수 없는 메시지") { return .matchUnavailable }
         return .other
     }
 

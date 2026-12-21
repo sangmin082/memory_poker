@@ -367,6 +367,85 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertEqual(result.label, "끝까지 하지 못함")
     }
 
+    /// 단계 도전: 실패하면 하트를 잃고, 성공하면 다음 단계가 열린다.
+    /// 시드 3번 판의 최고는 A 풀하우스 → 1단계 목표는 '스트레이트 이상'.
+    func test10_Stages() {
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                               "-uiTestSeed", "3", "-memorizeTime", "3", "-uiTestHearts", "5"]
+        app.launch()
+
+        tapButton("단계 도전")
+        let first = app.buttons["stage-1"]
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(first.isEnabled)
+        XCTAssertFalse(app.buttons["stage-2"].isEnabled, "2단계는 잠겨 있어야 합니다")
+        shot("35 단계 지도")
+
+        first.tap()
+        waitForStatus("카드 16장을 외울 준비")
+        XCTAssertTrue(app.staticTexts["1단계"].exists)
+        XCTAssertTrue(app.staticTexts["목표: 스트레이트 이상 · 3초"].exists)
+
+        // 실패: 2♥ 4♥는 A 원페어
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        tapCards([0, 1])
+        tapButton("선택 완료")
+        waitForStatus("단계 실패")
+        XCTAssertTrue(app.staticTexts["하트 1개를 잃었습니다 · 남은 하트 4개"].exists)
+        shot("36 단계 실패")
+
+        // 다시 해서 최고의 조합으로 성공
+        tapButton("다시 하기")
+        waitForStatus("카드 16장을 외울 준비")
+        tapButton("카드 공개")
+        tapButton("다 외웠어요")
+        waitForStatus("카드 2장을 고르세요")
+        tapCards([9, 10])
+        tapButton("선택 완료")
+        waitForStatus("단계 성공")
+        XCTAssertTrue(app.staticTexts["★★★ · 다음 단계가 열렸습니다"].exists)
+        shot("37 단계 성공")
+
+        tapButton("다음 단계")
+        XCTAssertTrue(app.staticTexts["2단계"].waitForExistence(timeout: 5))
+        waitForStatus("카드 16장을 외울 준비")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let second = app.buttons["stage-2"]
+        XCTAssertTrue(second.waitForExistence(timeout: 5))
+        XCTAssertTrue(second.isEnabled, "1단계를 깨면 2단계가 열려야 합니다")
+        XCTAssertEqual(element("hearts").label, "하트 4개")
+        shot("38 단계 지도 진행")
+    }
+
+    /// 하트: 카드를 공개한 뒤 나가면 하트를 잃고, 하트가 없으면 광고로 받아야 시작할 수 있다.
+    func test10b_Hearts() {
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
+                               "-uiTestSeed", "3", "-memorizeTime", "20", "-uiTestHearts", "1",
+                               "-uiTestFreeHeart", "YES"]
+        app.launch()
+
+        tapButton("단계 도전")
+        app.buttons["stage-1"].tap()
+        tapButton("카드 공개")
+        waitForStatus("카드를 외우세요")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        XCTAssertTrue(element("lost-heart").waitForExistence(timeout: 5), "나간 판의 하트를 빼지 않았습니다")
+        XCTAssertEqual(element("hearts").label, "하트 0개")
+        shot("39 하트 없음")
+
+        app.buttons["stage-1"].tap()
+        waitForStatus("카드 16장을 외울 준비")
+        XCTAssertFalse(button(containing: "카드 공개").exists, "하트가 없으면 시작할 수 없어야 합니다")
+        tapButton("광고 보고 하트 1개 받기")
+        XCTAssertTrue(button(containing: "카드 공개").waitForExistence(timeout: 5))
+    }
+
     func test5_English() {
         app.terminate()
         launch(language: "en", memorizeTime: 3)

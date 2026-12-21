@@ -33,6 +33,38 @@
         }
       }
     },
+    "%@ · 다음 단계가 열렸습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Next stage unlocked"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 다음 단계가 열렸습니다"
+          }
+        }
+      }
+    },
+    "%@ · 모든 단계를 깼습니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · All stages cleared"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 모든 단계를 깼습니다"
+          }
+        }
+      }
+    },
     "%@ · 최고는 %@" : {
       "localizations" : {
         "en" : {
@@ -61,6 +93,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ★ 최고의 조합"
+          }
+        }
+      }
+    },
+    "%@단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@단계"
+          }
+        }
+      }
+    },
+    "%@단계 · 보스" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage %@ · Boss"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@단계 · 보스"
           }
         }
       }
@@ -209,6 +273,22 @@
         }
       }
     },
+    "♥ %lld · %@단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "♥ %1$lld · stage %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "♥ %1$lld · %2$@단계"
+          }
+        }
+      }
+    },
     "같은 Apple 계정의 다른 기기에서는 '구매 복원'으로 다시 적용할 수 있습니다." : {
       "localizations" : {
         "en" : {
@@ -349,6 +429,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 보고 %lld초 다시 보기"
+          }
+        }
+      }
+    },
+    "광고 보고 +1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch ad +1"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 보고 +1"
+          }
+        }
+      }
+    },
+    "광고 보고 하트 1개 받기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch ad for 1 heart"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "광고 보고 하트 1개 받기"
           }
         }
       }
@@ -593,6 +705,22 @@
         }
       }
     },
+    "기다리는 사람과 바로 겨룹니다. 방 코드가 필요 없습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play whoever is waiting right now. No room code needed."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기다리는 사람과 바로 겨룹니다. 방 코드가 필요 없습니다."
+          }
+        }
+      }
+    },
     "기억 포커" : {
       "localizations" : {
         "en" : {
@@ -769,6 +897,38 @@
         }
       }
     },
+    "다시 하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 하기"
+          }
+        }
+      }
+    },
+    "다음 단계" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next stage"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 단계"
+          }
+        }
+      }
+    },
     "다음 퍼즐까지 %@" : {
       "localizations" : {
         "en" : {
@@ -785,6 +945,22 @@
         }
       }
     },
+    "다음 하트 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next heart in %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 하트 %@"
+          }
+        }
+      }
+    },
     "다이아몬드" : {
       "localizations" : {
         "en" : {
@@ -797,6 +973,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다이아몬드"
+          }
+        }
+      }
+    },
+    "단계 도전" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stages"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단계 도전"
+          }
+        }
+      }
+    },
+    "단계 도전은 60단계입니다. 단계가 오를수록 외우는 시간이 줄고 목표가 높아지며, 10단계마다 컴퓨터를 이겨야 합니다. 실패하거나 도중에 나가면 하트를 1개 잃고, 하트는 20분마다 1개씩 찹니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stages has 60 levels. Each one gives you less time and a higher goal, and every 10th is a boss you must beat. Failing or leaving midway costs a heart; hearts refill one every 20 minutes."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단계 도전은 60단계입니다. 단계가 오를수록 외우는 시간이 줄고 목표가 높아지며, 10단계마다 컴퓨터를 이겨야 합니다. 실패하거나 도중에 나가면 하트를 1개 잃고, 하트는 20분마다 1개씩 찹니다."
+          }
+        }
+      }
+    },
+    "단계 성공" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage cleared"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단계 성공"
+          }
+        }
+      }
+    },
+    "단계 실패" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage failed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단계 실패"
           }
         }
       }
@@ -829,6 +1069,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대전 중에 카드가 공개된 화면을 캡처하면 그 판은 몰수패입니다."
+          }
+        }
+      }
+    },
+    "도중에 나가서 하트 1개를 잃었습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You left a stage midway and lost a heart."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도중에 나가서 하트 1개를 잃었습니다."
           }
         }
       }
@@ -925,6 +1181,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "모두 같은 16장 · 20초 · 힌트 없음"
+          }
+        }
+      }
+    },
+    "목표: %@ 이상 · %lld초" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal: %1$@ or better · %2$llds"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표: %1$@ 이상 · %2$lld초"
+          }
+        }
+      }
+    },
+    "목표: %@ 컴퓨터 이기기 · %lld초" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal: beat the %1$@ computer · %2$llds"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표: %1$@ 컴퓨터 이기기 · %2$lld초"
+          }
+        }
+      }
+    },
+    "목표: 최고의 조합 그대로 · %lld초" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal: the exact best hand · %llds"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목표: 최고의 조합 그대로 · %lld초"
           }
         }
       }
@@ -1105,6 +1409,22 @@
         }
       }
     },
+    "보스" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boss"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보스"
+          }
+        }
+      }
+    },
     "보통" : {
       "localizations" : {
         "en" : {
@@ -1153,6 +1473,22 @@
         }
       }
     },
+    "빠른 대전" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick match"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 대전"
+          }
+        }
+      }
+    },
     "상대" : {
       "localizations" : {
         "en" : {
@@ -1165,6 +1501,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대"
+          }
+        }
+      }
+    },
+    "상대 찾기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find an opponent"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대 찾기"
           }
         }
       }
@@ -1229,6 +1581,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대를 기다리는 중…"
+          }
+        }
+      }
+    },
+    "상대를 찾는 중… %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding an opponent… %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대를 찾는 중… %@"
           }
         }
       }
@@ -1533,6 +1901,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간이 끝나면 다시 덮입니다"
+          }
+        }
+      }
+    },
+    "실패하거나 도중에 나가면 하트를 1개 잃습니다. 하트는 20분마다 1개씩 찹니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failing a stage or leaving midway costs a heart. Hearts refill one every 20 minutes."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실패하거나 도중에 나가면 하트를 1개 잃습니다. 하트는 20분마다 1개씩 찹니다."
           }
         }
       }
@@ -1985,6 +2369,38 @@
         }
       }
     },
+    "지금은 기다리는 사람이 적어요. 컴퓨터와 먼저 해 볼까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not many players are waiting right now. Play the computer meanwhile?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 기다리는 사람이 적어요. 컴퓨터와 먼저 해 볼까요?"
+          }
+        }
+      }
+    },
+    "지금은 빠른 대전을 쓸 수 없습니다. 방 코드로 대전해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick match isn't available right now. Please play with a room code."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 빠른 대전을 쓸 수 없습니다. 방 코드로 대전해 주세요."
+          }
+        }
+      }
+    },
     "지금은 상품 정보를 불러올 수 없습니다. 잠시 뒤 다시 시도해 주세요." : {
       "localizations" : {
         "en" : {
@@ -2013,6 +2429,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "참여"
+          }
+        }
+      }
+    },
+    "찾기 취소" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel search"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찾기 취소"
           }
         }
       }
@@ -2237,6 +2669,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "컴퓨터 대전"
+          }
+        }
+      }
+    },
+    "컴퓨터와 하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play the computer"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "컴퓨터와 하기"
           }
         }
       }
@@ -2621,6 +3069,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하트"
+          }
+        }
+      }
+    },
+    "하트 %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hearts %1$lld/%2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트 %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "하트 %lld/%lld · 최고 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hearts %1$lld/%2$lld · best %3$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트 %1$lld/%2$lld · 최고 %3$@"
+          }
+        }
+      }
+    },
+    "하트 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hearts"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트 %lld개"
+          }
+        }
+      }
+    },
+    "하트 1개를 잃었습니다 · 남은 하트 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You lost a heart · %lld left"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트 1개를 잃었습니다 · 남은 하트 %lld개"
           }
         }
       }

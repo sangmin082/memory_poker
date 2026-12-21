@@ -92,6 +92,22 @@ final class OnlineTests: XCTestCase {
             }
         }
 
+        /// 다음 메시지 하나 (종류 무관)
+        func next(timeout: TimeInterval = 20) async throws -> [String: Any] {
+            try await withThrowingTaskGroup(of: [String: Any].self) { group in
+                group.addTask { try await self.receive() }
+                group.addTask {
+                    try await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+                    throw NSError(domain: "OnlineTests", code: 2, userInfo: [
+                        NSLocalizedDescriptionKey: "\(timeout)초 동안 메시지가 오지 않았습니다",
+                    ])
+                }
+                let first = try await group.next() ?? [:]
+                group.cancelAll()
+                return first
+            }
+        }
+
         func close() {
             task.cancel(with: .goingAway, reason: nil)
         }
@@ -253,6 +269,40 @@ final class OnlineTests: XCTestCase {
         XCTAssertEqual(pick["b"] as? Int, 15)
         waitForStatus("패배…")
         shot("29 참가자 결과")
+    }
+
+    /// 빠른 대전: 상대(테스트)가 먼저 기다리고 있으면 앱이 '상대 찾기'로 바로 붙는다.
+    /// 서버가 빠른 대전을 지원하지 않으면 건너뛴다.
+    func test4_QuickMatch() async throws {
+        let peer = Peer()
+        defer { peer.close() }
+        try await peer.send(["type": "queue", "app": "memory_poker"])
+        let reply = try await peer.next(timeout: 90)
+        guard reply["type"] as? String == "queued" else {
+            throw XCTSkip("이 서버는 빠른 대전을 지원하지 않습니다: \(reply)")
+        }
+
+        tapButton("온라인 대전")
+        tapButton("상대 찾기")
+        let start = try await peer.wait(type: "start")
+        XCTAssertEqual(start["host"] as? Bool, true, "먼저 기다린 쪽이 판을 정합니다")
+
+        _ = try await peer.wait(type: "move", kind: "hello")
+        try await peer.sendMove(["kind": "hello", "app": "memory_poker"])
+        waitForStatus("카드 16장을 외울 준비")
+        shot("40 빠른 대전 연결")
+
+        tapButton("준비 완료")
+        _ = try await peer.wait(type: "move", kind: "ready")
+        try await peer.sendMove(["kind": "ready", "round": 0])
+        try await peer.sendMove(["kind": "deal", "round": 0, "seed": "3", "seconds": 3])
+        waitForStatus("카드 2장을 고르세요")
+        card(9).tap()
+        card(10).tap()
+        tapButton("선택 완료")
+        try await peer.sendMove(["kind": "pick", "round": 0, "a": 3, "b": 15])
+        waitForStatus("승리!")
+        shot("41 빠른 대전 결과")
     }
 
     func test3_UnknownCodeShowsError() async throws {

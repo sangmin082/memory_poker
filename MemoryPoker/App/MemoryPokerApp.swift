@@ -11,6 +11,8 @@ struct MemoryPokerApp: App {
                 .environment(purchases)
                 .environment(ads)
                 .task {
+                    // 단계 도전 도중에 앱이 꺼졌다면 그 판은 실패로 친다
+                    StageProgress.resolveAbandoned()
                     purchases.onEntitlementChange = { removed in
                         ads.adsRemoved = removed
                     }

@@ -79,6 +79,17 @@ extension BotLevel {
     }
 }
 
+extension BotLevel {
+    /// 문장 안에 넣을 이름
+    var name: String {
+        switch self {
+        case .easy: return String(localized: "쉬움")
+        case .normal: return String(localized: "보통")
+        case .hard: return String(localized: "어려움")
+        }
+    }
+}
+
 extension HandCategory {
     var label: LocalizedStringKey {
         switch self {

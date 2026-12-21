@@ -10,16 +10,24 @@ struct GameScreen: View {
     @State private var hintCount = HintStore.count
     /// UI 테스트용: 광고 없이 다시 보기를 쓸 수 있게 한다
     private let freePeek = UserDefaults.standard.bool(forKey: "uiTestFreePeek")
+    /// UI 테스트용: 광고 없이 하트를 받을 수 있게 한다
+    private let freeHeart = UserDefaults.standard.bool(forKey: "uiTestFreeHeart")
+    /// 단계 도전의 하트 (판이 끝날 때마다 다시 읽는다)
+    @State private var hearts = HeartStore.load()
+    /// 단계 도전: 결과 뒤 '다음 단계'·'다시 하기'
+    private let onStageAction: ((StageAction) -> Void)?
     /// 화면 녹화·미러링 중인가
     @Environment(\.isSceneCaptured) private var isSceneCaptured
 
-    init(mode: GameMode) {
+    init(mode: GameMode, onStageAction: ((StageAction) -> Void)? = nil) {
         _model = State(initialValue: GameModel(mode: mode))
+        self.onStageAction = onStageAction
     }
 
     /// 온라인: 로비에서 연결을 마친 모델을 넘겨받는다.
     init(model: GameModel) {
         _model = State(initialValue: model)
+        onStageAction = nil
     }
 
     var body: some View {
@@ -72,6 +80,7 @@ struct GameScreen: View {
         .toolbarBackground(Theme.paper, for: .navigationBar)
         .onDisappear { model.stop() }
         .onChange(of: model.phase) { _, phase in
+            hearts = HeartStore.load()
             guard phase == .reveal else { return }
             ads.roundDidEnd()
             // 기분 좋은 순간이 쌓이면 결과를 본 뒤 별점 창을 띄운다 (버전마다 한 번)
@@ -82,7 +91,10 @@ struct GameScreen: View {
                 }
             }
         }
-        .onAppear { hintCount = HintStore.count }
+        .onAppear {
+            hintCount = HintStore.count
+            hearts = HeartStore.load()
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
             // 규칙: 카드가 공개된 동안 화면을 캡처하면 암기 위반으로 그 판은 몰수패
             model.screenshotTaken()
@@ -126,6 +138,10 @@ struct GameScreen: View {
             Text("온라인 대전")
         case .daily(let number):
             Text("오늘의 퍼즐 #\(String(number))")
+        case .stage(let number):
+            StageCatalog.stage(number).isBoss
+                ? Text("\(String(number))단계 · 보스")
+                : Text("\(String(number))단계")
         }
     }
 
@@ -203,7 +219,9 @@ struct GameScreen: View {
 
     @ViewBuilder
     private var resultText: some View {
-        if let offender = model.result?.forfeitedBy {
+        if let outcome = model.stageOutcome {
+            outcome.cleared ? Text("단계 성공") : Text("단계 실패")
+        } else if let offender = model.result?.forfeitedBy {
             switch (model.mode, offender) {
             case (.practice, _), (.twoPlayer, _):
                 Text("암기 위반 — 이번 판은 무효")
@@ -238,6 +256,8 @@ struct GameScreen: View {
                 Text("둘 다 준비되면 같은 카드가 동시에 공개됩니다")
             } else if model.dailyNumber != nil {
                 Text("하루 한 번 · 카드를 공개하면 다시 할 수 없습니다")
+            } else if let number = model.stageNumber {
+                stageGoal(number)
             } else {
                 Text("\(Int(model.memorizeDuration))초 동안 공개된 뒤 다시 덮입니다")
             }
@@ -248,13 +268,23 @@ struct GameScreen: View {
                 Text("상대는 화면을 보지 마세요")
             } else if model.isPeeking {
                 Text("시간이 끝나면 다시 덮입니다")
+            } else if let number = model.stageNumber {
+                stageGoal(number)
             } else {
                 Text("공유 카드 3장과 합쳐 가장 높은 조합을 만드세요")
             }
         case .waitingForOpponent:
             Text("둘 다 고르면 카드를 공개합니다")
         case .reveal:
-            if let number = model.dailyNumber {
+            if let number = model.stageNumber, let outcome = model.stageOutcome {
+                if !outcome.cleared {
+                    Text("하트 1개를 잃었습니다 · 남은 하트 \(hearts.count)개")
+                } else if number >= StageCatalog.count {
+                    Text("\(StarText.of(outcome.stars)) · 모든 단계를 깼습니다")
+                } else {
+                    Text("\(StarText.of(outcome.stars)) · 다음 단계가 열렸습니다")
+                }
+            } else if let number = model.dailyNumber {
                 Text("연속 \(DailyStore.summary(today: number).streak)일 · 결과를 친구에게 보내 보세요")
             } else if let result = model.result, result.forfeitedBy != nil {
                 Text("카드가 공개된 동안에는 화면을 캡처할 수 없습니다")
@@ -331,7 +361,9 @@ struct GameScreen: View {
         case .ready:
             VStack(spacing: 12) {
                 recordLine
-                if model.mode == .online {
+                if model.stageNumber != nil, hearts.count == 0 {
+                    heartRefillButton
+                } else if model.mode == .online {
                     Button { model.start() } label: {
                         model.isLocalReady ? Text("상대를 기다리는 중…") : Text("준비 완료")
                     }
@@ -386,6 +418,10 @@ struct GameScreen: View {
                     if !result.bestWasFound {
                         bestRow(result)
                     }
+                    if let number = model.stageNumber, let outcome = model.stageOutcome {
+                        stageButtons(number: number, outcome: outcome)
+                            .padding(.top, 2)
+                    } else {
                     Group {
                         if let number = model.dailyNumber {
                             ShareLink(item: DailyShare.text(number: number)) {
@@ -402,9 +438,75 @@ struct GameScreen: View {
                     }
                     .buttonStyle(InkButtonStyle(filled: true))
                     .padding(.top, 2)
+                    }
                 }
             }
         }
+    }
+
+    // MARK: - 단계 도전
+
+    /// "목표: 트리플 이상 · 12초"
+    private func stageGoal(_ number: Int) -> Text {
+        let stage = StageCatalog.stage(number)
+        let seconds = Int(model.memorizeDuration)
+        switch stage.goal {
+        case .beatBot(let level):
+            return Text("목표: \(level.name) 컴퓨터 이기기 · \(seconds)초")
+        case .exactBest:
+            return Text("목표: 최고의 조합 그대로 · \(seconds)초")
+        case .nearBest:
+            let target = stage.targetCategory(for: model.deal)?.name ?? ""
+            return Text("목표: \(target) 이상 · \(seconds)초")
+        }
+    }
+
+    @ViewBuilder
+    private func stageButtons(number: Int, outcome: StageOutcome) -> some View {
+        if !outcome.cleared, hearts.count == 0 {
+            heartRefillButton
+        } else {
+            HStack(spacing: 12) {
+                let hasNext = outcome.cleared && number < StageCatalog.count
+                Button("다시 하기") { advance(.retry) }
+                    .buttonStyle(InkButtonStyle(filled: !hasNext))
+                if hasNext {
+                    Button("다음 단계") { advance(.next) }
+                        .buttonStyle(InkButtonStyle(filled: true))
+                }
+            }
+        }
+    }
+
+    private func advance(_ action: StageAction) {
+        ads.maybeShowInterstitial()
+        onStageAction?(action)
+    }
+
+    /// 하트가 없을 때: 보상형 광고를 보고 하트 1개
+    private var heartRefillButton: some View {
+        let ready = freeHeart || ads.rewardedReady
+        return Button {
+            if freeHeart {
+                HeartStore.add()
+                hearts = HeartStore.load()
+            } else {
+                ads.showRewarded { earned in
+                    if earned { HeartStore.add() }
+                    hearts = HeartStore.load()
+                }
+            }
+        } label: {
+            Label {
+                ready ? Text("광고 보고 하트 1개 받기") : Text("광고 준비 중…")
+            } icon: {
+                Image(systemName: "heart.fill")
+            }
+        }
+        .buttonStyle(InkButtonStyle(filled: true))
+        .disabled(!ready)
+        .opacity(ready ? 1 : 0.35)
+        .accessibilityIdentifier("heart-ad")
     }
 
     /// 다시 보기 버튼: 보상형 광고를 보면 카드 16장을 10초 동안 다시 공개한다. 판마다 한 번.
@@ -497,6 +599,11 @@ struct GameScreen: View {
                 }
             case .daily:
                 Text("모두 같은 16장 · 20초 · 힌트 없음")
+            case .stage(let number):
+                let stars = StageProgress.stars(number)
+                stars > 0
+                    ? Text("하트 \(hearts.count)/\(Hearts.maximum) · 최고 \(StarText.of(stars))")
+                    : Text("하트 \(hearts.count)/\(Hearts.maximum)")
             case .online:
                 let mine = model.sessionWins[.first] ?? 0
                 let theirs = model.sessionWins[.second] ?? 0
@@ -514,7 +621,7 @@ struct GameScreen: View {
         switch model.mode {
         case .practice, .daily:
             return "나"
-        case .vsBot:
+        case .vsBot, .stage:
             return seat == .first ? "나" : "컴퓨터"
         case .twoPlayer:
             return seat == .first ? "플레이어 1" : "플레이어 2"

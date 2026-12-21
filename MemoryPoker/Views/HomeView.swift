@@ -10,6 +10,8 @@ struct HomeView: View {
     @State private var dailyNumber = DailyStore.todayNumber
     @State private var dailyDone = false
     @State private var dailyStreak = 0
+    @State private var heartCount = Hearts.maximum
+    @State private var stageUnlocked = 1
 
     private let timeOptions = [10, 20, 30]
 
@@ -116,6 +118,9 @@ struct HomeView: View {
             menuRow(title: "오늘의 퍼즐", detail: dailyDetail, detailColor: dailyDone ? Theme.inkSoft : Theme.accent) {
                 DailyEntryView(number: dailyNumber)
             }
+            menuRow(title: "단계 도전", detail: "♥ \(heartCount) · \(String(stageUnlocked))단계") {
+                StageMapView()
+            }
             menuRow(title: "연습") {
                 GameScreen(mode: .practice)
             }
@@ -153,6 +158,8 @@ struct HomeView: View {
         dailyNumber = DailyStore.todayNumber
         dailyDone = DailyStore.hasStarted(dailyNumber)
         dailyStreak = DailyStore.summary(today: dailyNumber).streak
+        heartCount = HeartStore.load().count
+        stageUnlocked = StageProgress.unlocked
     }
 
     /// 밑줄로 선택을 표시하는 텍스트 토글

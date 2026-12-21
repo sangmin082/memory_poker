@@ -6,6 +6,8 @@ struct OnlineLobbyView: View {
     @State private var joinCode = ""
     @State private var game: GameModel?
     @State private var showGame = false
+    @State private var showBotGame = false
+    @State private var searchStarted = Date()
     @FocusState private var isCodeFocused: Bool
 
     var body: some View {
@@ -25,6 +27,7 @@ struct OnlineLobbyView: View {
                         .padding(.top, 6)
                         .padding(.bottom, 24)
 
+                    quickSection
                     createSection
                     joinSection
                     Rectangle().fill(Theme.hairline).frame(height: 1)
@@ -39,6 +42,9 @@ struct OnlineLobbyView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Theme.paper, for: .navigationBar)
+        .navigationDestination(isPresented: $showBotGame) {
+            GameScreen(mode: .vsBot(.normal))
+        }
         .navigationDestination(isPresented: $showGame) {
             if let game {
                 GameScreen(model: game)
@@ -62,6 +68,60 @@ struct OnlineLobbyView: View {
         .onDisappear {
             if !showGame { client.close() }
         }
+    }
+
+    // MARK: - 빠른 대전
+
+    private var quickSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Rectangle().fill(Theme.hairline).frame(height: 1)
+
+            Text("빠른 대전")
+                .font(.system(size: 22, weight: .semibold, design: .serif))
+                .foregroundStyle(Theme.ink)
+                .padding(.top, 6)
+
+            if client.state == .searching {
+                TimelineView(.periodic(from: searchStarted, by: 1)) { context in
+                    let waited = max(0, Int(context.date.timeIntervalSince(searchStarted)))
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 8) {
+                            ProgressView().tint(Theme.ink)
+                            Text("상대를 찾는 중… \(String(format: "%d:%02d", waited / 60, waited % 60))")
+                                .font(.footnote.monospacedDigit())
+                                .foregroundStyle(Theme.ink)
+                                .accessibilityIdentifier("searching")
+                        }
+                        if waited >= 20 {
+                            Text("지금은 기다리는 사람이 적어요. 컴퓨터와 먼저 해 볼까요?")
+                                .font(.caption)
+                                .foregroundStyle(Theme.inkSoft)
+                            Button("컴퓨터와 하기") {
+                                client.close()
+                                showBotGame = true
+                            }
+                            .buttonStyle(InkButtonStyle())
+                        }
+                    }
+                }
+                Button("찾기 취소") { client.close() }
+                    .buttonStyle(InkButtonStyle())
+            } else {
+                Text("기다리는 사람과 바로 겨룹니다. 방 코드가 필요 없습니다.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.inkSoft)
+
+                Button("상대 찾기") {
+                    isCodeFocused = false
+                    searchStarted = Date()
+                    client.findMatch()
+                }
+                .buttonStyle(InkButtonStyle(filled: true))
+                .disabled(isBusy)
+                .opacity(isBusy ? 0.35 : 1)
+            }
+        }
+        .padding(.bottom, 22)
     }
 
     // MARK: - 방 만들기
@@ -206,7 +266,7 @@ struct OnlineLobbyView: View {
             .font(.footnote)
             .foregroundStyle(Theme.accent)
             .accessibilityIdentifier("lobby-error")
-        case .idle, .waitingForOpponent, .matched, .opponentLeft:
+        case .idle, .waitingForOpponent, .searching, .matched, .opponentLeft:
             Text("대전 중에 카드가 공개된 화면을 캡처하면 그 판은 몰수패입니다.")
                 .font(.caption)
                 .foregroundStyle(Theme.inkSoft)
@@ -220,6 +280,7 @@ struct OnlineLobbyView: View {
         case .roomNotFound: return "없는 방 코드입니다. 코드를 다시 확인해 주세요."
         case .roomFull: return "이미 두 사람이 들어간 방입니다."
         case .wrongGame: return "다른 게임의 방 코드입니다."
+        case .matchUnavailable: return "지금은 빠른 대전을 쓸 수 없습니다. 방 코드로 대전해 주세요."
         case .other: return "문제가 생겼습니다. 다시 시도해 주세요."
         }
     }
@@ -227,7 +288,7 @@ struct OnlineLobbyView: View {
     private var isBusy: Bool {
         switch client.state {
         case .idle, .failed, .opponentLeft: return false
-        case .connecting, .waitingForOpponent, .matched: return true
+        case .connecting, .waitingForOpponent, .searching, .matched: return true
         }
     }
 }
