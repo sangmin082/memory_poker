@@ -140,7 +140,7 @@ struct StageMapView: View {
                     ForEach((0..<StageCatalog.tiers.count).reversed(), id: \.self) { tier in
                         ForEach(StageCatalog.stages(inTier: tier).reversed(), id: \.self) { number in
                             MapStageRow(number: number, unlocked: unlocked)
-                                .id(number)
+                                .id(MapLayout.anchor(number))
                         }
                         MapTierGate(tier: tier, unlocked: unlocked)
                     }
@@ -156,8 +156,9 @@ struct StageMapView: View {
                 if StageProgress.resolveAbandoned() { lostHeartForLeaving = true }
                 refresh()
                 // 지금 도전할 단계로 바로 간다
+                // (관 번호 0~5와 겹치지 않도록 단계에는 따로 이름을 붙여 둔다)
                 DispatchQueue.main.async {
-                    proxy.scrollTo(unlocked, anchor: .center)
+                    proxy.scrollTo(MapLayout.anchor(unlocked), anchor: .center)
                 }
             }
         }
@@ -256,10 +257,74 @@ private enum MapLayout {
         return 0.5 + 0.32 * CGFloat(sin(Double(position) * 0.78))
     }
 
+    /// 지도에서 단계로 스크롤할 때 쓰는 이름
+    static func anchor(_ number: Int) -> String { "stage-anchor-\(number)" }
+
     /// 이 단계에서 바로 아래 단계까지의 세로 거리 (관문을 지나면 그만큼 더)
     static func dropToPrevious(_ number: Int) -> CGFloat {
         let position = (number - 1) % StageCatalog.stagesPerTier + 1
         return rowHeight + (position == 1 ? gateHeight : 0)
+    }
+}
+
+/// 길가 풍경: 먹선으로 옅게 그린 산, 소나무, 바위
+private struct MapScenery: Shape {
+    enum Kind {
+        case mountains, pines, rocks
+
+        /// 세 단계에 하나꼴로, 단계 번호에 따라 정해진 풍경 (보스·관 첫 단계는 비운다)
+        init?(number: Int) {
+            let position = (number - 1) % StageCatalog.stagesPerTier + 1
+            guard position % 10 != 0, position != 1, number % 3 == 0 else { return nil }
+            switch (number / 3) % 3 {
+            case 0: self = .mountains
+            case 1: self = .pines
+            default: self = .rocks
+            }
+        }
+    }
+
+    let kind: Kind
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let w = rect.width, h = rect.height
+        switch kind {
+        case .mountains:
+            // 겹친 두 봉우리와 눈선
+            path.move(to: CGPoint(x: 0, y: h))
+            path.addLine(to: CGPoint(x: w * 0.32, y: h * 0.18))
+            path.addLine(to: CGPoint(x: w * 0.52, y: h * 0.55))
+            path.addLine(to: CGPoint(x: w * 0.7, y: h * 0.3))
+            path.addLine(to: CGPoint(x: w, y: h))
+            path.move(to: CGPoint(x: w * 0.22, y: h * 0.42))
+            path.addLine(to: CGPoint(x: w * 0.32, y: h * 0.32))
+            path.addLine(to: CGPoint(x: w * 0.42, y: h * 0.42))
+        case .pines:
+            // 소나무 두 그루
+            for (cx, top, base) in [(w * 0.3, h * 0.05, h * 0.85), (w * 0.68, h * 0.3, h)] {
+                let half = w * 0.16
+                path.move(to: CGPoint(x: cx, y: top))
+                path.addLine(to: CGPoint(x: cx - half, y: top + (base - top) * 0.55))
+                path.addLine(to: CGPoint(x: cx + half, y: top + (base - top) * 0.55))
+                path.closeSubpath()
+                path.move(to: CGPoint(x: cx, y: top + (base - top) * 0.3))
+                path.addLine(to: CGPoint(x: cx - half * 1.25, y: base - (base - top) * 0.12))
+                path.addLine(to: CGPoint(x: cx + half * 1.25, y: base - (base - top) * 0.12))
+                path.closeSubpath()
+                path.move(to: CGPoint(x: cx, y: base - (base - top) * 0.12))
+                path.addLine(to: CGPoint(x: cx, y: base))
+            }
+        case .rocks:
+            // 바위 두 개와 풀 몇 가닥
+            path.addEllipse(in: CGRect(x: w * 0.1, y: h * 0.5, width: w * 0.42, height: h * 0.42))
+            path.addEllipse(in: CGRect(x: w * 0.48, y: h * 0.66, width: w * 0.28, height: h * 0.28))
+            for gx in [w * 0.82, w * 0.88, w * 0.94] {
+                path.move(to: CGPoint(x: gx, y: h))
+                path.addLine(to: CGPoint(x: gx - w * 0.03, y: h * 0.72))
+            }
+        }
+        return path
     }
 }
 
@@ -287,6 +352,15 @@ private struct MapStageRow: View {
             let width = geo.size.width
             let center = CGPoint(x: MapLayout.x(number) * width, y: MapLayout.rowHeight / 2)
             ZStack(alignment: .topLeading) {
+                // 길 반대편의 풍경 (세 단계에 하나꼴, 길에서 먼 쪽)
+                if let kind = MapScenery.Kind(number: number) {
+                    let sceneryX = MapLayout.x(number) > 0.5 ? 0.13 : 0.87
+                    MapScenery(kind: kind)
+                        .stroke(Theme.ink.opacity(0.2), style: StrokeStyle(lineWidth: 1.1, lineCap: .round, lineJoin: .round))
+                        .frame(width: 46, height: 34)
+                        .position(x: sceneryX * width, y: MapLayout.rowHeight / 2 + 4)
+                        .accessibilityHidden(true)
+                }
                 if number == 1 {
                     // 1단계 아래로 제1관을 지나 출발점까지
                     TrailSegment(from: center,
@@ -336,10 +410,10 @@ private struct StageNodeLink: View {
                     label(color: Theme.paper, boss: stage.isBoss)
                 } else if isLocked {
                     shape(boss: stage.isBoss)
-                        .stroke(Theme.ink.opacity(0.25), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
+                        .stroke(Theme.ink.opacity(0.32), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3]))
                         .background(shape(boss: stage.isBoss).fill(Theme.paper))
                         .frame(width: size, height: size)
-                    label(color: Theme.inkSoft.opacity(0.55), boss: stage.isBoss)
+                    label(color: Theme.inkSoft.opacity(0.75), boss: stage.isBoss)
                 } else {
                     shape(boss: stage.isBoss)
                         .fill(Theme.cardFace)
