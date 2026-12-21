@@ -524,7 +524,9 @@ final class PlaythroughTests: XCTestCase {
         tapButton("Reveal cards")
         waitForStatus("Memorize the cards")
         XCTAssertEqual(card(9).label, "Spades Q")
-        tapButton("I've got it")
+        // 공개 시간 3초가 먼저 끝났을 수 있다
+        let gotIt = button(containing: "I've got it")
+        if gotIt.exists { gotIt.tap() }
         waitForStatus("Pick 2 cards")
         tapCards([9, 10])
         tapButton("Confirm")

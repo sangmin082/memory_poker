@@ -134,7 +134,9 @@ struct StageMapView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            ScrollView {
+            // 스크롤을 위아래로 뒤집어 둔다: 처음 자리가 곧 맨 아래 '출발'이 된다
+            // (첫 탭으로 앱이 뜰 때도 레이아웃을 기다리지 않고 아래에서 시작한다)
+            ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     MapSummit()
                     ForEach((0..<StageCatalog.tiers.count).reversed(), id: \.self) { tier in
@@ -147,8 +149,9 @@ struct StageMapView: View {
                     MapStart()
                 }
                 .padding(.horizontal, 20)
+                .scaleEffect(x: 1, y: -1)
             }
-            .defaultScrollAnchor(.bottom)
+            .scaleEffect(x: 1, y: -1)
             .noScrollEdgeEffect()
             .background(Theme.paper.ignoresSafeArea())
             .safeAreaInset(edge: .top, spacing: 0) { header }
@@ -157,8 +160,12 @@ struct StageMapView: View {
                 refresh()
                 // 지금 도전할 단계로 바로 간다
                 // (관 번호 0~5와 겹치지 않도록 단계에는 따로 이름을 붙여 둔다)
-                DispatchQueue.main.async {
-                    proxy.scrollTo(MapLayout.anchor(unlocked), anchor: .center)
+                // 화면 배치가 끝나기 전일 수 있어 몇 번 나눠 맞춘다
+                let target = MapLayout.anchor(unlocked)
+                for delay in [0.0, 0.15, 0.4] {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                        proxy.scrollTo(target, anchor: .center)
+                    }
                 }
             }
         }
