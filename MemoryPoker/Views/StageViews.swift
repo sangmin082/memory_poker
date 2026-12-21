@@ -215,6 +215,8 @@ struct StageMapView: View {
                         }
                     } label: {
                         Label("광고 보고 +1", systemImage: "heart.fill")
+                            .lineLimit(1)
+                            .fixedSize()
                     }
                     .buttonStyle(HintButtonStyle())
                     .disabled(!ready)
