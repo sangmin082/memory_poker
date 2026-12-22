@@ -479,6 +479,52 @@ def submit_iap(app_id):
     return "제출함"
 
 
+def submit_version(app_id, version_string):
+    """버전을 심사에 제출한다. 붙은 빌드가 가장 최신의 처리 완료 빌드일 때만."""
+    version = next((v for v in versions_of(app_id) if v["attributes"]["versionString"] == version_string), None)
+    if not version:
+        raise ApiError(f"{version_string} 버전이 없습니다")
+    state = version_state(version)
+    if state != "PREPARE_FOR_SUBMISSION":
+        return f"제출할 상태가 아님 ({state})"
+    current = related(get_or_none(f"/v1/appStoreVersions/{version['id']}/build"))
+    if not current:
+        raise ApiError("연결된 빌드가 없습니다")
+    builds = [b for b in builds_for(app_id, version_string)
+              if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")]
+    newest = max(builds, key=lambda b: int(b["attributes"]["version"]) if b["attributes"]["version"].isdigit() else 0)
+    if current["id"] != newest["id"]:
+        raise ApiError(f"연결된 빌드가 최신({newest['attributes']['version']})이 아닙니다. apply를 먼저 돌리세요")
+
+    # 열려 있는 제출 묶음이 있으면 다시 쓰고, 없으면 만든다
+    open_subs = call("GET", "/v1/reviewSubmissions", {
+        "filter[app]": app_id, "filter[platform]": "IOS", "filter[state]": "READY_FOR_REVIEW",
+    }).get("data", [])
+    if open_subs:
+        sub_id = open_subs[0]["id"]
+    else:
+        sub_id = call("POST", "/v1/reviewSubmissions", body={"data": {
+            "type": "reviewSubmissions",
+            "attributes": {"platform": "IOS"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+        }})["data"]["id"]
+    items = call("GET", f"/v1/reviewSubmissions/{sub_id}/items", {"include": "appStoreVersion"}).get("data", [])
+    has_version = any(((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data", {}) and
+                      i["relationships"]["appStoreVersion"]["data"]["id"] == version["id"] for i in items)
+    if not has_version:
+        call("POST", "/v1/reviewSubmissionItems", body={"data": {
+            "type": "reviewSubmissionItems",
+            "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub_id}},
+                "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}},
+            },
+        }})
+    res = call("PATCH", f"/v1/reviewSubmissions/{sub_id}", body={"data": {
+        "type": "reviewSubmissions", "id": sub_id, "attributes": {"submitted": True},
+    }})
+    return f"{version_string} (빌드 {newest['attributes']['version']}) 제출함 → {res['data']['attributes'].get('state')}"
+
+
 # MARK: - 앱 버전
 
 def ensure_version(app_id, version_string):
@@ -762,7 +808,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--mode", choices=["inspect", "apply", "submit-iap"], default="inspect")
+    parser.add_argument("--mode", choices=["inspect", "apply", "submit-iap", "submit"], default="inspect")
     parser.add_argument("--iap-price-krw", type=int, default=3300)
     args = parser.parse_args()
 
@@ -773,6 +819,13 @@ def main():
         iap = find_iap(app["id"])
         if iap:
             step("인앱 결제 상태", iap_state, iap["id"])
+        if not ok:
+            sys.exit(1)
+        return
+    if args.mode == "submit":
+        ok = step("앱 버전 심사 제출", submit_version, app["id"], args.version) is not None
+        print("\n== 제출 후 상태")
+        inspect(app, args.version)
         if not ok:
             sys.exit(1)
         return

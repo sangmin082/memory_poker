@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "inspect(조회만), apply(만들고 고치기), submit-iap(인앱 결제만 심사 제출)"
+        description: "inspect(조회만), apply(만들고 고치기), submit-iap(인앱 결제만 심사 제출), submit(앱 버전 심사 제출)"
         required: true
         default: inspect
         type: choice
-        options: [inspect, apply, submit-iap]
+        options: [inspect, apply, submit-iap, submit]
       version:
         description: "앱 버전"
         required: true
