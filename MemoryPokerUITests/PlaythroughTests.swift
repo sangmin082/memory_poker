@@ -421,9 +421,7 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertFalse(card(3).exists, "1단계는 카드가 3장이어야 합니다")
         tapButton("카드 공개")
         shot("35b 1단계 카드 3장")
-        // 3초가 스크린샷 찍는 사이에 끝날 수 있다
-        let done = button(containing: "다 외웠어요")
-        if done.exists { done.tap() }
+        // 3초가 끝나면 저절로 고르기로 넘어간다 (스크린샷 중에 끝나는 버튼을 누르면 카드가 눌릴 수 있다)
         waitForStatus("카드 2장을 고르세요")
         tapCards([1, 2])
         tapButton("선택 완료")
@@ -449,7 +447,7 @@ final class PlaythroughTests: XCTestCase {
             app.terminate()
             app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR",
                                    "-uiTestSeed", "3", "-uiTestHearts", "5",
-                                   "-uiTestStageUnlocked", "\(number)"]
+                                   "-uiTestStageUnlocked", "\(number)", "-stage.unlocked", "\(number)"]
             app.launch()
             openTab("단계")
             XCTAssertTrue(app.buttons["stage-\(number)"].waitForExistence(timeout: 5))

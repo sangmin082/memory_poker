@@ -346,12 +346,12 @@ private enum MapPainter {
 
         for span in spans {
             let width = span.1 - span.0
-            let count = width > 0.3 ? 2 + Int(rng.next() * 2) : 1 + Int(rng.next() * 1.6)
+            let count = width > 0.34 ? 3 : width > 0.2 ? 2 : 1
             for i in 0..<count {
                 let slot = width / CGFloat(count)
                 let x = (span.0 + slot * (CGFloat(i) + rng.range(0.3, 0.7))) * size.width
-                let y = size.height * rng.range(0.62, 0.95)
-                let scale = rng.range(0.75, 1.1)
+                let y = size.height * rng.range(0.78, 0.98)
+                let scale = rng.range(1.05, 1.4) * (count == 3 ? 0.88 : 1)
                 paintItem(biome: biome, at: CGPoint(x: x, y: y), scale: scale, rng: &rng, context: &context)
             }
         }
