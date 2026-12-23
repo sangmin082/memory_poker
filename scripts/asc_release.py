@@ -768,6 +768,46 @@ def ensure_english_version(version_id, texts):
     return ", ".join(done)
 
 
+def replace_screenshots(app_id, version_string, shots_dir):
+    """한국어·영어 스크린샷을 shots_dir/ko, shots_dir/en 의 png(이름순)로 모두 바꾼다."""
+    version = next((v for v in versions_of(app_id) if v["attributes"]["versionString"] == version_string), None)
+    if not version:
+        raise ApiError(f"{version_string} 버전이 없습니다")
+    state = version_state(version)
+    if state not in EDITABLE_VERSION_STATES:
+        raise ApiError(f"지금은 스크린샷을 바꿀 수 없는 상태입니다 ({state})")
+    done = []
+    for loc in get_all(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
+        locale = loc["attributes"]["locale"]
+        lang = "ko" if locale.startswith("ko") else "en" if locale.startswith("en") else None
+        folder = os.path.join(shots_dir, lang) if lang else None
+        if not folder or not os.path.isdir(folder):
+            done.append(f"{locale} 건너뜀")
+            continue
+        files = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
+        if not files:
+            done.append(f"{locale} 파일 없음")
+            continue
+        sets = get_all(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")
+        display_type = sets[0]["attributes"]["screenshotDisplayType"] if sets else "APP_IPHONE_67"
+        target = next((x for x in sets if x["attributes"]["screenshotDisplayType"] == display_type), None)
+        if not target:
+            target = call("POST", "/v1/appScreenshotSets", body={"data": {
+                "type": "appScreenshotSets",
+                "attributes": {"screenshotDisplayType": display_type},
+                "relationships": {"appStoreVersionLocalization": {
+                    "data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}},
+            }})["data"]
+        old = get_all(f"/v1/appScreenshotSets/{target['id']}/appScreenshots")
+        for shot in old:
+            call("DELETE", f"/v1/appScreenshots/{shot['id']}")
+        for name in files:
+            upload_asset("/v1/appScreenshots", "appScreenshots", "appScreenshotSet", "appScreenshotSets",
+                         target["id"], os.path.join(folder, name))
+        done.append(f"{locale}: {len(old)}장 → {len(files)}장 ({display_type})")
+    return ", ".join(done)
+
+
 # MARK: - 실행
 
 def apply(app, version_string, krw):
@@ -808,8 +848,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle-id", required=True)
     parser.add_argument("--version", required=True)
-    parser.add_argument("--mode", choices=["inspect", "apply", "submit-iap", "submit"], default="inspect")
+    parser.add_argument("--mode", choices=["inspect", "apply", "submit-iap", "submit", "screenshots"], default="inspect")
     parser.add_argument("--iap-price-krw", type=int, default=3300)
+    parser.add_argument("--shots-dir", default="screenshots")
     args = parser.parse_args()
 
     app = find_app(args.bundle_id)
@@ -819,6 +860,11 @@ def main():
         iap = find_iap(app["id"])
         if iap:
             step("인앱 결제 상태", iap_state, iap["id"])
+        if not ok:
+            sys.exit(1)
+        return
+    if args.mode == "screenshots":
+        ok = step("스크린샷 바꾸기", replace_screenshots, app["id"], args.version, args.shots_dir) is not None
         if not ok:
             sys.exit(1)
         return

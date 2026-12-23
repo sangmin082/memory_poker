@@ -49,6 +49,23 @@ final class StoreScreenshots: XCTestCase {
         }
     }
 
+    /// 단계 지도: 들판 관 25단계까지 깬 모습 (도장과 별)
+    func test0_StageMap() {
+        app.terminate()
+        let language = isEnglish ? ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] : ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        var stars: [String] = []
+        for number in 1...25 {
+            stars += ["-stage.stars.\(number)", number % 4 == 0 ? "2" : "3"]
+        }
+        app.launchArguments = language + ["-uiTestSeed", "3", "-uiTestHearts", "5",
+                                          "-uiTestStageUnlocked", "26", "-stage.unlocked", "26"] + stars
+        app.launch()
+        openTab("단계", "Stages")
+        XCTAssertTrue(app.buttons["stage-26"].waitForExistence(timeout: 5))
+        sleep(1)
+        shot("0 단계 지도")
+    }
+
     func test1_Home() {
         openTab("게임", "Play")
         XCTAssertTrue(app.staticTexts[t("기억 포커", "Memory Poker")].waitForExistence(timeout: 5))
