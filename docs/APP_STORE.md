@@ -157,20 +157,18 @@ AdMob에 등록한 실제 ID가 들어 있다.
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능 (1.2)
+### 이 버전의 새로운 기능 (1.2.1)
 
 ```
-• 단계 도전: 240단계. 카드 3장부터 16장까지 여섯 개의 관을 아래에서 위로 오르며 도장을 깨세요. 10단계마다 보스가 기다립니다.
-• 하트: 실패하면 하트 1개를 잃고, 20분마다 1개씩 찹니다.
-• 빠른 대전: 방 코드 없이, 지금 기다리는 사람과 바로 1:1로 겨룹니다.
+• 작은 부분을 다듬고 안정성을 높였습니다.
+• 1.2에서 바뀐 것: 아래 탭(단계 · 게임 · 대전 · 더보기)으로 정리한 홈, 관마다 들판·숲·단풍·눈 덮인 고개가 그려진 단계 지도, 240단계 도전과 하트, 빠른 1:1 대전.
 ```
 
 영어:
 
 ```
-• Stages: 240 levels. Climb six gates from 3 cards up to 16, stamping each level you clear, with a boss every 10 levels.
-• Hearts: failing a stage costs a heart; hearts refill one every 20 minutes.
-• Quick match: play whoever is waiting right now, one-on-one, no room code needed.
+• Small polish and stability improvements.
+• New in 1.2: a cleaner home with tabs (Stages · Play · Versus · More), a stage map that climbs from meadows through forests and autumn leaves to snowy peaks, 240 stages with hearts, and quick one-on-one matches.
 ```
 
 ### 앱 심사 정보 › 메모
@@ -178,15 +176,19 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ```
 Memory Poker is a memory game that uses poker hand rankings. There is no betting, no chips and no currency (real or virtual). No account or sign-in is required.
 
-Version 1.1 adds ads (AdMob) and one non-consumable in-app purchase, "광고 제거" (Remove Ads, com.memorypoker.game.removeads). Tap "광고 제거" at the bottom right of the home screen to see the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the home-screen banner and the full-screen ads between rounds; the optional rewarded ad for hints stays available. "단계 도전" (Stages) on the home screen is a 240-level single-player mode with hearts: failing or leaving a level costs a heart, hearts refill over time, and a rewarded ad can grant one. "오늘의 퍼즐" (Daily Puzzle) at the top of the home screen is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
+The app has four tabs at the bottom: "단계" (Stages), "게임" (Play), "대전" (Versus) and "더보기" (More).
 
-How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins.
+Stages tab: a 240-level single-player mode with hearts. Failing or leaving a level costs a heart, hearts refill over time, and a rewarded ad ("광고 보고 +1") can grant one.
 
-To try it: tap "연습" (Practice) for a solo round, "컴퓨터 대전" (vs Computer) for a game against the AI, or "함께 하기" (Two Players) for pass-and-play. These three modes work offline.
+Play tab: "오늘의 퍼즐" (Daily Puzzle) is one round per day with the same cards for every player; afterwards it shows the result, streak stats and a share button, and cannot be replayed until the next day. "연습" (Practice) is a solo round and "컴퓨터 대전" (vs Computer) is a game against the AI. Hints ("힌트") appear in Practice and vs Computer while picking cards: 3 are free, after which a rewarded ad grants one. Next to it, "광고 보고 10초 다시 보기" (second look) plays a rewarded ad and then shows the 16 cards again for 10 seconds, once per round.
 
-"온라인 대전" (Online) is a two-device match: "상대 찾기" (Find an opponent) pairs two devices that are waiting at the same time, or one device taps "새 방 만들기" (New room) to get a 6-character room code and the other enters it and taps "입장" (Join). It needs two devices, so it cannot be tried alone (while searching, "컴퓨터와 하기" offers a game against the computer instead); the only data exchanged is the room code and the picked cells, relayed by our server without being stored.
+Versus tab: "함께 하기" (Two Players) is pass-and-play on one device and works offline. "온라인 대전" (Online) is a two-device match: "상대 찾기" (Find an opponent) pairs two devices that are waiting at the same time, or one device taps "새 방 만들기" (New room) to get a 6-character room code and the other enters it and taps "입장" (Join). It needs two devices, so it cannot be tried alone (while searching, "컴퓨터와 하기" offers a game against the computer instead); the only data exchanged is the room code and the picked cells, relayed by our server without being stored.
 
-Because it is a memory game, taking a screenshot while the 16 cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is also localized in English (switch the device language to English).
+More tab: stats, card reveal time, "규칙과 족보" (Rules) and "광고 제거" (Remove Ads). The app shows AdMob ads and has one non-consumable in-app purchase, "광고 제거" (com.memorypoker.game.removeads); tapping it shows the purchase and "구매 복원" (Restore Purchase) buttons. The purchase removes the banner and the full-screen ads between rounds; the optional rewarded ads stay available.
+
+How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins. Early stages use fewer cards (from 3).
+
+Because it is a memory game, taking a screenshot while the cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is also localized in English (switch the device language to English).
 ```
 
 - 로그인 필요: 아니요 (데모 계정 없음)
@@ -199,8 +201,9 @@ Because it is a memory game, taking a screenshot while the 16 cards are face up 
 
 ### 스크린샷
 
-- iPhone 6.9" (1320×2868) 5장: Actions → **Store screenshots** 실행 후 아티팩트 `store-screenshots`
-  (홈 / 16장 외우기 / 말 놓기 / 공개와 승패 / 규칙과 족보, 한국어·영어)
+- iPhone 6.9" (1320×2868) 6장: Actions → **Store screenshots** 실행 후 아티팩트 `store-screenshots`
+  (단계 지도 / 게임 탭 / 16장 외우기 / 말 놓기 / 공개와 승패 / 규칙과 족보, 한국어·영어)
+- `upload_version`에 버전(예: 1.2.1)을 적어 실행하면 App Store Connect의 한국어·영어 스크린샷을 새것으로 바꾼다
 - 6.9"를 올리면 작은 iPhone 크기는 자동으로 축소해 쓰므로 따로 올리지 않아도 됨
 - iPad는 지원하지 않으므로 필요 없음
 
