@@ -56,6 +56,43 @@ struct HintButtonStyle: ButtonStyle {
     }
 }
 
+/// 켜고 끄기: 켜면 네모 칸에 붉은 도장이 찍힌다
+struct StampToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Button {
+            configuration.isOn.toggle()
+            Haptics.tap()
+        } label: {
+            HStack(spacing: 12) {
+                configuration.label
+                Spacer(minLength: 0)
+                RoundedRectangle(cornerRadius: 5)
+                    .strokeBorder(Theme.ink.opacity(0.45), lineWidth: 1.5)
+                    .frame(width: 28, height: 28)
+                    .overlay {
+                        if configuration.isOn {
+                            RoundedRectangle(cornerRadius: 4)
+                                .fill(Theme.accent)
+                                .overlay {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 13, weight: .black))
+                                        .foregroundStyle(Theme.paper)
+                                }
+                                .frame(width: 25, height: 25)
+                                .rotationEffect(.degrees(-5))
+                                .transition(.scale(scale: 1.4).combined(with: .opacity))
+                        }
+                    }
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .animation(.spring(duration: 0.2), value: configuration.isOn)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(configuration.isOn ? .isSelected : [])
+    }
+}
+
 extension View {
     /// iOS 26의 스크롤 가장자리 흐림(내용 위에 그림자처럼 깔린다)을 끈다. 종이 질감 화면이라 평평하게 둔다.
     @ViewBuilder

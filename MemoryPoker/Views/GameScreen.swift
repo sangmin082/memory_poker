@@ -14,6 +14,8 @@ struct GameScreen: View {
     private let freeHeart = UserDefaults.standard.bool(forKey: "uiTestFreeHeart")
     /// 단계 도전의 하트 (판이 끝날 때마다 다시 읽는다)
     @State private var hearts = HeartStore.load()
+    /// 알림을 켤지 한 번 묻는 창
+    @State private var offersReminder = false
     /// 단계 도전: 결과 뒤 '다음 단계'·'다시 하기'
     private let onStageAction: ((StageAction) -> Void)?
     /// 화면 녹화·미러링 중인가
@@ -85,6 +87,17 @@ struct GameScreen: View {
             hearts = HeartStore.load()
             guard phase == .reveal else { return }
             ads.roundDidEnd()
+            // 오늘의 퍼즐을 마쳤거나 하트가 떨어졌을 때 한 번만 알림을 권한다 (별점 창과 겹치지 않게)
+            if model.dailyNumber != nil || (model.stageNumber != nil && hearts.count == 0),
+               ReminderCenter.shared.shouldOffer {
+                Task {
+                    try? await Task.sleep(for: .seconds(1.5))
+                    guard model.phase == .reveal else { return }
+                    ReminderCenter.shared.markOffered()
+                    offersReminder = true
+                }
+                return
+            }
             // 기분 좋은 순간이 쌓이면 결과를 본 뒤 별점 창을 띄운다 (버전마다 한 번)
             if model.isGoodMoment, ReviewPrompt.noteGoodMoment() {
                 Task {
@@ -100,6 +113,17 @@ struct GameScreen: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.userDidTakeScreenshotNotification)) { _ in
             // 규칙: 카드가 공개된 동안 화면을 캡처하면 암기 위반으로 그 판은 몰수패
             model.screenshotTaken()
+        }
+        .alert("알림을 받을까요?", isPresented: $offersReminder) {
+            Button("알림 받기") {
+                Task {
+                    guard await ReminderCenter.shared.setDaily(true) else { return }
+                    _ = await ReminderCenter.shared.setHearts(true)
+                }
+            }
+            Button("괜찮아요", role: .cancel) {}
+        } message: {
+            Text("오늘의 퍼즐이 열리거나 하트가 다 차면 알려 드립니다. 더보기에서 언제든 끌 수 있습니다.")
         }
         .alert("상대가 나갔습니다", isPresented: $model.opponentLeft) {
             Button("나가기") { dismiss() }

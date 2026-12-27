@@ -14,6 +14,18 @@
             "state" : "translated",
             "value" : "#%@ · 모두 같은 16장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%@・全員同じ16枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%@ · 大家都是同樣的 16 張"
+          }
         }
       }
     },
@@ -29,6 +41,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "#%1$@ 완료 · 연속 %2$lld일"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%1$@ クリア・%2$lld日連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "#%1$@ 已完成 · 連續 %2$lld 天"
           }
         }
       }
@@ -46,6 +70,18 @@
             "state" : "translated",
             "value" : "%@ · 다음 단계가 열렸습니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@・次のステージが開きました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 下一關已開啟"
+          }
         }
       }
     },
@@ -61,6 +97,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · 모든 단계를 깼습니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@・全ステージをクリアしました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 已通過所有關卡"
           }
         }
       }
@@ -78,6 +126,18 @@
             "state" : "translated",
             "value" : "%1$@ · 최고는 %2$@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@・最高は%2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · 最佳為 %2$@"
+          }
         }
       }
     },
@@ -93,6 +153,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ★ 최고의 조합"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ★ 最高の役"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ★ 最佳牌型"
           }
         }
       }
@@ -110,6 +182,18 @@
             "state" : "translated",
             "value" : "%@단계"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %@ 關"
+          }
         }
       }
     },
@@ -125,6 +209,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@단계 · 보스"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ%@・ボス"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %@ 關 · 頭目"
+          }
+        }
+      }
+    },
+    "%lld단계가 기다리고 있습니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단계가 기다리고 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage %lld is waiting."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ%lldが待っています。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 關正等著你。"
           }
         }
       }
@@ -142,6 +266,18 @@
             "state" : "translated",
             "value" : "%lld초"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 秒"
+          }
         }
       }
     },
@@ -157,6 +293,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld초 → %2$lld단계부터 %3$lld초"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld秒 → ステージ%2$lldから%3$lld秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 秒 → 第 %2$lld 關起 %3$lld 秒"
           }
         }
       }
@@ -174,6 +322,18 @@
             "state" : "translated",
             "value" : "%lld초 동안 공개된 뒤 다시 덮입니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld秒間見せたあと、また伏せます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示 %lld 秒後會再蓋上"
+          }
         }
       }
     },
@@ -189,6 +349,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "16장을 외운 뒤 2장을 골라 공유 카드 3장과 조합"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16枚を覚えて2枚を選び、共有カード3枚と組み合わせます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記住 16 張牌，選 2 張與 3 張公共牌組合"
           }
         }
       }
@@ -206,6 +378,18 @@
             "state" : "translated",
             "value" : "2쌍의 페어"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペアが2組"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩組對子"
+          }
         }
       }
     },
@@ -221,6 +405,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "52장 중 무작위 16장이 정해진 시간 동안 공개됩니다. 자리까지 외우세요."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "52枚からランダムに選ばれた16枚が、決まった時間だけ公開されます。場所まで覚えましょう。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 52 張牌中隨機翻開 16 張，並限時顯示。請連位置一起記住。"
           }
         }
       }
@@ -238,6 +434,18 @@
             "state" : "translated",
             "value" : "6자리 코드가 만들어집니다. 코드를 친구에게 보내 주세요."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6文字のコードが作られます。友だちに送ってください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會產生 6 位代碼，請把代碼傳給朋友。"
+          }
         }
       }
     },
@@ -254,6 +462,102 @@
             "state" : "translated",
             "value" : "A-2-3-4-5는 5가 가장 높은 스트레이트로 칩니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A-2-3-4-5は、5が一番高いストレートとして扱います。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A-2-3-4-5 視為以 5 為最大牌的順子。"
+          }
+        }
+      }
+    },
+    "K가 있던 두 자리를 고르세요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "K가 있던 두 자리를 고르세요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the two spots where the Kings were"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kがあった2か所を選びましょう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選出兩張 K 的位置"
+          }
+        }
+      }
+    },
+    "K는 별이 붙은 두 자리였어요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "K는 별이 붙은 두 자리였어요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Kings were at the two stars"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kは星印の2か所でした"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "K 在有星號的兩個位置"
+          }
+        }
+      }
+    },
+    "iPhone 설정에서 기억 포커의 알림을 허용해 주세요." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 설정에서 기억 포커의 알림을 허용해 주세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications for Memory Poker in iPhone Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneの設定で、記憶ポーカーの通知を許可してください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 iPhone 設定中允許「記憶撲克」的通知。"
+          }
         }
       }
     },
@@ -266,6 +570,18 @@
           }
         },
         "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "・"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "·"
@@ -286,6 +602,18 @@
             "state" : "translated",
             "value" : "—"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
         }
       }
     },
@@ -301,6 +629,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "♥ %1$lld · %2$@단계"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "♥ %1$lld・ステージ%2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "♥ %1$lld · 第 %2$@ 關"
           }
         }
       }
@@ -318,6 +658,18 @@
             "state" : "translated",
             "value" : "같은 Apple 계정의 다른 기기에서는 '구매 복원'으로 다시 적용할 수 있습니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じAppleアカウントの別のデバイスでは、「購入を復元」で適用できます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在使用相同 Apple 帳號的其他裝置上，可用「恢復購買」重新套用。"
+          }
         }
       }
     },
@@ -333,6 +685,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "같은 모드에서 광고를 보면 판마다 한 번, 카드 16장을 10초 동안 다시 볼 수 있습니다. 힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じモードでは、広告を見ると1回の勝負につき1度だけ、16枚を10秒間もう一度見られます。ヒントや見直しを使った勝負は戦績に入りません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在相同模式中，每局可觀看一次廣告，再看 16 張牌 10 秒。使用提示或重看的牌局不計入戰績。"
           }
         }
       }
@@ -350,6 +714,18 @@
             "state" : "translated",
             "value" : "같은 족보라면"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ役のとき"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牌型相同時"
+          }
         }
       }
     },
@@ -365,6 +741,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "같은 카드를 동시에 외우고, 각자의 기기에서 고릅니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じカードを同時に覚え、それぞれのデバイスで選びます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同時記住相同的牌，各自在自己的裝置上選牌"
+          }
+        }
+      }
+    },
+    "거의 다 쓴 하트가 가득 차면" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "거의 다 쓴 하트가 가득 차면"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When hearts refill after running low"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "少なくなったハートが満タンになったとき"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "愛心快用完後再次補滿時"
+          }
+        }
+      }
+    },
+    "건너뛰기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건너뛰기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "略過"
           }
         }
       }
@@ -382,6 +826,46 @@
             "state" : "translated",
             "value" : "게임"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲーム"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊戲"
+          }
+        }
+      }
+    },
+    "게임 시작하기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "게임 시작하기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start playing"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームを始める"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始遊戲"
+          }
         }
       }
     },
@@ -397,6 +881,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "결과 공유"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果をシェア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享結果"
+          }
+        }
+      }
+    },
+    "고른 2장과 공유 카드 3장을 합친 5장이 내 조합입니다. 더 높은 조합을 만들수록 좋습니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "고른 2장과 공유 카드 3장을 합친 5장이 내 조합입니다. 더 높은 조합을 만들수록 좋습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your 2 picks plus the 3 shared cards make your five-card hand. The higher the hand, the better."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選んだ2枚と共有カード3枚を合わせた5枚が自分の役です。高い役を目指しましょう。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你選的 2 張加上 3 張公共牌，這 5 張就是你的牌型。牌型越大越好。"
           }
         }
       }
@@ -414,6 +938,46 @@
             "state" : "translated",
             "value" : "곧 카드가 덮이고 공유 카드 3장이 공개됩니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まもなくカードが伏せられ、共有カード3枚が公開されます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牌即將蓋上，接著翻開 3 張公共牌"
+          }
+        }
+      }
+    },
+    "곧 카드가 덮입니다. 연습이니 시간은 넉넉해요." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곧 카드가 덮입니다. 연습이니 시간은 넉넉해요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They'll flip face down next. It's just practice, so take your time."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このあとカードが伏せられます。練習なので時間制限はありません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牌等一下會蓋上。這是練習，慢慢來。"
+          }
         }
       }
     },
@@ -429,6 +993,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공유 카드"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有カード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公共牌"
           }
         }
       }
@@ -446,6 +1022,46 @@
             "state" : "translated",
             "value" : "공유 카드 3장과 합쳐 가장 높은 조합을 만드세요"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有カード3枚と合わせて一番高い役を作りましょう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與 3 張公共牌組成最大的牌型"
+          }
+        }
+      }
+    },
+    "공유 카드에 K가 나왔습니다. 외워 둔 K 두 장을 더하면 같은 숫자 3장, 트리플입니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 카드에 K가 나왔습니다. 외워 둔 K 두 장을 더하면 같은 숫자 3장, 트리플입니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A King showed up in the shared cards. Add the two Kings you memorized and you have three of a kind."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有カードにKが出ました。覚えておいたK2枚を足すと、同じ数字が3枚でスリーカードです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公共牌出現了 K。加上你記住的兩張 K，就是三張相同點數的三條。"
+          }
         }
       }
     },
@@ -461,6 +1077,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 보고 %lld초 다시 보기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を見て%lld秒見直す"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看廣告重看 %lld 秒"
           }
         }
       }
@@ -478,6 +1106,18 @@
             "state" : "translated",
             "value" : "광고 보고 +1"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を見て+1"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看廣告 +1"
+          }
         }
       }
     },
@@ -493,6 +1133,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 보고 하트 1개 받기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を見てハートを1個もらう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看廣告獲得 1 顆愛心"
           }
         }
       }
@@ -510,6 +1162,18 @@
             "state" : "translated",
             "value" : "광고 보고 힌트"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を見てヒント"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看廣告取得提示"
+          }
         }
       }
     },
@@ -525,6 +1189,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 제거"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を削除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除廣告"
           }
         }
       }
@@ -542,6 +1218,18 @@
             "state" : "translated",
             "value" : "광고 제거 구매 · %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を削除・%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除廣告 · %@"
+          }
         }
       }
     },
@@ -557,6 +1245,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 제거가 적용되어 있습니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告は削除されています"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除廣告"
           }
         }
       }
@@ -574,6 +1274,18 @@
             "state" : "translated",
             "value" : "광고 제거됨"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告削除済み"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移除廣告"
+          }
         }
       }
     },
@@ -589,6 +1301,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "광고 준비 중…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を準備中…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "廣告準備中…"
+          }
+        }
+      }
+    },
+    "괜찮아요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "괜찮아요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No thanks"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はしない"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用了"
           }
         }
       }
@@ -606,6 +1358,18 @@
             "state" : "translated",
             "value" : "구매 복원"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入を復元"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復購買"
+          }
         }
       }
     },
@@ -621,6 +1385,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "구매 승인을 기다리는 중입니다. 승인되면 자동으로 적용됩니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入の承認を待っています。承認されると自動で適用されます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待購買核准，核准後會自動套用。"
           }
         }
       }
@@ -638,6 +1414,18 @@
             "state" : "translated",
             "value" : "구매 영수증을 확인하지 못했습니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入の確認ができませんでした。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法驗證購買收據。"
+          }
         }
       }
     },
@@ -653,6 +1441,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "구매하지 못했습니다. 다시 시도해 주세요."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入できませんでした。もう一度お試しください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買失敗，請再試一次。"
           }
         }
       }
@@ -670,6 +1470,18 @@
             "state" : "translated",
             "value" : "규칙과 족보"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルールと役"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "規則與牌型"
+          }
         }
       }
     },
@@ -685,6 +1497,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "규칙과 족보 보기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルールと役を見る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看規則與牌型"
           }
         }
       }
@@ -702,6 +1526,18 @@
             "state" : "translated",
             "value" : "그것도 같으면 나머지 카드의 숫자가 더 높은 쪽이 이깁니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "それも同じなら、残りのカードの数字が高いほうが勝ちます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若仍相同，則其餘牌點數較大的一方獲勝。"
+          }
         }
       }
     },
@@ -717,6 +1553,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "그만 보기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見直しを終える"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "看完了"
           }
         }
       }
@@ -734,6 +1582,18 @@
             "state" : "translated",
             "value" : "기기를 넘겨받은 뒤 눌러 주세요.\n앞사람이 놓은 말은 보이지 않습니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスを受け取ってから押してください。\n前の人が置いたコマは見えません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接過裝置後再點一下。\n看不到前一位玩家放的棋子。"
+          }
         }
       }
     },
@@ -749,6 +1609,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기다리는 사람과 바로 겨룹니다. 방 코드가 필요 없습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待っている人とすぐに対戦します。ルームコードはいりません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即與等待中的玩家對戰，不需要房間代碼。"
           }
         }
       }
@@ -766,6 +1638,18 @@
             "state" : "translated",
             "value" : "기록"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紀錄"
+          }
         }
       }
     },
@@ -781,6 +1665,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기억 포커"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶ポーカー"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶撲克"
           }
         }
       }
@@ -798,6 +1694,18 @@
             "state" : "translated",
             "value" : "기억 포커 · 오늘의 퍼즐 #%@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶ポーカー・今日のパズル #%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶撲克 · 每日謎題 #%@"
+          }
         }
       }
     },
@@ -813,6 +1721,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "기억 포커 대결 초대! 방 코드: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶ポーカーで勝負！ ルームコード: %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來記憶撲克對戰吧！房間代碼：%@"
           }
         }
       }
@@ -830,6 +1750,18 @@
             "state" : "translated",
             "value" : "기억력이 다른 세 상대"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶力の違う3人の相手"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三位記憶力不同的對手"
+          }
         }
       }
     },
@@ -845,6 +1777,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "깬 단계"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通過關卡"
           }
         }
       }
@@ -862,6 +1806,18 @@
             "state" : "translated",
             "value" : "끝까지 하지 못함"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最後までできず"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完成"
+          }
         }
       }
     },
@@ -877,6 +1833,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "나"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我"
           }
         }
       }
@@ -894,6 +1862,18 @@
             "state" : "translated",
             "value" : "나  %lld : %lld  상대"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分  %lld : %lld  相手"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我  %lld : %lld  對手"
+          }
         }
       }
     },
@@ -909,6 +1889,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "나가기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離開"
           }
         }
       }
@@ -926,6 +1918,18 @@
             "state" : "translated",
             "value" : "놓은 말 %lld/2"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "置いたコマ %lld/2"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已放棋子 %lld/2"
+          }
         }
       }
     },
@@ -941,6 +1945,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다 외웠어요"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覚えました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記好了"
           }
         }
       }
@@ -958,6 +1974,18 @@
             "state" : "translated",
             "value" : "다른 게임의 방 코드입니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のゲームのルームコードです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是其他遊戲的房間代碼。"
+          }
         }
       }
     },
@@ -973,6 +2001,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다시 하기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
+          }
+        }
+      }
+    },
+    "다시 해 보기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 해 보기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度やってみる"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
           }
         }
       }
@@ -990,6 +2058,18 @@
             "state" : "translated",
             "value" : "다음 단계"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のステージ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一關"
+          }
         }
       }
     },
@@ -1005,6 +2085,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다음 퍼즐까지 %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のパズルまで %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離下一題 %@"
           }
         }
       }
@@ -1022,6 +2114,18 @@
             "state" : "translated",
             "value" : "다음 하트 %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のハート %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一顆愛心 %@"
+          }
         }
       }
     },
@@ -1037,6 +2141,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "다이아몬드"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダイヤ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方塊"
           }
         }
       }
@@ -1054,6 +2170,18 @@
             "state" : "translated",
             "value" : "단계"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關卡"
+          }
         }
       }
     },
@@ -1069,6 +2197,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "단계 도전"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "闖關挑戰"
           }
         }
       }
@@ -1086,6 +2226,18 @@
             "state" : "translated",
             "value" : "단계 도전은 240단계입니다. 카드 3장부터 16장까지 여섯 개의 관을 차례로 오르며, 관마다 앞 20단계는 넉넉한 시간, 뒤 20단계는 빠른 시간입니다. 갈수록 목표가 높아지고 10단계마다 컴퓨터를 이겨야 합니다. 실패하거나 도중에 나가면 하트를 1개 잃고, 하트는 20분마다 1개씩 찹니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージは全240。カード3枚から16枚まで、6つの関門を順に登ります。各関門の前半20ステージは時間にゆとりがあり、後半20ステージは短時間です。進むほど目標が高くなり、10ステージごとにコンピューターに勝つ必要があります。失敗するか途中で出るとハートを1個失い、ハートは20分ごとに1個回復します。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "闖關挑戰共有 240 關。從 3 張牌到 16 張牌，依序攀登六道關門。每道關門的前 20 關時間充裕，後 20 關時間較短。越往上目標越高，每 10 關必須擊敗電腦。失敗或中途離開會失去 1 顆愛心，愛心每 20 分鐘恢復 1 顆。"
+          }
         }
       }
     },
@@ -1101,6 +2253,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "단계 성공"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージクリア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過關成功"
           }
         }
       }
@@ -1118,6 +2282,18 @@
             "state" : "translated",
             "value" : "단계 실패"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ステージ失敗"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過關失敗"
+          }
         }
       }
     },
@@ -1133,6 +2309,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "닫기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
           }
         }
       }
@@ -1150,6 +2338,18 @@
             "state" : "translated",
             "value" : "대전"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對戰"
+          }
         }
       }
     },
@@ -1165,6 +2365,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "대전 중에 카드가 공개된 화면을 캡처하면 그 판은 몰수패입니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対戦中、カードが公開されている画面を撮影すると、その勝負は反則負けです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對戰中若在翻牌時截圖，該局判負。"
           }
         }
       }
@@ -1182,6 +2394,18 @@
             "state" : "translated",
             "value" : "더보기"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多"
+          }
         }
       }
     },
@@ -1197,6 +2421,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "도전"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "挑戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "挑戰"
           }
         }
       }
@@ -1214,6 +2450,18 @@
             "state" : "translated",
             "value" : "도중에 나가서 하트 1개를 잃었습니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "途中で出たため、ハートを1個失いました。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "因中途離開，失去 1 顆愛心。"
+          }
         }
       }
     },
@@ -1229,6 +2477,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "두 사람이 모두 고르면 카드를 공개하고, 더 높은 조합을 만든 쪽이 이깁니다. 같은 카드를 골라도 됩니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2人とも選んだらカードを公開し、より高い役を作ったほうが勝ちます。同じカードを選んでもかまいません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩人都選好後翻牌，牌型較大的一方獲勝。可以選相同的牌。"
           }
         }
       }
@@ -1246,6 +2506,18 @@
             "state" : "translated",
             "value" : "둘 다 고르면 카드를 공개합니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2人とも選ぶとカードを公開します"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雙方都選好後就會翻牌"
+          }
         }
       }
     },
@@ -1261,6 +2533,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "둘 다 준비되면 같은 카드가 동시에 공개됩니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2人とも準備ができると、同じカードが同時に公開されます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雙方準備好後，會同時翻開相同的牌"
           }
         }
       }
@@ -1278,6 +2562,46 @@
             "state" : "translated",
             "value" : "뒤집힌 카드"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "伏せたカード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "蓋著的牌"
+          }
+        }
+      }
+    },
+    "따라 하며 배우기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "따라 하며 배우기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn by playing"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊びながら覚える"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邊玩邊學"
+          }
         }
       }
     },
@@ -1293,6 +2617,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "말 놓음"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマあり"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已放棋子"
+          }
+        }
+      }
+    },
+    "매일 아침 9시" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매일 아침 9시"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every day at 9 AM"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "毎朝9時"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天早上 9 點"
           }
         }
       }
@@ -1310,6 +2674,46 @@
             "state" : "translated",
             "value" : "모두 같은 16장 · 20초 · 힌트 없음"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全員同じ16枚・20秒・ヒントなし"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相同的 16 張 · 20 秒 · 無提示"
+          }
+        }
+      }
+    },
+    "모두 같은 16장, 기회는 한 번뿐입니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 같은 16장, 기회는 한 번뿐입니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The same 16 cards for everyone, and only one try."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全員同じ16枚、チャンスは1回だけです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家都是同樣的 16 張，只有一次機會。"
+          }
         }
       }
     },
@@ -1325,6 +2729,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표: %1$@ 이상 · %2$lld초"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標: %1$@以上・%2$lld秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標：%1$@以上 · %2$lld 秒"
           }
         }
       }
@@ -1342,6 +2758,18 @@
             "state" : "translated",
             "value" : "목표: %1$@ 컴퓨터 이기기 · %2$lld초"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標: コンピューター（%1$@）に勝つ・%2$lld秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標：擊敗電腦（%1$@）· %2$lld 秒"
+          }
         }
       }
     },
@@ -1357,6 +2785,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "목표: 최고의 조합 그대로 · %lld초"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標: 最高の役ぴったり・%lld秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標：找出最佳牌型 · %lld 秒"
           }
         }
       }
@@ -1374,6 +2814,46 @@
             "state" : "translated",
             "value" : "무승부"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引き分け"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平手"
+          }
+        }
+      }
+    },
+    "무음 모드에서는 나지 않습니다" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무음 모드에서는 나지 않습니다"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off in silent mode"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "消音モードでは鳴りません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靜音模式下不會播放"
+          }
         }
       }
     },
@@ -1389,6 +2869,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "문양은 비교하지 않습니다. 끝까지 같으면 무승부입니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マークは比べません。最後まで同じなら引き分けです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不比較花色。若完全相同則為平手。"
           }
         }
       }
@@ -1406,6 +2898,18 @@
             "state" : "translated",
             "value" : "문양이 같은 카드 5장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じマークのカード5枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "五張相同花色的牌"
+          }
         }
       }
     },
@@ -1421,6 +2925,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "문제가 생겼습니다. 다시 시도해 주세요."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問題が発生しました。もう一度お試しください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "發生問題，請再試一次。"
           }
         }
       }
@@ -1438,6 +2954,18 @@
             "state" : "translated",
             "value" : "방 닫기"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームを閉じる"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉房間"
+          }
         }
       }
     },
@@ -1453,6 +2981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "방 만들기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームを作る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立房間"
           }
         }
       }
@@ -1470,6 +3010,18 @@
             "state" : "translated",
             "value" : "방 코드 6자리"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームコード（6文字）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 位房間代碼"
+          }
         }
       }
     },
@@ -1485,6 +3037,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "방 코드로 각자의 기기에서"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルームコードで、それぞれのデバイスから"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用房間代碼，各用自己的裝置"
           }
         }
       }
@@ -1502,6 +3066,18 @@
             "state" : "translated",
             "value" : "배너와 전면 광고 없애기 · 구매 복원"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バナーと全画面広告をなくす・購入を復元"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除橫幅與全螢幕廣告 · 恢復購買"
+          }
         }
       }
     },
@@ -1517,6 +3093,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "별"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星星"
           }
         }
       }
@@ -1534,6 +3122,18 @@
             "state" : "translated",
             "value" : "별 %lld개"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星%lld個"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 顆星"
+          }
         }
       }
     },
@@ -1549,6 +3149,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "별 표시가 이 판에서 가장 높은 조합입니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星印が、この場で一番高い役です"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星號標示的是本局最大的牌型"
           }
         }
       }
@@ -1566,6 +3178,18 @@
             "state" : "translated",
             "value" : "별 표시가 힌트입니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星印がヒントです"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星號就是提示"
+          }
         }
       }
     },
@@ -1581,6 +3205,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "별 표시는 이 판에서 가장 높은 조합"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星印は、この場で一番高い役"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星號為本局最大的牌型"
           }
         }
       }
@@ -1598,6 +3234,18 @@
             "state" : "translated",
             "value" : "보스"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボス"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "頭目"
+          }
         }
       }
     },
@@ -1613,6 +3261,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "보통"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふつう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "普通"
           }
         }
       }
@@ -1630,6 +3290,18 @@
             "state" : "translated",
             "value" : "복원하지 못했습니다. 다시 시도해 주세요."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元できませんでした。もう一度お試しください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復失敗，請再試一次。"
+          }
         }
       }
     },
@@ -1645,6 +3317,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "복원할 구매 내역이 없습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元できる購入がありません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有可恢復的購買項目。"
           }
         }
       }
@@ -1662,6 +3346,18 @@
             "state" : "translated",
             "value" : "빠른 대전"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイック対戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速對戰"
+          }
         }
       }
     },
@@ -1677,6 +3373,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "빠른 대전 또는 방 코드로, 각자의 기기에서"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイック対戦かルームコードで、それぞれのデバイスから"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快速對戰或房間代碼，各用自己的裝置"
           }
         }
       }
@@ -1694,6 +3402,18 @@
             "state" : "translated",
             "value" : "상대"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對手"
+          }
         }
       }
     },
@@ -1709,6 +3429,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대 찾기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手を探す"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋找對手"
           }
         }
       }
@@ -1726,6 +3458,18 @@
             "state" : "translated",
             "value" : "상대가 고르는 중…"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手が選んでいます…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對手選牌中…"
+          }
         }
       }
     },
@@ -1741,6 +3485,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대가 나갔습니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手が退出しました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對手已離開"
           }
         }
       }
@@ -1758,6 +3514,18 @@
             "state" : "translated",
             "value" : "상대는 화면을 보지 마세요"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手は画面を見ないでください"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一位玩家請勿看螢幕"
+          }
         }
       }
     },
@@ -1773,6 +3541,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대를 기다리는 중…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手を待っています…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待對手中…"
           }
         }
       }
@@ -1790,6 +3570,18 @@
             "state" : "translated",
             "value" : "상대를 찾는 중… %@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手を探しています… %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋找對手中… %@"
+          }
         }
       }
     },
@@ -1805,6 +3597,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상대의 암기 위반 — 승리!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手の反則で勝ち！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對手違規 — 你贏了！"
           }
         }
       }
@@ -1822,6 +3626,18 @@
             "state" : "translated",
             "value" : "상대의 입장을 기다리는 중…"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相手の入室を待っています…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待對手加入…"
+          }
         }
       }
     },
@@ -1837,6 +3653,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "상품 정보를 불러오는 중…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "商品情報を読み込み中…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在載入商品資訊…"
           }
         }
       }
@@ -1854,6 +3682,18 @@
             "state" : "translated",
             "value" : "새 방 만들기"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいルームを作る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立新房間"
+          }
         }
       }
     },
@@ -1869,6 +3709,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서버가 쉬고 있었다면 깨우는 데 1분쯤 걸릴 수 있습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーが休止中だった場合、起動に1分ほどかかることがあります。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若伺服器處於休眠狀態，喚醒可能需要約 1 分鐘。"
           }
         }
       }
@@ -1886,6 +3738,18 @@
             "state" : "translated",
             "value" : "서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーに接続できません。インターネット接続を確認してください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法連線至伺服器，請檢查網路連線。"
+          }
         }
       }
     },
@@ -1901,6 +3765,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "서버와 연결이 끊어졌습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーとの接続が切れました。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與伺服器的連線已中斷。"
           }
         }
       }
@@ -1918,6 +3794,74 @@
             "state" : "translated",
             "value" : "선택 완료"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定"
+          }
+        }
+      }
+    },
+    "설정 열기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を開く"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟設定"
+          }
+        }
+      }
+    },
+    "소리와 알림" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소리와 알림"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound & reminders"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドと通知"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音效與通知"
+          }
         }
       }
     },
@@ -1933,6 +3877,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "숫자가 같은 카드 2장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ数字のカード2枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩張相同點數的牌"
           }
         }
       }
@@ -1950,6 +3906,18 @@
             "state" : "translated",
             "value" : "숫자가 같은 카드 3장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ数字のカード3枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三張相同點數的牌"
+          }
         }
       }
     },
@@ -1965,6 +3933,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "숫자가 같은 카드 4장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ数字のカード4枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四張相同點數的牌"
           }
         }
       }
@@ -1982,6 +3962,18 @@
             "state" : "translated",
             "value" : "숫자가 이어지고 문양이 같은 카드 5장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字が続き、マークも同じカード5枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "五張點數相連且花色相同的牌"
+          }
         }
       }
     },
@@ -1997,6 +3989,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "숫자가 이어지는 카드 5장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数字が続くカード5枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "五張點數相連的牌"
           }
         }
       }
@@ -2014,6 +4018,18 @@
             "state" : "translated",
             "value" : "쉬움"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やさしい"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簡單"
+          }
         }
       }
     },
@@ -2029,6 +4045,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스트레이트"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレート"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "順子"
           }
         }
       }
@@ -2046,6 +4074,18 @@
             "state" : "translated",
             "value" : "스트레이트 플러시"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレートフラッシュ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同花順"
+          }
         }
       }
     },
@@ -2061,6 +4101,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "스페이드"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スペード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黑桃"
           }
         }
       }
@@ -2078,6 +4130,18 @@
             "state" : "translated",
             "value" : "승리!"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "勝ち！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獲勝！"
+          }
         }
       }
     },
@@ -2093,6 +4157,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "시간이 끝나면 다시 덮입니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間になるとまた伏せます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間到後會再蓋上"
           }
         }
       }
@@ -2110,6 +4186,18 @@
             "state" : "translated",
             "value" : "시작"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スタート"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
+          }
         }
       }
     },
@@ -2125,6 +4213,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "실패하거나 도중에 나가면 하트를 1개 잃습니다. 하트는 20분마다 1개씩 찹니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗するか途中で出るとハートを1個失います。ハートは20分ごとに1個回復します。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗或中途離開會失去 1 顆愛心。愛心每 20 分鐘恢復 1 顆。"
           }
         }
       }
@@ -2142,6 +4242,18 @@
             "state" : "translated",
             "value" : "아쉬워요, 더 높은 조합이 있었어요"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "惜しい！もっと高い役がありました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可惜，還有更大的牌型"
+          }
         }
       }
     },
@@ -2157,6 +4269,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아직 전적이 없습니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ戦績がありません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無戰績"
+          }
+        }
+      }
+    },
+    "알림 받기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 받기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind me"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受け取る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接收通知"
+          }
+        }
+      }
+    },
+    "알림을 받을까요?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림을 받을까요?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get reminders?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を受け取りますか？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要接收通知嗎？"
+          }
+        }
+      }
+    },
+    "알림이 꺼져 있습니다" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있습니다"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知がオフになっています"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知已關閉"
           }
         }
       }
@@ -2174,6 +4382,46 @@
             "state" : "translated",
             "value" : "알아 둘 것"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知っておきたいこと"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "須知"
+          }
+        }
+      }
+    },
+    "암기 위반" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암기 위반"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory violation"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反則（撮影）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "違規截圖"
+          }
         }
       }
     },
@@ -2189,6 +4437,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "암기 위반 — 몰수패"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反則負け（撮影）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "違規截圖 — 判負"
           }
         }
       }
@@ -2206,6 +4466,18 @@
             "state" : "translated",
             "value" : "암기 위반 — 이번 판은 무효"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮影のため、この勝負は無効"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "違規截圖 — 本局無效"
+          }
         }
       }
     },
@@ -2221,6 +4493,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "어떤 족보도 아닐 때, 가장 높은 카드 1장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どの役でもないときの、一番高いカード1枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有任何牌型時，最大的一張牌"
           }
         }
       }
@@ -2238,6 +4522,18 @@
             "state" : "translated",
             "value" : "어려움"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "むずかしい"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "困難"
+          }
         }
       }
     },
@@ -2253,6 +4549,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "없는 방 코드입니다. 코드를 다시 확인해 주세요."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのルームは見つかりません。コードを確認してください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到此房間，請再確認代碼。"
           }
         }
       }
@@ -2270,6 +4578,18 @@
             "state" : "translated",
             "value" : "연결 중…"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続中…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線中…"
+          }
         }
       }
     },
@@ -2285,6 +4605,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연결이 끊겨 대전을 이어갈 수 없습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続が切れたため、対戦を続けられません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線中斷，無法繼續對戰。"
           }
         }
       }
@@ -2302,6 +4634,18 @@
             "state" : "translated",
             "value" : "연속"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續"
+          }
         }
       }
     },
@@ -2317,6 +4661,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연속 %lld일 · 결과를 친구에게 보내 보세요"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日連続・結果を友だちに送ってみましょう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續 %lld 天 · 把結果傳給朋友吧"
+          }
+        }
+      }
+    },
+    "연속 %lld일째 기록 중입니다. 오늘도 이어 가세요." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 %lld일째 기록 중입니다. 오늘도 이어 가세요."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're on a %lld-day streak. Keep it going today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日連続で記録中です。今日も続けましょう。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已連續 %lld 天，今天也繼續保持吧。"
           }
         }
       }
@@ -2334,6 +4718,18 @@
             "state" : "translated",
             "value" : "연습"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習"
+          }
         }
       }
     },
@@ -2349,6 +4745,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "연습·컴퓨터 대전·함께 하기에 적용됩니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習・コンピューター対戦・ふたりで遊ぶに適用されます"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用於練習、電腦對戰與雙人同樂"
           }
         }
       }
@@ -2366,6 +4774,18 @@
             "state" : "translated",
             "value" : "연습과 컴퓨터 대전에서는 판마다 한 번 힌트를 쓸 수 있습니다. 최고의 조합에 들어가는 카드 한 장의 자리를 알려 줍니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習とコンピューター対戦では、1回の勝負につき1度ヒントを使えます。最高の役に入るカード1枚の場所を教えます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在練習與電腦對戰中，每局可使用一次提示，會告訴你最佳牌型中一張牌的位置。"
+          }
         }
       }
     },
@@ -2381,6 +4801,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 퍼즐"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズル"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日謎題"
           }
         }
       }
@@ -2398,6 +4830,46 @@
             "state" : "translated",
             "value" : "오늘의 퍼즐 #%@"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズル #%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日謎題 #%@"
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐 알림" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐 알림"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Puzzle reminder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズルの通知"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日謎題通知"
+          }
         }
       }
     },
@@ -2413,6 +4885,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "오늘의 퍼즐은 하루 한 번, 모두가 같은 16장으로 겨룹니다. 카드를 공개하면 그날은 다시 할 수 없고, 힌트와 다시 보기는 쓸 수 없습니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズルは1日1回、全員が同じ16枚で競います。カードを公開するとその日はやり直せず、ヒントと見直しは使えません。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日謎題一天一次，大家用相同的 16 張牌較量。翻牌後當天無法重來，也不能使用提示和重看。"
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐이 열렸어요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐이 열렸어요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's puzzle is open"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズルが始まりました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天的謎題開放了"
+          }
+        }
+      }
+    },
+    "오늘의 퍼즐이 열리거나 하트가 다 차면 알려 드립니다. 더보기에서 언제든 끌 수 있습니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 퍼즐이 열리거나 하트가 다 차면 알려 드립니다. 더보기에서 언제든 끌 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll let you know when the Daily Puzzle opens or your hearts are full. You can turn this off anytime in More."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズルが始まったときや、ハートが満タンになったときにお知らせします。「その他」からいつでもオフにできます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日謎題開放或愛心補滿時會通知你。可隨時在「更多」中關閉。"
           }
         }
       }
@@ -2430,6 +4970,18 @@
             "state" : "translated",
             "value" : "온라인 대전"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンライン対戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "線上對戰"
+          }
         }
       }
     },
@@ -2445,6 +4997,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "완벽! 최고의 조합입니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完璧！最高の役です"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完美！這就是最佳牌型"
           }
         }
       }
@@ -2462,6 +5026,18 @@
             "state" : "translated",
             "value" : "외우고, 고르고, 가장 높은 패를"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覚えて、選んで、最高の役を"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記住、選牌、組出最大牌型"
+          }
         }
       }
     },
@@ -2477,6 +5053,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "외워 둔 16장 중 2장의 자리에 말을 놓습니다. 공유 카드 3장과 합친 5장이 내 조합입니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覚えた16枚のうち、2枚の場所にコマを置きます。共有カード3枚と合わせた5枚が自分の役です。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在記住的 16 張牌中，選 2 張的位置放上棋子。與 3 張公共牌合計 5 張，就是你的牌型。"
           }
         }
       }
@@ -2494,6 +5082,18 @@
             "state" : "translated",
             "value" : "원페어"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワンペア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一對"
+          }
         }
       }
     },
@@ -2509,6 +5109,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "이미 두 사람이 들어간 방입니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このルームはすでに2人入っています。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此房間已有兩位玩家。"
           }
         }
       }
@@ -2526,6 +5138,18 @@
             "state" : "translated",
             "value" : "입장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入室"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入"
+          }
         }
       }
     },
@@ -2541,6 +5165,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "잠김"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロック中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未解鎖"
           }
         }
       }
@@ -2558,6 +5194,18 @@
             "state" : "translated",
             "value" : "전적 %lld승 %lld패 %lld무"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld勝 %lld敗 %lld分"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 勝 %lld 敗 %lld 和"
+          }
         }
       }
     },
@@ -2573,6 +5221,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "정상"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "頂上"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "山頂"
           }
         }
       }
@@ -2590,6 +5250,18 @@
             "state" : "translated",
             "value" : "제%lld관"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld関門"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 道關門"
+          }
         }
       }
     },
@@ -2605,6 +5277,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "족보 (강한 순서)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "役（強い順）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牌型（由大到小）"
           }
         }
       }
@@ -2622,6 +5306,18 @@
             "state" : "translated",
             "value" : "족보를 이루는 숫자가 더 높은 쪽이 이깁니다. A가 가장 높고 2가 가장 낮습니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "役を作っている数字が高いほうが勝ちます。Aが一番高く、2が一番低いです。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組成牌型的點數較大者獲勝。A 最大，2 最小。"
+          }
         }
       }
     },
@@ -2637,6 +5333,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "준비 완료"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備OK"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備好了"
           }
         }
       }
@@ -2654,6 +5362,18 @@
             "state" : "translated",
             "value" : "준비됐어요"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備できました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我準備好了"
+          }
         }
       }
     },
@@ -2669,6 +5389,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지금은 기다리는 사람이 적어요. 컴퓨터와 먼저 해 볼까요?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今は待っている人が少ないようです。先にコンピューターと遊びますか？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前等待的玩家較少，要先和電腦玩嗎？"
           }
         }
       }
@@ -2686,6 +5418,18 @@
             "state" : "translated",
             "value" : "지금은 빠른 대전을 쓸 수 없습니다. 방 코드로 대전해 주세요."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はクイック対戦を使えません。ルームコードで対戦してください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前無法使用快速對戰，請用房間代碼對戰。"
+          }
         }
       }
     },
@@ -2701,6 +5445,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "지금은 상품 정보를 불러올 수 없습니다. 잠시 뒤 다시 시도해 주세요."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今は商品情報を読み込めません。しばらくしてからお試しください。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前無法載入商品資訊，請稍後再試。"
           }
         }
       }
@@ -2718,6 +5474,18 @@
             "state" : "translated",
             "value" : "참여"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "參加"
+          }
         }
       }
     },
@@ -2733,6 +5501,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "찾기 취소"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消尋找"
           }
         }
       }
@@ -2750,6 +5530,18 @@
             "state" : "translated",
             "value" : "최고의 조합"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高の役"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最佳牌型"
+          }
         }
       }
     },
@@ -2765,6 +5557,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최고의 조합 %1$lld/%2$lld판 · 연속 %3$lld판"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高の役 %1$lld/%2$lld回・%3$lld連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最佳牌型 %1$lld/%2$lld 局 · 連續 %3$lld 局"
           }
         }
       }
@@ -2782,6 +5586,18 @@
             "state" : "translated",
             "value" : "최고의 조합 %lld/%lld판 · 연속 %lld판 (최고 %lld판)"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最高の役 %lld/%lld回・%lld連続（最長%lld）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最佳牌型 %lld/%lld 局 · 連續 %lld 局（最高 %lld 局）"
+          }
         }
       }
     },
@@ -2797,6 +5613,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "최장 연속"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最長連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最長連續"
           }
         }
       }
@@ -2814,6 +5642,18 @@
             "state" : "translated",
             "value" : "출발"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出発"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起點"
+          }
         }
       }
     },
@@ -2829,6 +5669,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드 %lld장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード%lld枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 張牌"
           }
         }
       }
@@ -2846,6 +5698,18 @@
             "state" : "translated",
             "value" : "카드 %lld장을 외울 준비"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード%lld枚を覚える準備"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備記住 %lld 張牌"
+          }
         }
       }
     },
@@ -2861,6 +5725,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드 16장을 외울 준비"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード16枚を覚える準備"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備記住 16 張牌"
           }
         }
       }
@@ -2878,6 +5754,74 @@
             "state" : "translated",
             "value" : "카드 2장을 고르세요"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを2枚選んでください"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選 2 張牌"
+          }
+        }
+      }
+    },
+    "카드 3장으로 해 보는 연습 한 판" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 3장으로 해 보는 연습 한 판"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A practice round with 3 cards"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード3枚で練習を1回"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 3 張牌練習一局"
+          }
+        }
+      }
+    },
+    "카드 3장의 자리를 외우세요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 3장의 자리를 외우세요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memorize where these 3 cards are"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3枚の場所を覚えましょう"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記住這 3 張牌的位置"
+          }
         }
       }
     },
@@ -2893,6 +5837,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드 공개"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを見る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翻牌"
           }
         }
       }
@@ -2910,6 +5866,18 @@
             "state" : "translated",
             "value" : "카드 공개 시간"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを見る時間"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翻牌時間"
+          }
         }
       }
     },
@@ -2925,6 +5893,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드가 공개된 동안 화면을 캡처하면 암기 위반으로 그 판은 몰수패입니다. 화면 녹화 중에는 카드가 가려집니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードが公開されている間に画面を撮影すると、反則としてその勝負は負けになります。画面収録中はカードが隠れます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翻牌期間截圖視為違規，該局判負。螢幕錄製時牌會被遮住。"
           }
         }
       }
@@ -2942,6 +5922,18 @@
             "state" : "translated",
             "value" : "카드가 공개된 동안에는 화면을 캡처할 수 없습니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードが公開されている間は画面を撮影できません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "翻牌期間不能截圖"
+          }
         }
       }
     },
@@ -2957,6 +5949,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드가 덮이면 공유 카드 3장이 공개됩니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードが伏せられると、共有カード3枚が公開されます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牌蓋上後，會翻開 3 張公共牌。"
           }
         }
       }
@@ -2974,6 +5978,18 @@
             "state" : "translated",
             "value" : "카드를 다시 보는 중"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを見直しています"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在重看牌面"
+          }
         }
       }
     },
@@ -2989,6 +6005,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드를 외우세요"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを覚えてください"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請記住牌面"
           }
         }
       }
@@ -3006,6 +6034,18 @@
             "state" : "translated",
             "value" : "컴퓨터"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンピューター"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電腦"
+          }
         }
       }
     },
@@ -3021,6 +6061,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "컴퓨터 대전"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンピューター対戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電腦對戰"
           }
         }
       }
@@ -3038,6 +6090,18 @@
             "state" : "translated",
             "value" : "컴퓨터 대전 시작"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンピューター対戦を始める"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始電腦對戰"
+          }
         }
       }
     },
@@ -3053,6 +6117,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "컴퓨터에게 승"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "対コンピューター勝ち"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "擊敗電腦"
           }
         }
       }
@@ -3070,6 +6146,18 @@
             "state" : "translated",
             "value" : "컴퓨터와 하기"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンピューターと遊ぶ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和電腦玩"
+          }
         }
       }
     },
@@ -3085,6 +6173,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드 보내기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを送る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送代碼"
           }
         }
       }
@@ -3102,6 +6202,18 @@
             "state" : "translated",
             "value" : "코드 복사"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードをコピー"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製代碼"
+          }
         }
       }
     },
@@ -3117,6 +6229,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "코드로 입장"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードで入室"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用代碼加入"
           }
         }
       }
@@ -3134,6 +6258,18 @@
             "state" : "translated",
             "value" : "클로버"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クラブ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "梅花"
+          }
         }
       }
     },
@@ -3149,6 +6285,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "투페어"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ツーペア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩對"
           }
         }
       }
@@ -3166,6 +6314,18 @@
             "state" : "translated",
             "value" : "트리플"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリーカード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三條"
+          }
         }
       }
     },
@@ -3181,6 +6341,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "트리플 + 페어"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリーカード＋ペア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三條加一對"
+          }
+        }
+      }
+    },
+    "트리플 완성!" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "트리플 완성!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three of a kind!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スリーカード完成！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "湊成三條！"
           }
         }
       }
@@ -3198,6 +6398,18 @@
             "state" : "translated",
             "value" : "패"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負け"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "敗"
+          }
         }
       }
     },
@@ -3213,6 +6425,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "패배…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負け…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "落敗…"
           }
         }
       }
@@ -3230,6 +6454,18 @@
             "state" : "translated",
             "value" : "퍼즐 연속"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パズル連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "謎題連續"
+          }
         }
       }
     },
@@ -3245,6 +6481,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "포카드"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォーカード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四條"
           }
         }
       }
@@ -3262,6 +6510,18 @@
             "state" : "translated",
             "value" : "풀하우스"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルハウス"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "葫蘆"
+          }
         }
       }
     },
@@ -3277,6 +6537,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "플러시"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フラッシュ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同花"
           }
         }
       }
@@ -3294,6 +6566,18 @@
             "state" : "translated",
             "value" : "플레이어 1"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー1"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 1"
+          }
         }
       }
     },
@@ -3309,6 +6593,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "플레이어 1  %lld : %lld  플레이어 2"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー1  %lld : %lld  プレイヤー2"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 1  %lld : %lld  玩家 2"
           }
         }
       }
@@ -3326,6 +6622,18 @@
             "state" : "translated",
             "value" : "플레이어 1 승리!"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー1の勝ち！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 1 獲勝！"
+          }
         }
       }
     },
@@ -3341,6 +6649,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "플레이어 1 차례"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー1の番"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輪到玩家 1"
           }
         }
       }
@@ -3358,6 +6678,18 @@
             "state" : "translated",
             "value" : "플레이어 1이 고를 차례"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー1が選ぶ番"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 1 選牌"
+          }
         }
       }
     },
@@ -3373,6 +6705,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "플레이어 2"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー2"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 2"
           }
         }
       }
@@ -3390,6 +6734,18 @@
             "state" : "translated",
             "value" : "플레이어 2 승리!"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー2の勝ち！"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 2 獲勝！"
+          }
         }
       }
     },
@@ -3405,6 +6761,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "플레이어 2 차례"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー2の番"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輪到玩家 2"
           }
         }
       }
@@ -3422,6 +6790,18 @@
             "state" : "translated",
             "value" : "플레이어 2가 고를 차례"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレイヤー2が選ぶ番"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家 2 選牌"
+          }
         }
       }
     },
@@ -3437,6 +6817,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하는 법, 족보 순서, 같은 족보일 때"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊び方、役の順番、同じ役のとき"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩法、牌型大小、牌型相同時"
           }
         }
       }
@@ -3454,6 +6846,18 @@
             "state" : "translated",
             "value" : "하루 한 번 · 모두 같은 16장"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日1回・全員同じ16枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一天一次 · 大家都是同樣的 16 張"
+          }
         }
       }
     },
@@ -3469,6 +6873,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하루 한 번 · 카드를 공개하면 다시 할 수 없습니다"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日1回・カードを見るとやり直せません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一天一次 · 翻牌後無法重來"
           }
         }
       }
@@ -3486,6 +6902,18 @@
             "state" : "translated",
             "value" : "하이카드"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハイカード"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高牌"
+          }
         }
       }
     },
@@ -3501,6 +6929,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하트"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハート"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅心"
           }
         }
       }
@@ -3518,6 +6958,18 @@
             "state" : "translated",
             "value" : "하트 %1$lld/%2$lld"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハート %1$lld/%2$lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "愛心 %1$lld/%2$lld"
+          }
         }
       }
     },
@@ -3533,6 +6985,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하트 %1$lld/%2$lld · 최고 %3$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハート %1$lld/%2$lld・最高 %3$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "愛心 %1$lld/%2$lld · 最佳 %3$@"
           }
         }
       }
@@ -3550,6 +7014,18 @@
             "state" : "translated",
             "value" : "하트 %lld개"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハート%lld個"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 顆愛心"
+          }
         }
       }
     },
@@ -3565,6 +7041,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "하트 1개를 잃었습니다 · 남은 하트 %lld개"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハートを1個失いました・残り%lld個"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失去 1 顆愛心 · 剩餘 %lld 顆"
+          }
+        }
+      }
+    },
+    "하트 알림" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트 알림"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hearts reminder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハートの通知"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "愛心通知"
+          }
+        }
+      }
+    },
+    "하트가 다 찼어요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하트가 다 찼어요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hearts are full"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハートが満タンになりました"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "愛心已補滿"
           }
         }
       }
@@ -3582,6 +7126,18 @@
             "state" : "translated",
             "value" : "한 기기로 둘이서"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1台でふたり"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一台裝置兩人玩"
+          }
         }
       }
     },
@@ -3597,6 +7153,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "한 기기로 둘이서 번갈아"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1台を交代で使ってふたりで"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩人輪流使用一台裝置"
           }
         }
       }
@@ -3614,6 +7182,18 @@
             "state" : "translated",
             "value" : "한 번 구매하면 첫 화면의 배너와 판 사이의 전면 광고가 사라집니다."
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一度購入すると、最初の画面のバナーと、勝負の合間の全画面広告がなくなります。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次購買，即可移除主畫面橫幅與牌局之間的全螢幕廣告。"
+          }
         }
       }
     },
@@ -3629,6 +7209,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "한 판 더"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう1回"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再來一局"
           }
         }
       }
@@ -3646,6 +7238,18 @@
             "state" : "translated",
             "value" : "함께 하기"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ふたりで遊ぶ"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雙人同樂"
+          }
         }
       }
     },
@@ -3661,6 +7265,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "혼자서 최고의 조합 찾기"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ひとりで最高の役を探す"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獨自尋找最佳牌型"
           }
         }
       }
@@ -3678,6 +7294,46 @@
             "state" : "translated",
             "value" : "화면 녹화·미러링 중에는\n카드를 볼 수 없습니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面収録・ミラーリング中は\nカードを見られません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕錄製或鏡像輸出時\n無法看牌"
+          }
+        }
+      }
+    },
+    "효과음" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "효과음"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound effects"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "効果音"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音效"
+          }
         }
       }
     },
@@ -3693,6 +7349,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "힌트"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヒント"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示"
           }
         }
       }
@@ -3710,6 +7378,18 @@
             "state" : "translated",
             "value" : "힌트 %lld"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヒント %lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示 %lld"
+          }
         }
       }
     },
@@ -3725,6 +7405,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "힌트가 떨어졌을 때 '광고 보고 힌트'는 그대로 쓸 수 있습니다. 보고 싶을 때만 보는 광고입니다."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヒントがなくなったときの「広告を見てヒント」はそのまま使えます。見たいときだけ見る広告です。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示用完時，仍可使用「看廣告取得提示」。這是只有你想看時才會播放的廣告。"
           }
         }
       }
@@ -3742,6 +7434,18 @@
             "state" : "translated",
             "value" : "힌트나 다시 보기를 쓴 판은 전적에 넣지 않습니다"
           }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ヒントや見直しを使った勝負は戦績に入りません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用提示或重看的牌局不計入戰績"
+          }
         }
       }
     },
@@ -3757,6 +7461,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "🔥 연속 %lld일"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔥 %lld日連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔥 連續 %lld 天"
           }
         }
       }

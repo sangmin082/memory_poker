@@ -66,4 +66,11 @@ public struct Hearts: Equatable, Sendable {
         guard !current.isFull, let anchor = current.refillAnchor else { return nil }
         return anchor.addingTimeInterval(Hearts.refillInterval)
     }
+
+    /// 하트가 모두 차는 시각 (이미 가득 차 있으면 nil)
+    public func fullDate(now: Date) -> Date? {
+        let current = refreshed(now: now)
+        guard let next = current.nextRefill(now: now) else { return nil }
+        return next.addingTimeInterval(Double(Hearts.maximum - current.count - 1) * Hearts.refillInterval)
+    }
 }

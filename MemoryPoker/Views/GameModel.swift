@@ -199,6 +199,7 @@ final class GameModel {
         isPeeking = true
         remaining = MonetizationConfig.peekSeconds
         Haptics.move()
+        Sounds.play(.flip)
 
         let deadline = Date().addingTimeInterval(MonetizationConfig.peekSeconds)
         timerTask?.cancel()
@@ -213,6 +214,7 @@ final class GameModel {
                 }
                 if left <= 3, Int(left.rounded(.up)) != Int(self.remaining.rounded(.up)) {
                     Haptics.tap()
+                    Sounds.play(.tick)
                 }
                 self.remaining = left
             }
@@ -226,6 +228,7 @@ final class GameModel {
         isPeeking = false
         remaining = 0
         Haptics.move()
+        Sounds.play(.flip)
     }
 
     /// 이 판의 최고 조합에 들어가는 카드 한 장의 자리를 알려 준다.
@@ -278,6 +281,7 @@ final class GameModel {
         phase = .memorize
         remaining = memorizeDuration
         Haptics.move()
+        Sounds.play(.flip)
 
         let deadline = Date().addingTimeInterval(memorizeDuration)
         timerTask?.cancel()
@@ -293,6 +297,7 @@ final class GameModel {
                 // 마지막 3초는 초가 바뀔 때마다 톡톡
                 if left <= 3, Int(left.rounded(.up)) != Int(self.remaining.rounded(.up)) {
                     Haptics.tap()
+                    Sounds.play(.tick)
                 }
                 self.remaining = left
             }
@@ -307,6 +312,7 @@ final class GameModel {
         selection = []
         phase = .select(firstSelector)
         Haptics.move()
+        Sounds.play(.flip)
     }
 
     /// 칸을 눌러 말을 놓거나 치운다. 세 번째 칸을 누르면 먼저 놓은 말을 옮긴다.
@@ -319,6 +325,7 @@ final class GameModel {
             selection.append(index)
         }
         Haptics.tap()
+        Sounds.play(.place)
     }
 
     func confirm() {
@@ -517,7 +524,7 @@ final class GameModel {
             if !result.usedHint {
                 Stats.addPractice(perfect: result.forfeitedBy == nil && result.isPerfect)
             }
-            result.forfeitedBy == nil && result.isPerfect ? Haptics.success() : Haptics.failure()
+            finishFeedback(good: result.forfeitedBy == nil && result.isPerfect)
         case .vsBot(let level):
             guard let outcome = result.outcome else { return }
             if !result.usedHint {
@@ -530,7 +537,7 @@ final class GameModel {
             case .secondWins?: sessionWins[.second, default: 0] += 1
             default: break
             }
-            result.forfeitedBy == nil ? Haptics.success() : Haptics.failure()
+            finishFeedback(good: result.forfeitedBy == nil)
         case .online:
             guard let outcome = result.outcome else { return }
             switch outcome {
@@ -541,7 +548,7 @@ final class GameModel {
             feedback(for: outcome)
         case .daily(let number):
             DailyStore.finish(number, result: result)
-            result.forfeitedBy == nil && result.isPerfect ? Haptics.success() : Haptics.failure()
+            finishFeedback(good: result.forfeitedBy == nil && result.isPerfect)
         case .stage(let number):
             let outcome: StageOutcome
             if result.forfeitedBy == nil, let pick = result.picks[.first] {
@@ -552,7 +559,8 @@ final class GameModel {
             }
             stageOutcome = outcome
             StageProgress.finishAttempt(number, outcome: outcome)
-            outcome.cleared ? Haptics.success() : Haptics.failure()
+            finishFeedback(good: outcome.cleared)
+            if outcome.cleared { Sounds.play(.stamp, after: 0.12) }
         }
     }
 
@@ -569,9 +577,18 @@ final class GameModel {
 
     private func feedback(for outcome: Outcome) {
         switch outcome {
-        case .firstWins: Haptics.success()
-        case .secondWins: Haptics.failure()
-        case .draw: Haptics.move()
+        case .firstWins: finishFeedback(good: true)
+        case .secondWins: finishFeedback(good: false)
+        case .draw:
+            Haptics.move()
+            Sounds.play(.flip)
         }
+    }
+
+    /// 판이 끝났을 때: 카드가 뒤집히는 소리 뒤에 결과 소리
+    private func finishFeedback(good: Bool) {
+        good ? Haptics.success() : Haptics.failure()
+        Sounds.play(.flip)
+        Sounds.play(good ? .win : .lose, after: 0.28)
     }
 }

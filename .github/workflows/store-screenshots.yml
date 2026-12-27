@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       upload_version:
-        description: "적으면 그 앱 버전(예: 1.2)의 한국어·영어 스크린샷을 새것으로 바꾼다. 비우면 만들기만"
+        description: "적으면 그 앱 버전(예: 1.2)의 모든 언어의 스크린샷을 새것으로 바꾼다. 비우면 만들기만"
         required: false
         default: ""
   push:
@@ -16,7 +16,7 @@ on:
 jobs:
   screenshots:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -38,7 +38,7 @@ jobs:
       - name: Take screenshots
         run: |
           set -o pipefail
-          for lang in ko en; do
+          for lang in ko en ja zh-Hant; do
             TEST_RUNNER_STORE_LANG=$lang xcodebuild test \
               -project MemoryPoker.xcodeproj \
               -scheme MemoryPoker \
@@ -51,7 +51,7 @@ jobs:
       - name: Export
         if: always()
         run: |
-          for lang in ko en; do
+          for lang in ko en ja zh-Hant; do
             mkdir -p "raw-$lang" "screenshots/$lang"
             xcrun xcresulttool export attachments --path "$RUNNER_TEMP/store-$lang.xcresult" --output-path "raw-$lang" || true
             LANG_DIR=$lang python3 - <<'PY'

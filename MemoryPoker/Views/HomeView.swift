@@ -5,6 +5,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var tab = HomeTab.stages
     @State private var bar = TabBarVisibility()
+    @State private var showTutorial = Tutorial.shouldShow
 
     var body: some View {
         // 고른 탭만 그린다: 다른 탭으로 갈 때마다 기록·하트가 새로 읽힌다
@@ -25,6 +26,18 @@ struct HomeView: View {
         }
         .animation(.easeOut(duration: 0.2), value: bar.isVisible)
         .tint(Theme.accent)
+        .fullScreenCover(isPresented: $showTutorial) {
+            TutorialView {
+                Tutorial.markDone()
+                showTutorial = false
+            }
+        }
+        // 퍼즐 알림을 눌러 들어오면 게임 탭을 연다 (다른 화면을 하고 있을 때는 그대로 둔다)
+        .onChange(of: ReminderCenter.shared.openPlayTab, initial: true) { _, open in
+            guard open else { return }
+            ReminderCenter.shared.openPlayTab = false
+            if bar.isVisible { tab = .play }
+        }
     }
 }
 
@@ -483,6 +496,9 @@ struct MoreTab: View {
     @Environment(PurchaseManager.self) private var purchases
     @State private var showRules = false
     @State private var showStore = false
+    @State private var showTutorial = false
+    @State private var showReminderDenied = false
+    @AppStorage(Sounds.settingKey) private var soundOn = true
     @State private var tick = 0
 
     private let timeOptions = [10, 20, 30]
@@ -495,6 +511,17 @@ struct MoreTab: View {
                     TabHeader(title: "더보기")
                     stats
                     settings
+                    alerts
+
+                    Button {
+                        showTutorial = true
+                    } label: {
+                        MenuCard {
+                            MenuCardTitle(title: "따라 하며 배우기", detail: "카드 3장으로 해 보는 연습 한 판")
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("open-tutorial")
 
                     Button {
                         showRules = true
@@ -524,6 +551,15 @@ struct MoreTab: View {
         }
         .sheet(isPresented: $showRules) { RulesView() }
         .sheet(isPresented: $showStore) { StoreView() }
+        .fullScreenCover(isPresented: $showTutorial) {
+            TutorialView { showTutorial = false }
+        }
+        .alert("알림이 꺼져 있습니다", isPresented: $showReminderDenied) {
+            Button("설정 열기") { ReminderCenter.shared.openSystemSettings() }
+            Button("닫기", role: .cancel) {}
+        } message: {
+            Text("iPhone 설정에서 기억 포커의 알림을 허용해 주세요.")
+        }
         .onAppear { tick += 1 }
     }
 
@@ -568,6 +604,49 @@ struct MoreTab: View {
                 .foregroundStyle(Theme.inkSoft)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var alerts: some View {
+        MenuCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("소리와 알림")
+                    .font(.system(size: 20, weight: .bold, design: .serif))
+                    .foregroundStyle(Theme.ink)
+                Toggle(isOn: $soundOn) { toggleLabel("효과음", "무음 모드에서는 나지 않습니다") }
+                    .accessibilityIdentifier("toggle-sound")
+                    .onChange(of: soundOn) { _, on in if on { Sounds.play(.place) } }
+                Rectangle().fill(Theme.hairline).frame(height: 1)
+                Toggle(isOn: reminderBinding(\.dailyOn, set: ReminderCenter.shared.setDaily)) {
+                    toggleLabel("오늘의 퍼즐 알림", "매일 아침 9시")
+                }
+                .accessibilityIdentifier("toggle-daily")
+                Rectangle().fill(Theme.hairline).frame(height: 1)
+                Toggle(isOn: reminderBinding(\.heartsOn, set: ReminderCenter.shared.setHearts)) {
+                    toggleLabel("하트 알림", "거의 다 쓴 하트가 가득 차면")
+                }
+                .accessibilityIdentifier("toggle-hearts")
+            }
+            .toggleStyle(StampToggleStyle())
+        }
+    }
+
+    private func toggleLabel(_ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.system(.body, weight: .semibold))
+                .foregroundStyle(Theme.ink)
+            Text(detail)
+                .font(.caption)
+                .foregroundStyle(Theme.inkSoft)
+        }
+    }
+
+    private func reminderBinding(_ value: KeyPath<ReminderCenter, Bool>,
+                                 set: @escaping (Bool) async -> Bool) -> Binding<Bool> {
+        Binding(get: { ReminderCenter.shared[keyPath: value] },
+                set: { on in
+                    Task { if await !set(on) { showReminderDenied = true } }
+                })
     }
 
     private var settings: some View {

@@ -555,4 +555,109 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(element("hand-first").label.contains("Full House"), element("hand-first").label)
         shot("17 English result: \(status.label)")
     }
+
+    // MARK: - 1.3: 튜토리얼 · 알림 · 언어
+
+    private func relaunch(_ language: String = "ko", _ locale: String = "ko_KR", _ extra: [String] = []) {
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                               "-uiTestSeed", "3", "-memorizeTime", "3"] + extra
+        app.launch()
+    }
+
+    /// 첫 판 튜토리얼: 틀리면 다시 해 볼 수 있고, 맞히면 트리플
+    func test11_Tutorial() {
+        relaunch("ko", "ko_KR", ["-uiTestTutorial", "YES"])
+        let title = app.staticTexts["tutorial-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        shot("40 튜토리얼 외우기")
+        tapButton("다 외웠어요")
+        tapCards([0, 1])
+        shot("41 튜토리얼 고르기")
+        tapButton("선택 완료")
+        XCTAssertTrue(button(containing: "다시 해 보기").waitForExistence(timeout: 5))
+        shot("42 튜토리얼 틀림")
+        tapButton("다시 해 보기")
+        tapButton("다 외웠어요")
+        tapCards([0, 2])
+        tapButton("선택 완료")
+        XCTAssertTrue(app.staticTexts["트리플 완성!"].waitForExistence(timeout: 5))
+        shot("43 튜토리얼 성공")
+        tapButton("게임 시작하기")
+        XCTAssertTrue(app.buttons["tab-stages"].waitForExistence(timeout: 5))
+        XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+
+        // 더보기에서 다시 볼 수 있고 건너뛸 수 있다
+        openTab("더보기")
+        app.buttons["open-tutorial"].tap()
+        XCTAssertTrue(app.buttons["tutorial-skip"].waitForExistence(timeout: 5))
+        app.buttons["tutorial-skip"].tap()
+        XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+    }
+
+    /// 하트가 떨어지면 알림을 한 번 권하고, 더보기에서 켜고 끌 수 있다
+    func test12_SoundAndReminders() {
+        relaunch("ko", "ko_KR", ["-uiTestHearts", "1", "-uiTestReminderOffer", "YES", "-reminder.offered", "NO",
+                         "-stage.unlocked", "201"])
+        let stage = app.buttons["stage-201"]
+        XCTAssertTrue(stage.waitForExistence(timeout: 5))
+        stage.tap()
+        tapButton("카드 공개")
+        waitForStatus("카드 2장을 고르세요")
+        tapCards([0, 1])
+        tapButton("선택 완료")
+        waitForStatus("단계 실패")
+        let offer = app.alerts["알림을 받을까요?"]
+        XCTAssertTrue(offer.waitForExistence(timeout: 6))
+        shot("44 알림 권유")
+        offer.buttons["괜찮아요"].tap()
+
+        relaunch()
+        openTab("더보기")
+        let sound = element("toggle-sound")
+        XCTAssertTrue(sound.waitForExistence(timeout: 5))
+        let daily = element("toggle-daily")
+        daily.tap()
+        // 시스템 허용 창 (이미 허용했다면 뜨지 않는다)
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch
+        if system.waitForExistence(timeout: 5) { system.buttons.element(boundBy: 1).tap() }
+        let on = NSPredicate(format: "isSelected == true OR value == '1'")
+        expectation(for: on, evaluatedWith: daily)
+        waitForExpectations(timeout: 5)
+        shot("45 소리와 알림")
+        daily.tap()
+        expectation(for: NSCompoundPredicate(notPredicateWithSubpredicate: on), evaluatedWith: daily)
+        waitForExpectations(timeout: 5)
+    }
+
+    /// 일본어·중국어 번체: 주요 화면에 한글이 남아 있지 않은지
+    func test13_JapaneseAndChinese() {
+        for (language, locale) in [("ja", "ja_JP"), ("zh-Hant", "zh_TW")] {
+            relaunch(language, locale, ["-uiTestTutorial", "YES"])
+            XCTAssertTrue(app.staticTexts["tutorial-title"].waitForExistence(timeout: 10))
+            checkNoHangul("\(language) 튜토리얼")
+            app.buttons["tutorial-skip"].tap()
+            for tab in ["stages", "play", "versus", "more"] {
+                let button = app.buttons["tab-\(tab)"]
+                XCTAssertTrue(button.waitForExistence(timeout: 5))
+                button.tap()
+                sleep(1)
+                checkNoHangul("\(language) \(tab)")
+            }
+            app.buttons["tab-stages"].tap()
+            relaunch(language, locale, ["-uiTestHearts", "5", "-stage.unlocked", "201"])
+            XCTAssertTrue(app.buttons["stage-201"].waitForExistence(timeout: 5))
+            app.buttons["stage-201"].tap()
+            XCTAssertTrue(status.waitForExistence(timeout: 5))
+            checkNoHangul("\(language) 게임")
+        }
+    }
+
+    private func checkNoHangul(_ name: String) {
+        shot("50 " + name)
+        let korean = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label MATCHES %@", "(?s).*[가-힣].*")).allElementsBoundByIndex
+            .map(\.label).filter { $0 != "기억 포커" }
+        XCTAssertTrue(korean.isEmpty, "\(name)에 한글이 남아 있습니다: \(korean)")
+    }
 }
