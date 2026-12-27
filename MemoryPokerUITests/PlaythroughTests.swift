@@ -614,6 +614,7 @@ final class PlaythroughTests: XCTestCase {
 
         relaunch()
         openTab("더보기")
+        app.swipeUp()
         let sound = element("toggle-sound")
         XCTAssertTrue(sound.waitForExistence(timeout: 5))
         let daily = element("toggle-daily")

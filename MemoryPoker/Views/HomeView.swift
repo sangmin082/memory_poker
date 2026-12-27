@@ -510,9 +510,6 @@ struct MoreTab: View {
                 VStack(alignment: .leading, spacing: 14) {
                     TabHeader(title: "더보기")
                     stats
-                    settings
-                    alerts
-
                     Button {
                         showTutorial = true
                     } label: {
@@ -532,6 +529,9 @@ struct MoreTab: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text("규칙과 족보 보기"))
+
+                    settings
+                    alerts
 
                     Button {
                         showStore = true
