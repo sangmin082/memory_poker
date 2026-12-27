@@ -79,8 +79,9 @@ final class ReminderCenter {
             for (index, date) in ReminderPlan.dailyDates(now: now, doneToday: done).enumerated() {
                 let content = UNMutableNotificationContent()
                 content.title = String(localized: "오늘의 퍼즐이 열렸어요")
-                // 연속 기록은 다음 한 번까지만 이어진다
-                content.body = index == 0 && streak > 0
+                // 연속 기록이 아직 살아 있는 날에만 말한다 (오늘 했으면 내일, 안 했으면 오늘까지)
+                let keepsStreak = index == 0 && (done || Calendar.current.isDateInToday(date))
+                content.body = keepsStreak && streak > 0
                     ? String(localized: "연속 \(streak)일째 기록 중입니다. 오늘도 이어 가세요.")
                     : String(localized: "모두 같은 16장, 기회는 한 번뿐입니다.")
                 content.sound = .default

@@ -88,7 +88,7 @@ struct GameScreen: View {
             guard phase == .reveal else { return }
             ads.roundDidEnd()
             // 오늘의 퍼즐을 마쳤거나 하트가 떨어졌을 때 한 번만 알림을 권한다 (별점 창과 겹치지 않게)
-            if model.dailyNumber != nil || (model.stageNumber != nil && hearts.count == 0),
+            if model.dailyNumber != nil || (model.stageNumber != nil && HeartStore.load().count == 0),
                ReminderCenter.shared.shouldOffer {
                 Task {
                     try? await Task.sleep(for: .seconds(1.5))
