@@ -3,7 +3,7 @@
 App Store Connect에 그대로 붙여 넣을 값. 글자 수 제한은 괄호 안.
 
 대부분은 손으로 넣지 않아도 된다. Actions › **App Store Connect** 워크플로(`scripts/asc_release.py`)를
-`apply`로 돌리면 이 문서의 설명·새로운 기능·심사 메모·영어 문구, 인앱 결제(이름·가격·판매 국가·심사 스크린샷),
+`apply`로 돌리면 이 문서의 설명·새로운 기능·심사 메모·영어·일본어·중국어 번체 문구, 인앱 결제(이름·가격·판매 국가·심사 스크린샷),
 새 버전 생성, 빌드 연결, 연령 등급의 광고 항목을 맞춘다. `inspect`는 지금 상태만 보여 준다.
 API로 할 수 없는 **앱 개인정보 보호**, **버전에 인앱 결제 추가**, **심사 제출**만 사람이 한다.
 
@@ -137,8 +137,8 @@ AdMob에 등록한 실제 ID가 들어 있다.
 ■ 암기 위반
 기억력 대결이니까요. 카드가 공개된 동안 화면을 캡처하면 그 판은 몰수패, 화면 녹화 중에는 카드가 가려집니다.
 
-■ 규칙과 족보
-스트레이트 플러시부터 하이카드까지, 예시 카드와 함께 한 장으로 정리했습니다. 포커를 몰라도 바로 시작할 수 있습니다.
+■ 처음이라면
+카드 3장으로 해 보는 튜토리얼로 시작하세요. 스트레이트 플러시부터 하이카드까지, 족보도 예시 카드와 함께 한 장으로 정리했습니다. 포커를 몰라도 괜찮습니다.
 
 ■ 공개 시간 조절
 10초·20초·30초 중에 고르세요.
@@ -157,18 +157,13 @@ AdMob에 등록한 실제 ID가 들어 있다.
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능 (1.2.1)
+### 이 버전의 새로운 기능 (1.3)
 
 ```
-• 작은 부분을 다듬고 안정성을 높였습니다.
-• 1.2에서 바뀐 것: 아래 탭(단계 · 게임 · 대전 · 더보기)으로 정리한 홈, 관마다 들판·숲·단풍·눈 덮인 고개가 그려진 단계 지도, 240단계 도전과 하트, 빠른 1:1 대전.
-```
-
-영어:
-
-```
-• Small polish and stability improvements.
-• New in 1.2: a cleaner home with tabs (Stages · Play · Versus · More), a stage map that climbs from meadows through forests and autumn leaves to snowy peaks, 240 stages with hearts, and quick one-on-one matches.
+• 첫 판 튜토리얼: 카드 3장으로 직접 해 보며 규칙을 배웁니다. 더보기에서 언제든 다시 볼 수 있습니다.
+• 효과음: 카드를 뒤집고, 말을 놓고, 도장을 찍는 소리가 생겼습니다. 더보기에서 끌 수 있습니다.
+• 알림: 오늘의 퍼즐이 열리거나 하트가 다 차면 알려 드립니다. 원할 때만 켜세요.
+• 일본어와 중국어(번체)를 지원합니다.
 ```
 
 ### 앱 심사 정보 › 메모
@@ -188,7 +183,9 @@ More tab: stats, card reveal time, "규칙과 족보" (Rules) and "광고 제거
 
 How to play: 16 random cards are shown for 20 seconds, then turned face down. Three shared cards are revealed. The player taps 2 of the face-down cards from memory; those 2 cards plus the 3 shared cards form a five-card hand. The higher hand wins. Early stages use fewer cards (from 3).
 
-Because it is a memory game, taking a screenshot while the cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is also localized in English (switch the device language to English).
+Because it is a memory game, taking a screenshot while the cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is localized in Korean, English, Japanese and Traditional Chinese (switch the device language).
+
+New in 1.3: a short 3-card tutorial on first launch ("건너뛰기" skips it; "따라 하며 배우기" in the More tab replays it), sound effects, and optional reminders. Reminders are local notifications only (Daily Puzzle at 9 AM, hearts refilled), off by default, and can be turned on or off in the More tab. The system permission prompt appears only after the player chooses to turn them on.
 ```
 
 - 로그인 필요: 아니요 (데모 계정 없음)
@@ -202,17 +199,28 @@ Because it is a memory game, taking a screenshot while the cards are face up end
 ### 스크린샷
 
 - iPhone 6.9" (1320×2868) 6장: Actions → **Store screenshots** 실행 후 아티팩트 `store-screenshots`
-  (단계 지도 / 게임 탭 / 16장 외우기 / 말 놓기 / 공개와 승패 / 규칙과 족보, 한국어·영어)
-- `upload_version`에 버전(예: 1.2.1)을 적어 실행하면 App Store Connect의 한국어·영어 스크린샷을 새것으로 바꾼다
+  (단계 지도 / 게임 탭 / 16장 외우기 / 말 놓기 / 공개와 승패 / 규칙과 족보, 한국어·영어·일본어·중국어 번체)
+- `upload_version`에 버전(예: 1.3)을 적어 실행하면 App Store Connect의 모든 언어 스크린샷을 새것으로 바꾼다
 - 6.9"를 올리면 작은 iPhone 크기는 자동으로 축소해 쓰므로 따로 올리지 않아도 됨
 - iPad는 지원하지 않으므로 필요 없음
 
-## 영어 (선택: 현지화 추가 › 영어(미국))
+## 영어
 
 | 항목 | 값 |
 |---|---|
-| 이름 | Memory Poker: 16 Cards ("Memory Poker"는 이미 다른 앱이 써서 등록되지 않았다) |
+| 이름 | Memory Poker: 16 Cards |
 | 부제 | Memory meets poker hands |
+
+("Memory Poker"는 이미 다른 앱이 써서 등록되지 않았다)
+
+새로운 기능:
+
+```
+• Tutorial: learn the rules by playing a short round with 3 cards. Replay it anytime from More.
+• Sound effects for flipping cards, placing markers and stamping cleared stages. You can turn them off in More.
+• Reminders: get a nudge when the Daily Puzzle opens or your hearts are full. Only if you want them.
+• Now in Japanese and Traditional Chinese.
+```
 
 프로모션 텍스트:
 
@@ -250,8 +258,8 @@ Use Quick match to play whoever is waiting right now, or create a room and send 
 ■ Memory violations
 It's a memory contest: a screenshot while the cards are face up forfeits the round, and cards are hidden during screen recording.
 
-■ Rules & Rankings
-Every hand from straight flush to high card on one page, with example cards. No poker experience needed.
+■ New to poker?
+Start with a short tutorial that uses just 3 cards. Every hand from straight flush to high card is on one page, with example cards. No poker experience needed.
 
 ■ Reveal time
 Choose 10, 20 or 30 seconds.
@@ -268,4 +276,148 @@ No account · No ads while memorizing · Remove Ads available
 
 ```
 poker,memory,cards,brain,training,concentration,hand rankings,two player,online,puzzle,holdem
+```
+
+## 일본어
+
+| 항목 | 값 |
+|---|---|
+| 이름 | 記憶ポーカー |
+| 부제 | 16枚を覚えて最高の役を作ろう |
+
+새로운 기능:
+
+```
+• 日本語に対応しました。
+• チュートリアル: カード3枚で遊びながらルールを覚えられます。「その他」からいつでも見直せます。
+• 効果音: カードをめくる音、コマを置く音、スタンプの音が加わりました。「その他」でオフにできます。
+• 通知: 今日のパズルが始まったときや、ハートが満タンになったときにお知らせします。必要なときだけオンにしてください。
+```
+
+프로모션 텍스트:
+
+```
+20秒で16枚を覚えましょう。そのあと共有カード3枚が現れます。記憶だけを頼りに2枚を選び、一番高い役を作ったほうが勝ちです。
+```
+
+설명:
+
+```
+記憶力とポーカーの役が出会うカードゲーム。
+
+52枚のうち16枚が20秒間だけ公開されます。どこに何があるかを覚えましょう。カードが伏せられると、共有カード3枚が現れます。ここからは記憶だけが頼り。2枚の場所にコマを置いてください。選んだ2枚と共有カード3枚、合わせて5枚でより高い役を作ったほうが勝ちです。
+
+共有カードが現れるのは、カードが伏せられたあと。どのカードが必要になるかわからないので、16枚すべてを覚える必要があります。
+
+■ 今日のパズル
+毎日、全員が同じ16枚で競います。1日1回、やり直しなし。結果を友だちに送って、連続記録を伸ばしましょう。
+
+■ ステージ
+全240ステージ。カード3枚から始めて16枚まで、6つの関門を下から上へ登ります。各関門の後半20ステージは時間が半分になり、進むほど目標は最高の役に近づきます。10ステージごとにコンピューターのボスが待っています。クリアしたステージには赤いスタンプが押されます。
+
+■ 練習
+ひとりで「最高の役」を探しましょう。公開のときに一番高い役に星が付くので、何を見落としたかがすぐにわかります。
+
+■ コンピューター対戦
+やさしい・ふつう・むずかしいの3人の相手。コンピューターも人のようにカードを忘れたり、取り違えたりします。難しいほど記憶力がよくなります。
+
+■ ふたりで遊ぶ
+1台のデバイスでふたり対戦。一緒に覚えて、交代で選びます。デバイスを渡すとき、前の人のコマは隠れます。
+
+■ オンライン対戦
+「クイック対戦」で待っている人とすぐに対戦するか、ルームを作って6文字のコードを友だちに送りましょう。それぞれのデバイスで、同じカードを同時に覚えて競います。会員登録はいりません。
+
+■ 画面の撮影は反則
+記憶力の勝負なので、カードが公開されている間に画面を撮影するとその勝負は負けになります。画面収録中はカードが隠れます。
+
+■ はじめての方へ
+カード3枚のチュートリアルから始められます。ストレートフラッシュからハイカードまで、役も例のカード付きで1ページにまとめました。ポーカーを知らなくても大丈夫です。
+
+■ カードを見る時間
+10秒・20秒・30秒から選べます。
+
+■ ヒントと見直し
+迷ったらヒントを。練習とコンピューター対戦で、最高の役に入るカード1枚の場所を教えます。広告を見ると、16枚を10秒間もう一度見ることもできます。ヒントや見直しを使った勝負は戦績に入りません。
+
+お金もチップもベットもありません。記憶力だけの勝負です。
+
+会員登録なし · 覚えている間は広告なし · 広告の削除を購入可能
+```
+
+키워드:
+
+```
+ポーカー,記憶力,暗記,トランプ,カードゲーム,脳トレ,神経衰弱,役,集中力,2人,オンライン,パズル,対戦,頭脳,暇つぶし
+```
+
+## 중국어 번체
+
+| 항목 | 값 |
+|---|---|
+| 이름 | 記憶撲克 |
+| 부제 | 記住 16 張牌，組出最大牌型 |
+
+새로운 기능:
+
+```
+• 新增繁體中文。
+• 新手教學：用 3 張牌實際玩一局，輕鬆學會規則。可隨時在「更多」中重看。
+• 音效：翻牌、放棋子、蓋章都有聲音了。可在「更多」中關閉。
+• 通知：每日謎題開放或愛心補滿時提醒你。需要時再開啟即可。
+```
+
+프로모션 텍스트:
+
+```
+用 20 秒記住 16 張牌，接著翻開 3 張公共牌。只靠記憶選出 2 張，組出最大牌型的人獲勝。
+```
+
+설명:
+
+```
+結合記憶力與撲克牌型的卡牌遊戲。
+
+從 52 張牌中翻開 16 張，只顯示 20 秒。請記住每張牌的位置。牌蓋上後，會翻開 3 張公共牌。接下來只能靠記憶，在 2 張牌的位置放上棋子。你選的 2 張加上 3 張公共牌，用這 5 張組出較大牌型的一方獲勝。
+
+公共牌要等牌蓋上後才會出現。你不知道會需要哪一張，所以 16 張都得記住。
+
+■ 每日謎題
+每天大家都用相同的 16 張牌較量。一天一次，不能重來。把結果傳給朋友，延續你的連續紀錄。
+
+■ 闖關挑戰
+共 240 關。從 3 張牌開始，一路到 16 張，由下往上攀登六道關門。每道關門的後 20 關時間減半，越往上目標越接近最佳牌型。每 10 關有一位電腦頭目等著你。通過的關卡會蓋上紅色印章。
+
+■ 練習
+獨自尋找該局的「最佳牌型」。翻牌時最大的牌型會標上星號，馬上就知道漏看了什麼。
+
+■ 電腦對戰
+簡單、普通、困難三位對手。電腦也會像人一樣忘記或記錯牌，難度越高記憶力越好。
+
+■ 雙人同樂
+一台裝置兩人玩。一起記牌，輪流選牌。交接裝置時，前一位玩家的棋子會隱藏起來。
+
+■ 線上對戰
+用「快速對戰」立即與等待中的玩家較量，或建立房間，把 6 位代碼傳給朋友。各自在自己的裝置上，同時記住相同的牌。不需要註冊帳號。
+
+■ 截圖算違規
+這是記憶力的較量。翻牌期間截圖，該局判負；螢幕錄製時牌會被遮住。
+
+■ 第一次玩？
+從只有 3 張牌的教學開始。從同花順到高牌，所有牌型都附上範例，整理在同一頁。不懂撲克也沒問題。
+
+■ 翻牌時間
+可選 10 秒、20 秒或 30 秒。
+
+■ 提示與重看
+卡住時可以使用提示。在練習與電腦對戰中，提示會告訴你最佳牌型中一張牌的位置。觀看廣告還能再看 16 張牌 10 秒。使用提示或重看的牌局不計入戰績。
+
+沒有金錢、籌碼或下注，只有記憶力的較量。
+
+不需註冊 · 記牌時沒有廣告 · 可購買移除廣告
+```
+
+키워드:
+
+```
+撲克,記憶力,記憶,撲克牌,卡牌,益智,腦力,訓練,牌型,專注力,雙人,線上,謎題,對戰,翻牌
 ```

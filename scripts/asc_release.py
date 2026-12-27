@@ -7,7 +7,7 @@
      심사용 스크린샷, 심사 메모
   2. 앱 버전: 버전 만들기, 새로운 기능·설명(docs/APP_STORE.md), 빌드 연결, 앱 심사 메모
   3. 연령 등급 설문에 '광고' 항목이 있으면 '예'로
-  4. 영어(en-US) 현지화가 없으면 추가: 이름·부제·설명·키워드·스크린샷
+  4. 영어·일본어·중국어 번체 현지화가 없으면 추가: 이름·부제·설명·키워드·스크린샷
 
 사람이 해야 하는 일은 하지 않는다: 앱 개인정보 보호(API가 없음), 유료 앱 계약, 심사 제출.
 연락처 같은 개인정보는 로그에 찍지 않는다.
@@ -43,8 +43,21 @@ IAP_REVIEW_NOTE = (
     "the home-screen banner and the full-screen ads between rounds."
 )
 IAP_SCREENSHOT = os.path.join(ROOT, "scripts", "assets", "iap-review-remove-ads.png")
-EN_SCREENSHOTS = os.path.join(ROOT, "scripts", "assets", "screenshots", "en")
-EN_NAME_FALLBACKS = ["Memory Poker: 16 Cards", "Memory Poker - Card Memory"]
+# 한국어 말고 지원하는 언어: 문서의 절 제목, 이름이 이미 쓰이고 있을 때 대신 쓸 이름
+LOCALES = {
+    "en-US": ("영어", ["Memory Poker: 16 Cards", "Memory Poker - Card Memory"]),
+    "ja": ("일본어", ["記憶ポーカー：16枚のカード", "記憶ポーカー - トランプ記憶ゲーム"]),
+    "zh-Hant": ("중국어 번체", ["記憶撲克：16 張牌", "記憶撲克 - 記憶力卡牌遊戲"]),
+}
+
+
+def doc_locale(locale):
+    """App Store Connect의 언어 코드 → 문서에서 쓰는 언어 코드 (en-GB도 en-US 문구를 쓴다)"""
+    if locale.startswith("ko"):
+        return "ko"
+    return next((code for code in LOCALES if locale.split("-")[0] == code.split("-")[0]
+                 and (code != "zh-Hant" or locale == code)), None)
+
 
 EDITABLE_VERSION_STATES = {
     "PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY",
@@ -136,33 +149,30 @@ def store_texts():
         blocks = re.findall(r"```\n(.*?)\n```", text[at:], re.S)
         return blocks[nth].strip()
 
-    english = text.index("## 영어")
-
     def table_value(label, start):
         line = re.search(r"^\| " + re.escape(label) + r" \| (.+?) \|$", text[start:], re.M)
         return line.group(1).strip()
 
-    texts = {
-        "ko": {
-            "description": block("### 설명 (4000)"),
-            "whatsNew": block("### 이 버전의 새로운 기능"),
-        },
-        "en": {
-            "description": block("설명:", start=english),
-            "whatsNew": block("### 이 버전의 새로운 기능", nth=1),
-        },
-        "reviewNotes": block("### 앱 심사 정보 › 메모"),
-        "enInfo": {
-            "name": table_value("이름", english),
-            "subtitle": table_value("부제", english),
-            "promotionalText": block("프로모션 텍스트:", start=english),
-            "keywords": block("키워드:", start=english),
-        },
-    }
-    for key, value in [("ko.description", texts["ko"]["description"]), ("en.description", texts["en"]["description"]),
-                       ("reviewNotes", texts["reviewNotes"])]:
-        if len(value) > 4000:
-            raise SystemExit(f"{key}가 4000자를 넘습니다 ({len(value)}자)")
+    texts = {"versions": {"ko": {
+        "description": block("### 설명 (4000)"),
+        "whatsNew": block("### 이 버전의 새로운 기능"),
+    }}, "info": {}, "reviewNotes": block("### 앱 심사 정보 › 메모")}
+    for code, (title, _) in LOCALES.items():
+        start = text.index(f"\n## {title}\n")
+        texts["versions"][code] = {
+            "description": block("설명:", start=start),
+            "whatsNew": block("새로운 기능:", start=start),
+            "promotionalText": block("프로모션 텍스트:", start=start),
+            "keywords": block("키워드:", start=start),
+        }
+        texts["info"][code] = {"name": table_value("이름", start), "subtitle": table_value("부제", start)}
+
+    limits = {"description": 4000, "whatsNew": 4000, "promotionalText": 170, "keywords": 100, "name": 30, "subtitle": 30}
+    fields = [(f"{code}.{k}", v, limits[k]) for part in ("versions", "info") for code, kv in texts[part].items()
+              for k, v in kv.items()] + [("reviewNotes", texts["reviewNotes"], 4000)]
+    for name, value, limit in fields:
+        if len(value) > limit:
+            raise SystemExit(f"{name}가 {limit}자를 넘습니다 ({len(value)}자)")
     return texts
 
 
@@ -548,7 +558,7 @@ def ensure_version_texts(version_id, texts):
     done = []
     for loc in get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations"):
         locale = loc["attributes"]["locale"]
-        lang = "ko" if locale.startswith("ko") else "en" if locale.startswith("en") else None
+        lang = doc_locale(locale)
         if not lang:
             done.append(f"{locale} 건너뜀")
             continue
@@ -664,45 +674,45 @@ def editable_app_info(app_id):
     return editable[0]
 
 
-def ensure_english_info(app_id, info_texts):
+def ensure_info(app_id, code, info_texts):
     info = editable_app_info(app_id)
     locs = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appInfos/{info['id']}/appInfoLocalizations")}
     korean = next((l for locale, l in locs.items() if locale.startswith("ko")), None)
-    english = next((l for locale, l in locs.items() if locale.startswith("en")), None)
-    names = [info_texts["name"]] + EN_NAME_FALLBACKS
+    mine = next((l for locale, l in locs.items() if doc_locale(locale) == code), None)
+    names = [info_texts["name"]] + LOCALES[code][1]
 
-    if english is None:
+    if mine is None:
         privacy = (korean or {}).get("attributes", {}).get("privacyPolicyUrl")
         last_error = None
         for name in names:
             try:
                 call("POST", "/v1/appInfoLocalizations", body={"data": {
                     "type": "appInfoLocalizations",
-                    "attributes": {"locale": "en-US", "name": name, "subtitle": info_texts["subtitle"],
+                    "attributes": {"locale": code, "name": name, "subtitle": info_texts["subtitle"],
                                    "privacyPolicyUrl": privacy},
                     "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}},
                 }})
-                return f"en-US 만듦: '{name}' / '{info_texts['subtitle']}'"
+                return f"{code} 만듦: '{name}' / '{info_texts['subtitle']}'"
             except ApiError as e:
                 last_error = e
                 if "→ 409" not in str(e) or "subtitle" in str(e):
                     raise
         raise last_error
 
-    # 영어 버전 문구를 만들면 이름이 한국어로 복사되어 생기므로 영어로 고친다
-    ea = english["attributes"]
+    # 버전 문구를 먼저 만들면 이름이 한국어로 복사되어 생기므로 고친다
+    ea = mine["attributes"]
     done = []
     if ea.get("subtitle") != info_texts["subtitle"]:
-        call("PATCH", f"/v1/appInfoLocalizations/{english['id']}", body={"data": {
-            "type": "appInfoLocalizations", "id": english["id"], "attributes": {"subtitle": info_texts["subtitle"]},
+        call("PATCH", f"/v1/appInfoLocalizations/{mine['id']}", body={"data": {
+            "type": "appInfoLocalizations", "id": mine["id"], "attributes": {"subtitle": info_texts["subtitle"]},
         }})
         done.append(f"부제 '{info_texts['subtitle']}'")
     if ea.get("name") not in names:
         last_error = None
         for name in names:
             try:
-                call("PATCH", f"/v1/appInfoLocalizations/{english['id']}", body={"data": {
-                    "type": "appInfoLocalizations", "id": english["id"], "attributes": {"name": name},
+                call("PATCH", f"/v1/appInfoLocalizations/{mine['id']}", body={"data": {
+                    "type": "appInfoLocalizations", "id": mine["id"], "attributes": {"name": name},
                 }})
                 done.append(f"이름 '{name}'")
                 last_error = None
@@ -716,60 +726,23 @@ def ensure_english_info(app_id, info_texts):
     return ", ".join(done) or f"그대로 ('{ea.get('name')}' / '{ea.get('subtitle')}')"
 
 
-def ensure_english_version(version_id, texts):
+def ensure_version_locale(version_id, code, texts):
+    """버전에 이 언어가 없으면 문구를 만든다. 스크린샷은 store-screenshots 워크플로가 올린다."""
     locs = get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
-    english = next((l for l in locs if l["attributes"]["locale"].startswith("en")), None)
+    if any(doc_locale(l["attributes"]["locale"]) == code for l in locs):
+        return "있음"
     korean = next((l for l in locs if l["attributes"]["locale"].startswith("ko")), None)
-    done = []
-    if not english:
-        ka = (korean or {}).get("attributes", {})
-        res = call("POST", "/v1/appStoreVersionLocalizations", body={"data": {
-            "type": "appStoreVersionLocalizations",
-            "attributes": {
-                "locale": "en-US",
-                "description": texts["en"]["description"],
-                "whatsNew": texts["en"]["whatsNew"],
-                "keywords": texts["enInfo"]["keywords"],
-                "promotionalText": texts["enInfo"]["promotionalText"],
-                "supportUrl": ka.get("supportUrl"),
-                "marketingUrl": ka.get("marketingUrl"),
-            },
-            "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}},
-        }})
-        english = res["data"]
-        done.append("문구 만듦")
-    else:
-        done.append("문구 있음")
-
-    # 스크린샷: 한국어와 같은 화면 크기 칸에 영어 스크린샷을 올린다
-    sets = get_all(f"/v1/appStoreVersionLocalizations/{english['id']}/appScreenshotSets")
-    filled = [s for s in sets if get_all(f"/v1/appScreenshotSets/{s['id']}/appScreenshots")]
-    if filled:
-        done.append("스크린샷 있음")
-        return ", ".join(done)
-    display_type = "APP_IPHONE_67"
-    if korean:
-        for s in get_all(f"/v1/appStoreVersionLocalizations/{korean['id']}/appScreenshotSets"):
-            display_type = s["attributes"]["screenshotDisplayType"]
-            break
-    target = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == display_type), None)
-    if not target:
-        target = call("POST", "/v1/appScreenshotSets", body={"data": {
-            "type": "appScreenshotSets",
-            "attributes": {"screenshotDisplayType": display_type},
-            "relationships": {"appStoreVersionLocalization": {
-                "data": {"type": "appStoreVersionLocalizations", "id": english["id"]}}},
-        }})["data"]
-    files = sorted(f for f in os.listdir(EN_SCREENSHOTS) if f.endswith(".png"))
-    for name in files:
-        upload_asset("/v1/appScreenshots", "appScreenshots", "appScreenshotSet", "appScreenshotSets",
-                     target["id"], os.path.join(EN_SCREENSHOTS, name))
-    done.append(f"스크린샷 {len(files)}장 ({display_type})")
-    return ", ".join(done)
+    ka = (korean or {}).get("attributes", {})
+    call("POST", "/v1/appStoreVersionLocalizations", body={"data": {
+        "type": "appStoreVersionLocalizations",
+        "attributes": {"locale": code, **texts, "supportUrl": ka.get("supportUrl"), "marketingUrl": ka.get("marketingUrl")},
+        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}},
+    }})
+    return "만듦"
 
 
 def replace_screenshots(app_id, version_string, shots_dir):
-    """한국어·영어 스크린샷을 shots_dir/ko, shots_dir/en 의 png(이름순)로 모두 바꾼다."""
+    """언어마다 스크린샷을 shots_dir/<언어>의 png(이름순)로 모두 바꾼다."""
     version = next((v for v in versions_of(app_id) if v["attributes"]["versionString"] == version_string), None)
     if not version:
         raise ApiError(f"{version_string} 버전이 없습니다")
@@ -779,7 +752,8 @@ def replace_screenshots(app_id, version_string, shots_dir):
     done = []
     for loc in get_all(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
         locale = loc["attributes"]["locale"]
-        lang = "ko" if locale.startswith("ko") else "en" if locale.startswith("en") else None
+        lang = doc_locale(locale)
+        lang = "en" if lang == "en-US" else lang
         folder = os.path.join(shots_dir, lang) if lang else None
         if not folder or not os.path.isdir(folder):
             done.append(f"{locale} 건너뜀")
@@ -826,13 +800,14 @@ def apply(app, version_string, krw):
     version = step(f"버전 {version_string}", ensure_version, app_id, version_string)
     if version:
         version_id = version[0]
+        for code, (title, _) in LOCALES.items():
+            step(f"{title} 앱 이름·부제", ensure_info, app_id, code, texts["info"][code])
+            step(f"{title} 버전 문구", ensure_version_locale, version_id, code, texts["versions"][code])
         step("새로운 기능·설명", ensure_version_texts, version_id,
-             {"ko": texts["ko"], "en": texts["en"]})
+             texts["versions"])
         step("빌드 연결", ensure_build, app_id, version_id, version_string)
         step("앱 심사 메모", ensure_review_detail, app_id, version_id, texts["reviewNotes"])
         step("연령 등급", ensure_age_rating_ads, app_id)
-        step("영어 앱 이름·부제", ensure_english_info, app_id, texts["enInfo"])
-        step("영어 설명·스크린샷", ensure_english_version, version_id, texts)
 
     lines = [f"## App Store Connect: {app['attributes'].get('name')} {version_string}", "",
              "| | 단계 | 결과 |", "|---|---|---|"]
