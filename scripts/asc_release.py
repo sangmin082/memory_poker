@@ -105,6 +105,11 @@ def call(method, path, params=None, body=None):
                 if err.get("source"):
                     text += f" {err['source']}"
                 parts.append(text)
+                # 심사 제출이 막힌 진짜 이유는 여기에 들어 있다
+                for where, linked in ((err.get("meta") or {}).get("associatedErrors") or {}).items():
+                    for sub in linked:
+                        source = sub.get("source") or ""
+                        parts.append(f"[{where}] {sub.get('code')}: {sub.get('detail') or sub.get('title')} {source}")
             detail = " | ".join(parts) or detail
         except ValueError:
             pass
@@ -272,7 +277,7 @@ def inspect(app, version_string):
         for loc in get_all(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations"):
             la = loc["attributes"]
             print(f"  · {la.get('locale')}: whatsNew={short(la.get('whatsNew'))} description={len(la.get('description') or '')}자 "
-                  f"keywords={len(la.get('keywords') or '')}자")
+                  f"keywords={len(la.get('keywords') or '')}자 supportUrl={'있음' if la.get('supportUrl') else '없음'}")
             for shot_set in get_all(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets"):
                 count = len(get_all(f"/v1/appScreenshotSets/{shot_set['id']}/appScreenshots"))
                 print(f"     스크린샷 {shot_set['attributes'].get('screenshotDisplayType')}: {count}장")
@@ -729,13 +734,22 @@ def ensure_info(app_id, code, info_texts):
 def ensure_version_locale(version_id, code, texts):
     """버전에 이 언어가 없으면 문구를 만든다. 스크린샷은 store-screenshots 워크플로가 올린다."""
     locs = get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
-    if any(doc_locale(l["attributes"]["locale"]) == code for l in locs):
-        return "있음"
     korean = next((l for l in locs if l["attributes"]["locale"].startswith("ko")), None)
     ka = (korean or {}).get("attributes", {})
+    urls = {k: ka[k] for k in ("supportUrl", "marketingUrl") if ka.get(k)}
+    mine = next((l for l in locs if doc_locale(l["attributes"]["locale"]) == code), None)
+    if mine:
+        # 앱 이름을 먼저 만들면 URL이 빈 채로 저절로 생긴다. 지원 URL이 없으면 심사에 낼 수 없다.
+        missing = {k: v for k, v in urls.items() if not mine["attributes"].get(k)}
+        if not missing:
+            return "있음"
+        call("PATCH", f"/v1/appStoreVersionLocalizations/{mine['id']}", body={"data": {
+            "type": "appStoreVersionLocalizations", "id": mine["id"], "attributes": missing,
+        }})
+        return "채움: " + "·".join(missing)
     call("POST", "/v1/appStoreVersionLocalizations", body={"data": {
         "type": "appStoreVersionLocalizations",
-        "attributes": {"locale": code, **texts, "supportUrl": ka.get("supportUrl"), "marketingUrl": ka.get("marketingUrl")},
+        "attributes": {"locale": code, **texts, **urls},
         "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}},
     }})
     return "만듦"
