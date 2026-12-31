@@ -4470,7 +4470,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "まだプレイしていません"
+            "value" : "未プレイ"
           }
         },
         "zh-Hant" : {

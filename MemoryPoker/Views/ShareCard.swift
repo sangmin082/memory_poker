@@ -72,6 +72,7 @@ struct ShareCard: View {
                 Text("완벽")
                     .font(.system(size: 34, weight: .black, design: .serif))
                     .foregroundStyle(Theme.paper)
+                    .fixedSize()
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                     .background(

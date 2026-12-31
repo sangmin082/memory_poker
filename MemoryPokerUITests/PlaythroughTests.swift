@@ -377,7 +377,8 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertFalse(button(containing: "카드 공개").exists, "같은 날 다시 할 수 없어야 합니다")
         shot("34 오늘의 퍼즐 기록")
         app.buttons["daily-share"].tap()
-        sleep(2)
+        let sheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(sheet.waitForExistence(timeout: 20), "공유 창이 뜨지 않았습니다")
         shot("34b 결과 그림 공유")
     }
 
@@ -676,9 +677,9 @@ final class PlaythroughTests: XCTestCase {
     func test15_GameCenterSignedOut() {
         relaunch()
         openTab("더보기")
-        shot("61 더보기")
         let card = app.buttons["open-gamecenter"]
         XCTAssertTrue(card.waitForExistence(timeout: 5))
+        shot("61 더보기")
         card.tap()
         let alert = app.alerts["Game Center에 로그인해 주세요"]
         XCTAssertTrue(alert.waitForExistence(timeout: 5))
