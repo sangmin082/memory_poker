@@ -281,6 +281,7 @@ def inspect(app, version_string):
             for shot_set in get_all(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets"):
                 count = len(get_all(f"/v1/appScreenshotSets/{shot_set['id']}/appScreenshots"))
                 print(f"     스크린샷 {shot_set['attributes'].get('screenshotDisplayType')}: {count}장")
+        inspect_game_center(app["id"], v["id"])
         build = related(get_or_none(f"/v1/appStoreVersions/{v['id']}/build"))
         print(f"  연결된 빌드: {build['attributes']['version'] if build else '없음'}")
         detail = related(get_or_none(f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail"))
@@ -859,6 +860,23 @@ def game_center_items(app_id):
                 if version["attributes"].get("state") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED"):
                     found.append((relation, versions, version["id"]))
     return found
+
+
+def inspect_game_center(app_id, version_id):
+    detail = game_center_detail(app_id)
+    if not detail:
+        print("  Game Center: 없음")
+        return
+    linked = related(get_or_none(f"/v1/appStoreVersions/{version_id}/gameCenterAppVersion"))
+    print(f"  Game Center: 이 버전에서 {'켜짐' if linked and linked['attributes'].get('enabled') else '꺼짐'}")
+    for title, (kind, versions, localizations, _, key) in GAME_CENTER_KINDS.items():
+        for item in get_all(f"/v1/gameCenterDetails/{detail['id']}/{kind}V2"):
+            version = get_all(f"/v2/{kind}/{item['id']}/versions")[0]
+            locs = get_all(f"/v2/{versions}/{version['id']}/localizations")
+            images = [related(get_or_none(f"/v2/{localizations}/{l['id']}/image")) for l in locs] if key == "achievements" else []
+            states = {((i or {}).get("attributes", {}).get("assetDeliveryState") or {}).get("state", "없음") for i in images}
+            print(f"   {title} {item['attributes']['referenceName']}: {version['attributes'].get('state')} "
+                  f"언어 {len(locs)}개" + (f" 그림 {len(images)}장 {'·'.join(sorted(states))}" if images else ""))
 
 
 def replace_screenshots(app_id, version_string, shots_dir):
