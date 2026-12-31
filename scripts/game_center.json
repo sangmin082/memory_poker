@@ -1,0 +1,314 @@
+{
+ "leaderboards": [
+  {
+   "id": "com.memorypoker.game.lb.streak",
+   "ref": "Puzzle streak",
+   "name": {
+    "ko": "오늘의 퍼즐 최장 연속",
+    "en-US": "Longest Daily Puzzle Streak",
+    "ja": "今日のパズル 最長連続",
+    "zh-Hant": "每日謎題最長連續"
+   },
+   "suffix": {
+    "ko": "일",
+    "en-US": " days",
+    "ja": "日",
+    "zh-Hant": " 天"
+   },
+   "suffixSingular": {
+    "ko": "일",
+    "en-US": " day",
+    "ja": "日",
+    "zh-Hant": " 天"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.lb.stars",
+   "ref": "Stage stars",
+   "name": {
+    "ko": "단계 도전 별",
+    "en-US": "Stage Stars",
+    "ja": "ステージの星",
+    "zh-Hant": "闖關星星"
+   },
+   "suffix": {
+    "ko": "개",
+    "en-US": " stars",
+    "ja": "個",
+    "zh-Hant": " 顆"
+   },
+   "suffixSingular": {
+    "ko": "개",
+    "en-US": " star",
+    "ja": "個",
+    "zh-Hant": " 顆"
+   }
+  }
+ ],
+ "achievements": [
+  {
+   "id": "com.memorypoker.game.ach.firststage",
+   "ref": "firststage",
+   "image": "firststage.png",
+   "points": 5,
+   "name": {
+    "ko": "첫 도장",
+    "en-US": "First Stamp",
+    "ja": "最初のスタンプ",
+    "zh-Hant": "第一枚印章"
+   },
+   "before": {
+    "ko": "첫 단계를 깨세요",
+    "en-US": "Clear your first stage",
+    "ja": "最初のステージをクリアしよう",
+    "zh-Hant": "通過第一關"
+   },
+   "after": {
+    "ko": "첫 단계를 깼습니다",
+    "en-US": "Cleared your first stage",
+    "ja": "最初のステージをクリアした",
+    "zh-Hant": "已通過第一關"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate1",
+   "ref": "gate1",
+   "image": "gate1.png",
+   "points": 20,
+   "name": {
+    "ko": "제1관 돌파",
+    "en-US": "Gate 1 Cleared",
+    "ja": "第1関門 突破",
+    "zh-Hant": "突破第 1 道關門"
+   },
+   "before": {
+    "ko": "카드 3장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 3-card gate",
+    "ja": "カード3枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 3 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 3장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 3-card gate",
+    "ja": "カード3枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 3 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate2",
+   "ref": "gate2",
+   "image": "gate2.png",
+   "points": 30,
+   "name": {
+    "ko": "제2관 돌파",
+    "en-US": "Gate 2 Cleared",
+    "ja": "第2関門 突破",
+    "zh-Hant": "突破第 2 道關門"
+   },
+   "before": {
+    "ko": "카드 4장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 4-card gate",
+    "ja": "カード4枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 4 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 4장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 4-card gate",
+    "ja": "カード4枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 4 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate3",
+   "ref": "gate3",
+   "image": "gate3.png",
+   "points": 50,
+   "name": {
+    "ko": "제3관 돌파",
+    "en-US": "Gate 3 Cleared",
+    "ja": "第3関門 突破",
+    "zh-Hant": "突破第 3 道關門"
+   },
+   "before": {
+    "ko": "카드 6장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 6-card gate",
+    "ja": "カード6枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 6 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 6장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 6-card gate",
+    "ja": "カード6枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 6 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate4",
+   "ref": "gate4",
+   "image": "gate4.png",
+   "points": 80,
+   "name": {
+    "ko": "제4관 돌파",
+    "en-US": "Gate 4 Cleared",
+    "ja": "第4関門 突破",
+    "zh-Hant": "突破第 4 道關門"
+   },
+   "before": {
+    "ko": "카드 8장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 8-card gate",
+    "ja": "カード8枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 8 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 8장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 8-card gate",
+    "ja": "カード8枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 8 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate5",
+   "ref": "gate5",
+   "image": "gate5.png",
+   "points": 100,
+   "name": {
+    "ko": "제5관 돌파",
+    "en-US": "Gate 5 Cleared",
+    "ja": "第5関門 突破",
+    "zh-Hant": "突破第 5 道關門"
+   },
+   "before": {
+    "ko": "카드 12장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 12-card gate",
+    "ja": "カード12枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 12 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 12장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 12-card gate",
+    "ja": "カード12枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 12 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.gate6",
+   "ref": "gate6",
+   "image": "gate6.png",
+   "points": 100,
+   "name": {
+    "ko": "제6관 돌파",
+    "en-US": "Gate 6 Cleared",
+    "ja": "第6関門 突破",
+    "zh-Hant": "突破第 6 道關門"
+   },
+   "before": {
+    "ko": "카드 16장의 관을 모두 깨세요",
+    "en-US": "Clear every stage of the 16-card gate",
+    "ja": "カード16枚の関門をすべてクリアしよう",
+    "zh-Hant": "通過 16 張牌關門的所有關卡"
+   },
+   "after": {
+    "ko": "카드 16장의 관을 모두 깼습니다",
+    "en-US": "Cleared every stage of the 16-card gate",
+    "ja": "カード16枚の関門をすべてクリアした",
+    "zh-Hant": "已通過 16 張牌關門的所有關卡"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.streak7",
+   "ref": "streak7",
+   "image": "streak7.png",
+   "points": 50,
+   "name": {
+    "ko": "7일 연속",
+    "en-US": "7-Day Streak",
+    "ja": "7日連続",
+    "zh-Hant": "連續 7 天"
+   },
+   "before": {
+    "ko": "오늘의 퍼즐을 7일 연속으로 하세요",
+    "en-US": "Play the Daily Puzzle 7 days in a row",
+    "ja": "今日のパズルを7日連続でプレイしよう",
+    "zh-Hant": "連續 7 天挑戰每日謎題"
+   },
+   "after": {
+    "ko": "오늘의 퍼즐을 7일 연속으로 했습니다",
+    "en-US": "Played the Daily Puzzle 7 days in a row",
+    "ja": "今日のパズルを7日連続でプレイした",
+    "zh-Hant": "已連續 7 天挑戰每日謎題"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.streak30",
+   "ref": "streak30",
+   "image": "streak30.png",
+   "points": 100,
+   "name": {
+    "ko": "30일 연속",
+    "en-US": "30-Day Streak",
+    "ja": "30日連続",
+    "zh-Hant": "連續 30 天"
+   },
+   "before": {
+    "ko": "오늘의 퍼즐을 30일 연속으로 하세요",
+    "en-US": "Play the Daily Puzzle 30 days in a row",
+    "ja": "今日のパズルを30日連続でプレイしよう",
+    "zh-Hant": "連續 30 天挑戰每日謎題"
+   },
+   "after": {
+    "ko": "오늘의 퍼즐을 30일 연속으로 했습니다",
+    "en-US": "Played the Daily Puzzle 30 days in a row",
+    "ja": "今日のパズルを30日連続でプレイした",
+    "zh-Hant": "已連續 30 天挑戰每日謎題"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.perfectpuzzle",
+   "ref": "perfectpuzzle",
+   "image": "perfectpuzzle.png",
+   "points": 40,
+   "name": {
+    "ko": "완벽한 하루",
+    "en-US": "Perfect Day",
+    "ja": "完璧な一日",
+    "zh-Hant": "完美的一天"
+   },
+   "before": {
+    "ko": "오늘의 퍼즐에서 최고의 조합을 찾으세요",
+    "en-US": "Find the best hand in a Daily Puzzle",
+    "ja": "今日のパズルで最高の役を見つけよう",
+    "zh-Hant": "在每日謎題中找出最佳牌型"
+   },
+   "after": {
+    "ko": "오늘의 퍼즐에서 최고의 조합을 찾았습니다",
+    "en-US": "Found the best hand in a Daily Puzzle",
+    "ja": "今日のパズルで最高の役を見つけた",
+    "zh-Hant": "已在每日謎題中找出最佳牌型"
+   }
+  },
+  {
+   "id": "com.memorypoker.game.ach.hardwin",
+   "ref": "hardwin",
+   "image": "hardwin.png",
+   "points": 50,
+   "name": {
+    "ko": "기계보다 기억력",
+    "en-US": "Better Than the Machine",
+    "ja": "機械に勝る記憶力",
+    "zh-Hant": "記憶力勝過電腦"
+   },
+   "before": {
+    "ko": "어려움 컴퓨터를 이기세요",
+    "en-US": "Beat the computer on Hard",
+    "ja": "「むずかしい」のコンピューターに勝とう",
+    "zh-Hant": "擊敗困難電腦"
+   },
+   "after": {
+    "ko": "어려움 컴퓨터를 이겼습니다",
+    "en-US": "Beat the computer on Hard",
+    "ja": "「むずかしい」のコンピューターに勝った",
+    "zh-Hant": "已擊敗困難電腦"
+   }
+  }
+ ]
+}

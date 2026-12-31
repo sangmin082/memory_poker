@@ -54,14 +54,30 @@ def ensure_bundle_id(identifier, name):
     found = call("GET", "/v1/bundleIds", {"filter[identifier]": identifier, "limit": 200})["data"]
     if any(b["attributes"]["identifier"] == identifier for b in found):
         print(f"번들 ID 있음: {identifier}")
-        return
+        return next(b["id"] for b in found if b["attributes"]["identifier"] == identifier)
     ascii_name = "".join(ch for ch in name if ch.isascii() and (ch.isalnum() or ch == " ")).strip()
-    call("POST", "/v1/bundleIds", body={"data": {"type": "bundleIds", "attributes": {
+    created = call("POST", "/v1/bundleIds", body={"data": {"type": "bundleIds", "attributes": {
         "identifier": identifier,
         "name": ascii_name or identifier.split(".")[-1],
         "platform": "IOS",
     }}})
     print(f"번들 ID 등록함: {identifier}")
+    return created["data"]["id"]
+
+
+def ensure_game_center(bundle_id):
+    """앱 ID에서 Game Center를 켠다. 새로 켰으면 True (프로파일을 다시 만들어야 한다)."""
+    capabilities = call("GET", f"/v1/bundleIds/{bundle_id}/bundleIdCapabilities")["data"]
+    if any(c["attributes"]["capabilityType"] == "GAME_CENTER" for c in capabilities):
+        print("Game Center 켜져 있음")
+        return False
+    call("POST", "/v1/bundleIdCapabilities", body={"data": {
+        "type": "bundleIdCapabilities",
+        "attributes": {"capabilityType": "GAME_CENTER"},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_id}}},
+    }})
+    print("Game Center 켬")
+    return True
 
 
 def find_app(identifier):
@@ -97,7 +113,9 @@ def main():
     parser.add_argument("--min-build", type=int, default=1)
     args = parser.parse_args()
 
-    ensure_bundle_id(args.bundle_id, args.name)
+    main_id = ensure_bundle_id(args.bundle_id, args.name)
+    ensure_bundle_id(args.bundle_id + ".widget", "Memory Poker Widget")
+    output("renew_profiles", "true" if ensure_game_center(main_id) else "false")
 
     app = find_app(args.bundle_id)
     if app is None:

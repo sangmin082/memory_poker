@@ -38,18 +38,22 @@ platform :ios do
 
     ENV["MATCH_GIT_BASIC_AUTHORIZATION"] = normalized_match_auth(ENV.fetch("MATCH_GIT_BASIC_AUTHORIZATION"))
 
-    # 새 앱이면 배포 프로파일을 만들어 인증서 저장소에 추가한다. 기존 배포 인증서를 재사용한다.
-    match(api_key: api_key, app_identifier: app_id, readonly: false)
+    # 앱과 위젯. 새 번들 ID면 배포 프로파일을 만들어 인증서 저장소에 추가한다. 기존 배포 인증서를 재사용한다.
+    # 앱 ID에 기능(Game Center)을 새로 켰을 때만 프로파일을 다시 만든다.
+    targets = { TARGET => app_id, "MemoryPokerWidget" => "#{app_id}.widget" }
+    match(api_key: api_key, app_identifier: targets.values, readonly: false, force: ENV["RENEW_PROFILES"] == "true")
 
-    update_code_signing_settings(
-      path: PROJECT,
-      targets: [TARGET],
-      use_automatic_signing: false,
-      team_id: ENV.fetch("sigh_#{app_id}_appstore_team-id"),
-      profile_name: ENV.fetch("sigh_#{app_id}_appstore_profile-name"),
-      code_sign_identity: "Apple Distribution",
-      bundle_identifier: app_id
-    )
+    targets.each do |target, bundle_id|
+      update_code_signing_settings(
+        path: PROJECT,
+        targets: [target],
+        use_automatic_signing: false,
+        team_id: ENV.fetch("sigh_#{bundle_id}_appstore_team-id"),
+        profile_name: ENV.fetch("sigh_#{bundle_id}_appstore_profile-name"),
+        code_sign_identity: "Apple Distribution",
+        bundle_identifier: bundle_id
+      )
+    end
 
     build_app(
       project: PROJECT,

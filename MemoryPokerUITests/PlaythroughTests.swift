@@ -373,8 +373,12 @@ final class PlaythroughTests: XCTestCase {
         XCTAssertTrue(result.label.contains("풀하우스"), result.label)
         XCTAssertTrue(result.label.contains("최고의 조합"), result.label)
         XCTAssertTrue(app.buttons["daily-share"].exists)
+        XCTAssertTrue(app.buttons["daily-share-text"].exists)
         XCTAssertFalse(button(containing: "카드 공개").exists, "같은 날 다시 할 수 없어야 합니다")
         shot("34 오늘의 퍼즐 기록")
+        app.buttons["daily-share"].tap()
+        sleep(2)
+        shot("34b 결과 그림 공유")
     }
 
     /// 카드를 공개한 뒤 나가면 그날 퍼즐은 쓴 것으로 친다 (나갔다 들어와서 다시 외우는 것을 막는다).
@@ -652,6 +656,33 @@ final class PlaythroughTests: XCTestCase {
             XCTAssertTrue(status.waitForExistence(timeout: 5))
             checkNoHangul("\(language) 게임")
         }
+    }
+
+    // MARK: - 1.4: 위젯 · 결과 그림 · Game Center
+
+    /// 위젯과 공유 그림의 모양을 네 언어로 찍고, 위젯용 저장소가 쓰이고 읽히는지 본다
+    func test14_WidgetsAndShareCard() {
+        for (language, locale) in [("ko", "ko_KR"), ("en", "en_US"), ("ja", "ja_JP"), ("zh-Hant", "zh_TW")] {
+            relaunch(language, locale, ["-uiTestWidgets", "YES", "-stage.unlocked", "42"])
+            let saved = app.staticTexts["widget-saved"]
+            XCTAssertTrue(saved.waitForExistence(timeout: 10))
+            shot("60 위젯과 그림 \(language)")
+        }
+        // 화면을 그린 뒤에 저장하므로, 저장된 값은 다음 실행에서 보인다
+        XCTAssertEqual(app.staticTexts["widget-saved"].label, "saved:42")
+    }
+
+    /// 로그인하지 않았으면 순위와 업적은 안내만 띄운다
+    func test15_GameCenterSignedOut() {
+        relaunch()
+        openTab("더보기")
+        shot("61 더보기")
+        let card = app.buttons["open-gamecenter"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.tap()
+        let alert = app.alerts["Game Center에 로그인해 주세요"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["확인"].tap()
     }
 
     private func checkNoHangul(_ name: String) {

@@ -8,6 +8,8 @@ on:
     paths:
       - "MemoryPoker/**"
       - "MemoryPokerUITests/**"
+      - "MemoryPokerWidget/**"
+      - "Config/**"
       - "MemoryPoker.xcodeproj/**"
       - ".github/workflows/ui-tests.yml"
 

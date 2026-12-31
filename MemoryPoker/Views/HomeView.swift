@@ -498,6 +498,7 @@ struct MoreTab: View {
     @State private var showStore = false
     @State private var showTutorial = false
     @State private var showReminderDenied = false
+    @State private var showGameCenterHelp = false
     @AppStorage(Sounds.settingKey) private var soundOn = true
     @State private var tick = 0
 
@@ -510,6 +511,17 @@ struct MoreTab: View {
                 VStack(alignment: .leading, spacing: 14) {
                     TabHeader(title: "더보기")
                     stats
+
+                    Button {
+                        if !GameCenter.shared.open() { showGameCenterHelp = true }
+                    } label: {
+                        MenuCard {
+                            MenuCardTitle(title: "순위와 업적", detail: "연속 기록과 별 개수로 겨루기 · Game Center")
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("open-gamecenter")
+
                     Button {
                         showTutorial = true
                     } label: {
@@ -559,6 +571,11 @@ struct MoreTab: View {
             Button("닫기", role: .cancel) {}
         } message: {
             Text("iPhone 설정에서 기억 포커의 알림을 허용해 주세요.")
+        }
+        .alert("Game Center에 로그인해 주세요", isPresented: $showGameCenterHelp) {
+            Button("확인", role: .cancel) {}
+        } message: {
+            Text("iPhone 설정의 Game Center에서 로그인하면 순위표와 업적을 볼 수 있습니다.")
         }
         .onAppear { tick += 1 }
     }

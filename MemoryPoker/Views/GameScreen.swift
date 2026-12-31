@@ -87,6 +87,8 @@ struct GameScreen: View {
             hearts = HeartStore.load()
             guard phase == .reveal else { return }
             ads.roundDidEnd()
+            GameCenter.shared.sync()
+            WidgetSync.update()
             // 오늘의 퍼즐을 마쳤거나 하트가 떨어졌을 때 한 번만 알림을 권한다 (별점 창과 겹치지 않게)
             if model.dailyNumber != nil || (model.stageNumber != nil && HeartStore.load().count == 0),
                ReminderCenter.shared.shouldOffer {
@@ -450,10 +452,7 @@ struct GameScreen: View {
                     } else {
                     Group {
                         if let number = model.dailyNumber {
-                            ShareLink(item: DailyShare.text(number: number)) {
-                                Label("결과 공유", systemImage: "square.and.arrow.up")
-                            }
-                            .accessibilityIdentifier("daily-share")
+                            DailyShareButton(number: number)
                         } else {
                             Button("한 판 더") {
                                 // 사람끼리 맞춰 가는 온라인 대전에서는 전면 광고를 띄우지 않는다

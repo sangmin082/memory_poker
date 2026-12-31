@@ -477,6 +477,34 @@
         }
       }
     },
+    "Game Center에 로그인해 주세요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center에 로그인해 주세요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to Game Center"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Centerにサインインしてください"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請登入 Game Center"
+          }
+        }
+      }
+    },
     "K가 있던 두 자리를 고르세요" : {
       "localizations" : {
         "ko" : {
@@ -557,6 +585,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請在 iPhone 設定中允許「記憶撲克」的通知。"
+          }
+        }
+      }
+    },
+    "iPhone 설정의 Game Center에서 로그인하면 순위표와 업적을 볼 수 있습니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone 설정의 Game Center에서 로그인하면 순위표와 업적을 볼 수 있습니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in under Game Center in iPhone Settings to see rankings and achievements."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneの設定の「Game Center」でサインインすると、ランキングと実績を見られます。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 iPhone 設定的「Game Center」登入後，即可查看排行榜與成就。"
           }
         }
       }
@@ -1569,6 +1625,34 @@
         }
       }
     },
+    "글로만 보내기" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "글로만 보내기"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send as text"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストで送る"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只傳送文字"
+          }
+        }
+      }
+    },
     "기기를 넘겨받은 뒤 눌러 주세요.\n앞사람이 놓은 말은 보이지 않습니다." : {
       "localizations" : {
         "en" : {
@@ -2069,6 +2153,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一關"
+          }
+        }
+      }
+    },
+    "다음 도전" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 도전"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up next"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次の挑戦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一個挑戰"
           }
         }
       }
@@ -2661,6 +2773,34 @@
         }
       }
     },
+    "모두 같은 16장" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 같은 16장"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same 16 cards for all"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全員同じ16枚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大家同樣 16 張"
+          }
+        }
+      }
+    },
     "모두 같은 16장 · 20초 · 힌트 없음" : {
       "localizations" : {
         "en" : {
@@ -2685,6 +2825,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "相同的 16 張 · 20 秒 · 無提示"
+          }
+        }
+      }
+    },
+    "모두 같은 16장, 기회는 한 번" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모두 같은 16장, 기회는 한 번"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same 16 cards, one try"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全員同じ16枚、1回勝負"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同樣 16 張，只有一次機會"
           }
         }
       }
@@ -3865,6 +4033,34 @@
         }
       }
     },
+    "순위와 업적" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "순위와 업적"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rankings & achievements"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランキングと実績"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排行榜與成就"
+          }
+        }
+      }
+    },
     "숫자가 같은 카드 2장" : {
       "localizations" : {
         "en" : {
@@ -4253,6 +4449,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "可惜，還有更大的牌型"
+          }
+        }
+      }
+    },
+    "아직 안 했어요" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 안 했어요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not played yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだプレイしていません"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未挑戰"
           }
         }
       }
@@ -4649,6 +4873,34 @@
         }
       }
     },
+    "연속 %lld일" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 %lld일"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-day streak"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld日連続"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連續 %lld 天"
+          }
+        }
+      }
+    },
     "연속 %lld일 · 결과를 친구에게 보내 보세요" : {
       "localizations" : {
         "en" : {
@@ -4701,6 +4953,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你已連續 %lld 天，今天也繼續保持吧。"
+          }
+        }
+      }
+    },
+    "연속 기록과 별 개수로 겨루기 · Game Center" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 기록과 별 개수로 겨루기 · Game Center"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compete on streaks and stars · Game Center"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続記録と星の数で競う・Game Center"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比連續紀錄與星星數 · Game Center"
           }
         }
       }
@@ -4785,6 +5065,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在練習與電腦對戰中，每局可使用一次提示，會告訴你最佳牌型中一張牌的位置。"
+          }
+        }
+      }
+    },
+    "오늘 퍼즐을 했는지, 며칠째 이어 가고 있는지 보여 줍니다." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 퍼즐을 했는지, 며칠째 이어 가고 있는지 보여 줍니다."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See whether you've played today's puzzle and how long your streak is."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のパズルをプレイしたか、何日続いているかがわかります。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示今天是否已完成謎題，以及連續幾天。"
           }
         }
       }
@@ -4981,6 +5289,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "線上對戰"
+          }
+        }
+      }
+    },
+    "완료" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリア"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "완벽" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완벽"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PERFECT"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完璧"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完美"
           }
         }
       }
@@ -7305,6 +7669,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "螢幕錄製或鏡像輸出時\n無法看牌"
+          }
+        }
+      }
+    },
+    "확인" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
           }
         }
       }

@@ -64,6 +64,7 @@ jobs:
       - name: Build and upload
         env:
           BUILD_NUMBER: ${{ steps.asc.outputs.build_number }}
+          RENEW_PROFILES: ${{ steps.asc.outputs.renew_profiles }}
         run: bundle exec fastlane beta
 
       - name: Summary

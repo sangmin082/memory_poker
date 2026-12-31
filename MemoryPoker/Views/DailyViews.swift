@@ -55,6 +55,9 @@ enum DailyStore {
                      perfect: defaults.bool(forKey: Key.perfect))
     }
 
+    /// 마지막으로 한 퍼즐 번호 (없으면 0)
+    static var lastNumber: Int { defaults.integer(forKey: Key.number) }
+
     /// 이 퍼즐을 이미 시작했는가 (시작했으면 다시 할 수 없다)
     static func hasStarted(_ number: Int) -> Bool {
         entry(for: number) != nil
@@ -221,11 +224,16 @@ struct DailyResultView: View {
 
                     Rectangle().fill(Theme.hairline).frame(height: 1)
 
+                    DailyShareButton(number: number)
+                        .buttonStyle(InkButtonStyle(filled: true))
+
                     ShareLink(item: DailyShare.text(number: number)) {
-                        Label("결과 공유", systemImage: "square.and.arrow.up")
+                        Text("글로만 보내기")
                     }
-                    .buttonStyle(InkButtonStyle(filled: true))
-                    .accessibilityIdentifier("daily-share")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.inkSoft)
+                    .frame(maxWidth: .infinity, minHeight: 32)
+                    .accessibilityIdentifier("daily-share-text")
 
                     TimelineView(.periodic(from: .now, by: 1)) { context in
                         let left = max(0, Int(DailyPuzzle.nextStart(after: context.date).timeIntervalSince(context.date)))

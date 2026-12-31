@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.game-center</key>
+	<true/>
+	<!-- 첫 항목이 기본 그룹이다. 원래 쓰던 앱 그룹을 앞에 두고, 위젯과 나눌 그룹을 더한다 -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.memorypoker.game</string>
+		<string>$(AppIdentifierPrefix)com.memorypoker.game.shared</string>
+	</array>
+</dict>
+</plist>

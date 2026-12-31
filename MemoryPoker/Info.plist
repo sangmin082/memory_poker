@@ -6,6 +6,12 @@
 	<string>기억 포커</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>ko</string>
+	<!-- 위젯과 나눠 쓰는 키체인 그룹 (Widgets/SharedStore.swift) -->
+	<key>SharedKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)com.memorypoker.game.shared</string>
+	<!-- 결과 그림을 공유 창에서 '이미지 저장'할 때 -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>오늘의 퍼즐 결과 그림을 사진에 저장할 때 사용합니다.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<!-- AdMob 앱 ID -->

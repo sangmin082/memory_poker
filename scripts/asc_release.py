@@ -534,6 +534,19 @@ def submit_version(app_id, version_string):
                 "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}},
             },
         }})
+    # 새 순위표와 업적도 같은 심사에 넣는다
+    listed = {(name, (rel or {}).get("data", {}).get("id")) for i in
+              get_all(f"/v1/reviewSubmissions/{sub_id}/items?include=" + ",".join(k[3] for k in GAME_CENTER_KINDS.values()))
+              for name, rel in (i.get("relationships") or {}).items() if (rel or {}).get("data")}
+    for relation, kind, item_id in game_center_items(app_id):
+        if (relation, item_id) not in listed:
+            call("POST", "/v1/reviewSubmissionItems", body={"data": {
+                "type": "reviewSubmissionItems",
+                "relationships": {
+                    "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub_id}},
+                    relation: {"data": {"type": kind, "id": item_id}},
+                },
+            }})
     res = call("PATCH", f"/v1/reviewSubmissions/{sub_id}", body={"data": {
         "type": "reviewSubmissions", "id": sub_id, "attributes": {"submitted": True},
     }})
@@ -647,7 +660,7 @@ def ensure_age_rating_ads(app_id):
 
 # MARK: - 영어 현지화
 
-def upload_asset(create_path, create_type, relationship, parent_type, parent_id, file_path):
+def upload_asset(create_path, create_type, relationship, parent_type, parent_id, file_path, checksum=True):
     data = open(file_path, "rb").read()
     res = call("POST", create_path, body={"data": {
         "type": create_type,
@@ -666,7 +679,7 @@ def upload_asset(create_path, create_type, relationship, parent_type, parent_id,
             raise ApiError(f"{os.path.basename(file_path)} 업로드 실패 ({e.code})") from None
     call("PATCH", f"{create_path}/{created['id']}", body={"data": {
         "type": create_type, "id": created["id"],
-        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()},
+        "attributes": {"uploaded": True, **({"sourceFileChecksum": hashlib.md5(data).hexdigest()} if checksum else {})},
     }})
 
 
@@ -755,6 +768,99 @@ def ensure_version_locale(version_id, code, texts):
     return "만듦"
 
 
+# MARK: - Game Center (scripts/game_center.json)
+
+GAME_CENTER_KINDS = {
+    # 종류: (v2 경로, 버전 경로와 관계 이름, 정의 파일의 키)
+    "순위표": ("gameCenterLeaderboards", "gameCenterLeaderboardVersions", "gameCenterLeaderboardLocalizations",
+             "gameCenterLeaderboardVersion", "leaderboards"),
+    "업적": ("gameCenterAchievements", "gameCenterAchievementVersions", "gameCenterAchievementLocalizations",
+           "gameCenterAchievementVersion", "achievements"),
+}
+
+
+def game_center_detail(app_id):
+    return related(get_or_none(f"/v1/apps/{app_id}/gameCenterDetail"))
+
+
+def ensure_game_center(app_id, version_id):
+    """Game Center를 켜고 순위표·업적·이름·그림을 만든다. 이미 있는 것은 건드리지 않는다."""
+    definition = json.load(open(os.path.join(ROOT, "scripts", "game_center.json"), encoding="utf-8"))
+    detail = game_center_detail(app_id)
+    if not detail:
+        detail = call("POST", "/v1/gameCenterDetails", body={"data": {
+            "type": "gameCenterDetails",
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}},
+        }})["data"]
+    made = []
+    for title, (kind, versions, localizations, _, key) in GAME_CENTER_KINDS.items():
+        existing = {x["attributes"]["vendorIdentifier"]: x
+                    for x in get_all(f"/v1/gameCenterDetails/{detail['id']}/{kind}V2")}
+        for spec in definition[key]:
+            item = existing.get(spec["id"])
+            if not item:
+                attrs = {"referenceName": spec["ref"], "vendorIdentifier": spec["id"]}
+                if key == "leaderboards":
+                    attrs.update(defaultFormatter="INTEGER", submissionType="BEST_SCORE", scoreSortType="DESC")
+                else:
+                    attrs.update(points=spec["points"], showBeforeEarned=True, repeatable=False)
+                item = call("POST", f"/v2/{kind}", body={
+                    "data": {"type": kind, "attributes": attrs, "relationships": {
+                        "gameCenterDetail": {"data": {"type": "gameCenterDetails", "id": detail["id"]}},
+                        "versions": {"data": [{"type": versions, "id": "${v1}"}]},
+                    }},
+                    "included": [{"type": versions, "id": "${v1}"}],
+                })["data"]
+                made.append(f"{title} {spec['ref']}")
+            version = get_all(f"/v2/{kind}/{item['id']}/versions")[0]
+            locs = {l["attributes"]["locale"]: l for l in get_all(f"/v2/{versions}/{version['id']}/localizations")}
+            for locale, name in spec["name"].items():
+                loc = locs.get(locale)
+                if not loc:
+                    attrs = {"locale": locale, "name": name}
+                    if key == "leaderboards":
+                        attrs.update(formatterSuffix=spec["suffix"][locale], formatterSuffixSingular=spec["suffixSingular"][locale])
+                    else:
+                        attrs.update(beforeEarnedDescription=spec["before"][locale], afterEarnedDescription=spec["after"][locale])
+                    loc = call("POST", f"/v2/{localizations}", body={"data": {
+                        "type": localizations, "attributes": attrs,
+                        "relationships": {"version": {"data": {"type": versions, "id": version["id"]}}},
+                    }})["data"]
+                    made.append(f"{spec['ref']} {locale}")
+                if key == "achievements" and not related(get_or_none(f"/v2/{localizations}/{loc['id']}/image")):
+                    upload_asset("/v2/gameCenterAchievementImages", "gameCenterAchievementImages", "localization",
+                                 localizations, loc["id"],
+                                 os.path.join(ROOT, "scripts", "assets", "gamecenter", spec["image"]), checksum=False)
+
+    # 이 앱 버전에서 Game Center를 켠다
+    current = related(get_or_none(f"/v1/appStoreVersions/{version_id}/gameCenterAppVersion"))
+    if not current:
+        current = call("POST", "/v1/gameCenterAppVersions", body={"data": {
+            "type": "gameCenterAppVersions",
+            "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}},
+        }})["data"]
+    if not current["attributes"].get("enabled"):
+        call("PATCH", f"/v1/gameCenterAppVersions/{current['id']}", body={"data": {
+            "type": "gameCenterAppVersions", "id": current["id"], "attributes": {"enabled": True},
+        }})
+        made.append("버전에 연결")
+    return f"{len(made)}가지 만듦" if made else "그대로"
+
+
+def game_center_items(app_id):
+    """아직 심사에 낸 적 없는 순위표·업적: (제출 항목의 관계 이름, 종류, id)"""
+    detail = game_center_detail(app_id)
+    if not detail:
+        return []
+    found = []
+    for kind, versions, _, relation, _ in GAME_CENTER_KINDS.values():
+        for item in get_all(f"/v1/gameCenterDetails/{detail['id']}/{kind}V2"):
+            for version in get_all(f"/v2/{kind}/{item['id']}/versions"):
+                if version["attributes"].get("state") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED"):
+                    found.append((relation, versions, version["id"]))
+    return found
+
+
 def replace_screenshots(app_id, version_string, shots_dir):
     """언어마다 스크린샷을 shots_dir/<언어>의 png(이름순)로 모두 바꾼다."""
     version = next((v for v in versions_of(app_id) if v["attributes"]["versionString"] == version_string), None)
@@ -819,6 +925,7 @@ def apply(app, version_string, krw):
             step(f"{title} 버전 문구", ensure_version_locale, version_id, code, texts["versions"][code])
         step("새로운 기능·설명", ensure_version_texts, version_id,
              texts["versions"])
+        step("Game Center", ensure_game_center, app_id, version_id)
         step("빌드 연결", ensure_build, app_id, version_id, version_string)
         step("앱 심사 메모", ensure_review_detail, app_id, version_id, texts["reviewNotes"])
         step("연령 등급", ensure_age_rating_ads, app_id)
