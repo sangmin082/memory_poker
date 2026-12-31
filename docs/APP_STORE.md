@@ -117,7 +117,7 @@ AdMob에 등록한 실제 ID가 들어 있다.
 공유 카드는 카드가 덮인 뒤에야 공개됩니다. 어떤 카드가 필요해질지 모르니 16장을 전부 외워야 하고, 페어를 보고 풀하우스 자리를 떠올릴 수 있어야 합니다.
 
 ■ 오늘의 퍼즐
-매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 친구에게 보내고 연속 기록을 이어 가세요.
+매일 모두가 같은 16장으로 겨룹니다. 하루 한 번, 다시 하기 없음. 결과를 그림으로 친구에게 보내고 연속 기록을 이어 가세요. Game Center 순위표에서 겨루고, 위젯으로 매일 확인할 수 있습니다.
 
 ■ 단계 도전
 240단계. 카드 3장으로 가볍게 시작해 16장까지, 여섯 개의 관을 아래에서 위로 오릅니다. 관마다 뒤 20단계는 시간이 절반으로 줄고, 갈수록 목표는 최고의 조합에 가까워집니다. 10단계마다 컴퓨터 보스를 이겨야 다음으로 넘어갑니다. 깬 단계마다 붉은 도장이 찍힙니다.
@@ -157,13 +157,12 @@ AdMob에 등록한 실제 ID가 들어 있다.
 포커,기억력,암기,카드게임,두뇌게임,족보,홀덤,메모리,집중력,2인용,온라인,퍼즐,트럼프,두뇌훈련,poker,memory
 ```
 
-### 이 버전의 새로운 기능 (1.3)
+### 이 버전의 새로운 기능 (1.4)
 
 ```
-• 첫 판 튜토리얼: 카드 3장으로 직접 해 보며 규칙을 배웁니다. 더보기에서 언제든 다시 볼 수 있습니다.
-• 효과음: 카드를 뒤집고, 말을 놓고, 도장을 찍는 소리가 생겼습니다. 더보기에서 끌 수 있습니다.
-• 알림: 오늘의 퍼즐이 열리거나 하트가 다 차면 알려 드립니다. 원할 때만 켜세요.
-• 일본어와 중국어(번체)를 지원합니다.
+• 순위와 업적: Game Center에서 오늘의 퍼즐 연속 기록과 단계 별 개수로 겨루세요. 업적 11개도 모아 보세요.
+• 위젯: 홈 화면과 잠금 화면에서 오늘의 퍼즐을 했는지, 며칠째인지, 하트가 몇 개인지 볼 수 있습니다.
+• 결과 그림: 오늘의 퍼즐 결과를 그림 한 장으로 공유하세요. 카드는 덮여 있어 답은 드러나지 않습니다.
 ```
 
 ### 앱 심사 정보 › 메모
@@ -185,7 +184,9 @@ How to play: 16 random cards are shown for 20 seconds, then turned face down. Th
 
 Because it is a memory game, taking a screenshot while the cards are face up ends that round as a forfeit, and the cards are hidden during screen recording. Screenshots at any other time are unaffected. Tap "카드 공개" (Reveal cards) to start a round; "다 외웠어요" (I've got it) skips the remaining memorization time. The app is localized in Korean, English, Japanese and Traditional Chinese (switch the device language).
 
-New in 1.3: a short 3-card tutorial on first launch ("건너뛰기" skips it; "따라 하며 배우기" in the More tab replays it), sound effects, and optional reminders. Reminders are local notifications only (Daily Puzzle at 9 AM, hearts refilled), off by default, and can be turned on or off in the More tab. The system permission prompt appears only after the player chooses to turn them on.
+On first launch a short 3-card tutorial appears ("건너뛰기" skips it). Reminders are local notifications only, off by default.
+
+New in 1.4: Game Center (2 leaderboards, 11 achievements) opened from "순위와 업적" at the top of the More tab. Signing in to Game Center is optional and is only prompted when that card is tapped; the game works fully without it. A Home Screen / Lock Screen widget shows today's puzzle status, streak and hearts. The Daily Puzzle result can be shared as an image; saving it to Photos asks for add-only permission.
 ```
 
 - 로그인 필요: 아니요 (데모 계정 없음)
@@ -216,10 +217,9 @@ New in 1.3: a short 3-card tutorial on first launch ("건너뛰기" skips it; "�
 새로운 기능:
 
 ```
-• Tutorial: learn the rules by playing a short round with 3 cards. Replay it anytime from More.
-• Sound effects for flipping cards, placing markers and stamping cleared stages. You can turn them off in More.
-• Reminders: get a nudge when the Daily Puzzle opens or your hearts are full. Only if you want them.
-• Now in Japanese and Traditional Chinese.
+• Rankings & achievements: compete on Daily Puzzle streaks and stage stars in Game Center, and collect 11 achievements.
+• Widgets: see today's puzzle, your streak and your hearts on the Home Screen and Lock Screen.
+• Result image: share your Daily Puzzle result as a picture. The cards stay face down, so nothing is spoiled.
 ```
 
 프로모션 텍스트:
@@ -238,7 +238,7 @@ Sixteen cards from a 52-card deck are shown for 20 seconds. Memorize what is whe
 The shared cards only appear after the board is hidden, so you never know which cards you'll need. Remember all sixteen, and remember where the full house is hiding.
 
 ■ Daily Puzzle
-Everyone plays the same 16 cards each day. One try, no do-overs. Share your result with friends and keep your streak alive.
+Everyone plays the same 16 cards each day. One try, no do-overs. Share your result as a picture and keep your streak alive. Compete in Game Center and check in with the widget.
 
 ■ Stages
 240 levels. Start with just 3 cards and climb six gates up to 16. In each gate the last 20 levels cut the time in half, and the goal climbs toward the best possible hand. Every 10th level is a computer boss you must beat. Every level you clear gets a red stamp.
@@ -288,10 +288,9 @@ poker,memory,cards,brain,training,concentration,hand rankings,two player,online,
 새로운 기능:
 
 ```
-• 日本語に対応しました。
-• チュートリアル: カード3枚で遊びながらルールを覚えられます。「その他」からいつでも見直せます。
-• 効果音: カードをめくる音、コマを置く音、スタンプの音が加わりました。「その他」でオフにできます。
-• 通知: 今日のパズルが始まったときや、ハートが満タンになったときにお知らせします。必要なときだけオンにしてください。
+• ランキングと実績: 今日のパズルの連続記録とステージの星の数を、Game Centerで競えます。実績は全部で11個。
+• ウィジェット: ホーム画面とロック画面で、今日のパズル、連続記録、ハートの数を確認できます。
+• 結果の画像: 今日のパズルの結果を1枚の画像でシェアできます。カードは伏せたままなので、答えはわかりません。
 ```
 
 프로모션 텍스트:
@@ -310,7 +309,7 @@ poker,memory,cards,brain,training,concentration,hand rankings,two player,online,
 共有カードが現れるのは、カードが伏せられたあと。どのカードが必要になるかわからないので、16枚すべてを覚える必要があります。
 
 ■ 今日のパズル
-毎日、全員が同じ16枚で競います。1日1回、やり直しなし。結果を友だちに送って、連続記録を伸ばしましょう。
+毎日、全員が同じ16枚で競います。1日1回、やり直しなし。結果を画像で友だちに送って、連続記録を伸ばしましょう。Game Centerのランキングで競い、ウィジェットで毎日チェックできます。
 
 ■ ステージ
 全240ステージ。カード3枚から始めて16枚まで、6つの関門を下から上へ登ります。各関門の後半20ステージは時間が半分になり、進むほど目標は最高の役に近づきます。10ステージごとにコンピューターのボスが待っています。クリアしたステージには赤いスタンプが押されます。
@@ -360,10 +359,9 @@ poker,memory,cards,brain,training,concentration,hand rankings,two player,online,
 새로운 기능:
 
 ```
-• 新增繁體中文。
-• 新手教學：用 3 張牌實際玩一局，輕鬆學會規則。可隨時在「更多」中重看。
-• 音效：翻牌、放棋子、蓋章都有聲音了。可在「更多」中關閉。
-• 通知：每日謎題開放或愛心補滿時提醒你。需要時再開啟即可。
+• 排行榜與成就：在 Game Center 比拚每日謎題連續紀錄與闖關星星數，並收集 11 項成就。
+• 小工具：在主畫面與鎖定畫面查看今日謎題、連續天數與愛心數。
+• 結果圖片：把每日謎題的結果分享成一張圖片。牌都是蓋著的，不會洩漏答案。
 ```
 
 프로모션 텍스트:
@@ -382,7 +380,7 @@ poker,memory,cards,brain,training,concentration,hand rankings,two player,online,
 公共牌要等牌蓋上後才會出現。你不知道會需要哪一張，所以 16 張都得記住。
 
 ■ 每日謎題
-每天大家都用相同的 16 張牌較量。一天一次，不能重來。把結果傳給朋友，延續你的連續紀錄。
+每天大家都用相同的 16 張牌較量。一天一次，不能重來。把結果圖片傳給朋友，延續你的連續紀錄。還能在 Game Center 排行榜上較量，並用小工具每天查看。
 
 ■ 闖關挑戰
 共 240 關。從 3 張牌開始，一路到 16 張，由下往上攀登六道關門。每道關門的後 20 關時間減半，越往上目標越接近最佳牌型。每 10 關有一位電腦頭目等著你。通過的關卡會蓋上紅色印章。
